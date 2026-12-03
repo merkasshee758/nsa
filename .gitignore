@@ -1,0 +1,17 @@
+.env
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.db
+__pycache__/
+.venv/
+node_modules/
+dist/
+exports/
+uploads/
+imports/
+.DS_Store
+test-results/
+playwright-report/
+.pytest_cache/
+frontend/tsconfig.tsbuildinfo

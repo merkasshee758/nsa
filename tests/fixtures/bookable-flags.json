@@ -1,0 +1,154 @@
+{
+  "schema_version": "2.0",
+  "workspaces": [
+    {
+      "name": "Flags",
+      "identities": [
+        {
+          "email": "owner@example.com",
+          "display_name": "Owner",
+          "grants": [
+            {
+              "relation": "owner"
+            }
+          ]
+        }
+      ],
+      "resources": [],
+      "rules": [
+        {
+          "id": "pr1",
+          "name": "Rate",
+          "type": "pricing",
+          "value": "30000",
+          "currency": "USD",
+          "frequency": "per_night"
+        },
+        {
+          "id": "cx1",
+          "name": "Cancel",
+          "type": "policy",
+          "subtype": "cancellation",
+          "description": "Refund up to 7 days"
+        }
+      ],
+      "listings": [
+        {
+          "id": "t_nop",
+          "name": "Tour without price",
+          "category": "activity",
+          "primary_category": "activities",
+          "lifecycle_state": "active",
+          "is_bookable": false,
+          "rule_ids": [],
+          "composition": [],
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "Beach road",
+              "latitude": 14.1,
+              "longitude": -60.9
+            }
+          ]
+        },
+        {
+          "id": "r_nop",
+          "name": "Rental without price",
+          "category": "stay",
+          "primary_category": "stays",
+          "lifecycle_state": "active",
+          "is_bookable": false,
+          "rule_ids": [],
+          "composition": [],
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "Beach road",
+              "latitude": 14.1,
+              "longitude": -60.9
+            }
+          ]
+        },
+        {
+          "id": "t_pr",
+          "name": "Tour with price",
+          "category": "activity",
+          "primary_category": "activities",
+          "lifecycle_state": "active",
+          "is_bookable": false,
+          "rule_ids": [
+            "pr1"
+          ],
+          "composition": [],
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "Beach road",
+              "latitude": 14.1,
+              "longitude": -60.9
+            }
+          ]
+        },
+        {
+          "id": "d_nop",
+          "name": "Restaurant without price",
+          "category": "dining",
+          "primary_category": "activities",
+          "lifecycle_state": "active",
+          "is_bookable": false,
+          "rule_ids": [],
+          "composition": [],
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "Beach road",
+              "latitude": 14.1,
+              "longitude": -60.9
+            }
+          ]
+        },
+        {
+          "id": "b_nocancel",
+          "name": "Bookable tour without cancellation",
+          "category": "activity",
+          "primary_category": "activities",
+          "lifecycle_state": "active",
+          "is_bookable": true,
+          "rule_ids": [
+            "pr1"
+          ],
+          "composition": [],
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "Beach road",
+              "latitude": 14.1,
+              "longitude": -60.9
+            }
+          ]
+        },
+        {
+          "id": "b_full",
+          "name": "Bookable tour with cancellation",
+          "category": "activity",
+          "primary_category": "activities",
+          "lifecycle_state": "active",
+          "is_bookable": true,
+          "rule_ids": [
+            "pr1",
+            "cx1"
+          ],
+          "composition": [],
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "Beach road",
+              "latitude": 14.1,
+              "longitude": -60.9
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

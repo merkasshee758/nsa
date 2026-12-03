@@ -1,0 +1,1930 @@
+{
+  "about": "The Jouvae team's own names, copied from the platform code on 2026-12-02. 'taxonomy' comes from services/reservations/migrations/00002_taxonomy_seed.sql. 'seed_v2' comes from services/import/service/seed_schema_v2.go, which is what the importer checks. The two lists do not fully match yet (see SPEC.md, open questions). Use slugs/values in data; show labels to people.",
+  "taxonomy": {
+    "categories": [
+      {
+        "slug": "stay",
+        "label": "Stays"
+      },
+      {
+        "slug": "activities",
+        "label": "Activities"
+      },
+      {
+        "slug": "events",
+        "label": "Events"
+      },
+      {
+        "slug": "eats",
+        "label": "Eats"
+      },
+      {
+        "slug": "rides",
+        "label": "Rides"
+      },
+      {
+        "slug": "flights",
+        "label": "Flights"
+      },
+      {
+        "slug": "services",
+        "label": "Services"
+      }
+    ],
+    "resource_kinds": [
+      {
+        "slug": "place",
+        "label": "Place"
+      },
+      {
+        "slug": "vessel",
+        "label": "Vessel"
+      },
+      {
+        "slug": "vehicle",
+        "label": "Vehicle"
+      },
+      {
+        "slug": "aircraft",
+        "label": "Aircraft"
+      },
+      {
+        "slug": "equipment",
+        "label": "Equipment"
+      },
+      {
+        "slug": "crew",
+        "label": "Crew"
+      },
+      {
+        "slug": "staff",
+        "label": "Staff"
+      },
+      {
+        "slug": "lodging",
+        "label": "Lodging"
+      },
+      {
+        "slug": "campsite",
+        "label": "Campsite"
+      },
+      {
+        "slug": "venue",
+        "label": "Venue"
+      },
+      {
+        "slug": "activity",
+        "label": "Activity"
+      },
+      {
+        "slug": "guide",
+        "label": "Guide"
+      },
+      {
+        "slug": "service",
+        "label": "Service"
+      },
+      {
+        "slug": "event",
+        "label": "Event"
+      }
+    ],
+    "patterns": {
+      "stay": {
+        "required_components": {
+          "resources": [
+            {
+              "kinds": [
+                "lodging",
+                "vessel",
+                "campsite"
+              ],
+              "min": 1
+            }
+          ],
+          "pricing": {
+            "min": 0,
+            "units": [
+              "per_night",
+              "per_stay"
+            ]
+          },
+          "availability": {
+            "min": 0
+          },
+          "policy": {
+            "min": 0,
+            "subtypes_required": [
+              "cancellation"
+            ]
+          },
+          "trigger": {
+            "min": 0
+          },
+          "schedule": {
+            "min": 0
+          }
+        },
+        "inventory_unit": "night \u00d7 unit"
+      },
+      "departure": {
+        "required_components": {
+          "resources": [
+            {
+              "kinds": [
+                "activity",
+                "guide",
+                "vessel",
+                "vehicle",
+                "venue"
+              ],
+              "min": 1
+            }
+          ],
+          "pricing": {
+            "min": 0,
+            "units": [
+              "per_person",
+              "per_group"
+            ]
+          },
+          "availability": {
+            "min": 0
+          },
+          "policy": {
+            "min": 0,
+            "subtypes_required": [
+              "cancellation"
+            ]
+          },
+          "trigger": {
+            "min": 0
+          },
+          "schedule": {
+            "min": 0
+          }
+        },
+        "inventory_unit": "seat \u00d7 timeslot"
+      },
+      "exclusive": {
+        "required_components": {
+          "resources": [
+            {
+              "kinds": [
+                "vessel",
+                "vehicle",
+                "aircraft",
+                "venue",
+                "guide",
+                "activity"
+              ],
+              "min": 1
+            }
+          ],
+          "pricing": {
+            "min": 0,
+            "units": [
+              "per_block",
+              "per_hour",
+              "per_day",
+              "per_group"
+            ]
+          },
+          "availability": {
+            "min": 0
+          },
+          "policy": {
+            "min": 0,
+            "subtypes_required": [
+              "cancellation"
+            ]
+          },
+          "trigger": {
+            "min": 0
+          },
+          "schedule": {
+            "min": 0
+          }
+        },
+        "inventory_unit": "resource \u00d7 block"
+      },
+      "transport": {
+        "required_components": {
+          "resources": [
+            {
+              "kinds": [
+                "vehicle",
+                "vessel",
+                "aircraft"
+              ],
+              "min": 1
+            }
+          ],
+          "pricing": {
+            "min": 0,
+            "units": [
+              "per_seat",
+              "per_trip",
+              "per_distance"
+            ]
+          },
+          "availability": {
+            "min": 0
+          },
+          "policy": {
+            "min": 0,
+            "subtypes_required": [
+              "cancellation"
+            ]
+          },
+          "trigger": {
+            "min": 0
+          },
+          "schedule": {
+            "min": 0
+          }
+        },
+        "inventory_unit": "route \u00d7 schedule/on-demand"
+      },
+      "self_drive": {
+        "required_components": {
+          "resources": [
+            {
+              "kinds": [
+                "vehicle",
+                "vessel",
+                "equipment"
+              ],
+              "min": 1
+            }
+          ],
+          "pricing": {
+            "min": 0,
+            "units": [
+              "per_hour",
+              "per_day",
+              "per_week"
+            ]
+          },
+          "availability": {
+            "min": 0
+          },
+          "policy": {
+            "min": 0,
+            "subtypes_required": [
+              "cancellation"
+            ]
+          },
+          "trigger": {
+            "min": 0
+          },
+          "schedule": {
+            "min": 0
+          }
+        },
+        "inventory_unit": "unit \u00d7 duration"
+      },
+      "dispatched": {
+        "required_components": {
+          "resources": [
+            {
+              "kinds": [
+                "staff",
+                "service"
+              ],
+              "min": 1
+            }
+          ],
+          "pricing": {
+            "min": 0,
+            "units": [
+              "per_hour",
+              "per_service",
+              "per_person"
+            ]
+          },
+          "availability": {
+            "min": 0
+          },
+          "policy": {
+            "min": 0,
+            "subtypes_required": [
+              "cancellation"
+            ]
+          },
+          "trigger": {
+            "min": 0
+          },
+          "schedule": {
+            "min": 0
+          }
+        },
+        "inventory_unit": "staff-hours \u00d7 service zone"
+      },
+      "admission": {
+        "required_components": {
+          "resources": [
+            {
+              "kinds": [
+                "event",
+                "place",
+                "venue"
+              ],
+              "min": 1
+            }
+          ],
+          "pricing": {
+            "min": 0,
+            "units": [
+              "per_ticket"
+            ]
+          },
+          "availability": {
+            "min": 0
+          },
+          "policy": {
+            "min": 0,
+            "subtypes_required": [
+              "cancellation"
+            ]
+          },
+          "trigger": {
+            "min": 0
+          },
+          "schedule": {
+            "min": 0
+          }
+        },
+        "inventory_unit": "ticket \u00d7 entry window"
+      },
+      "covers": {
+        "required_components": {
+          "resources": [
+            {
+              "kinds": [
+                "venue"
+              ],
+              "min": 1
+            }
+          ],
+          "pricing": {
+            "min": 0,
+            "units": [
+              "per_cover",
+              "per_person",
+              "menu_priced"
+            ]
+          },
+          "availability": {
+            "min": 0
+          },
+          "policy": {
+            "min": 0,
+            "subtypes_required": [
+              "cancellation"
+            ]
+          },
+          "trigger": {
+            "min": 0
+          },
+          "schedule": {
+            "min": 0
+          }
+        },
+        "inventory_unit": "table \u00d7 seating time"
+      }
+    },
+    "types": [
+      {
+        "slug": "campsite",
+        "label": "Campsite",
+        "category": "stay",
+        "pattern": "stay",
+        "aliases": []
+      },
+      {
+        "slug": "hostel",
+        "label": "Hostel",
+        "category": "stay",
+        "pattern": "stay",
+        "aliases": []
+      },
+      {
+        "slug": "hotel",
+        "label": "Hotel",
+        "category": "stay",
+        "pattern": "stay",
+        "aliases": []
+      },
+      {
+        "slug": "liveaboard",
+        "label": "Liveaboard",
+        "category": "stay",
+        "pattern": "stay",
+        "aliases": []
+      },
+      {
+        "slug": "rental",
+        "label": "Rental",
+        "category": "stay",
+        "pattern": "stay",
+        "aliases": [
+          "villa",
+          "cabin",
+          "cottage",
+          "house",
+          "condo",
+          "treehouse",
+          "yurt"
+        ]
+      },
+      {
+        "slug": "attraction",
+        "label": "Attraction",
+        "category": "activities",
+        "pattern": "admission",
+        "aliases": []
+      },
+      {
+        "slug": "charter",
+        "label": "Charter",
+        "category": "activities",
+        "pattern": "exclusive",
+        "aliases": []
+      },
+      {
+        "slug": "class",
+        "label": "Class",
+        "category": "activities",
+        "pattern": "departure",
+        "aliases": []
+      },
+      {
+        "slug": "day-pass",
+        "label": "Day Pass",
+        "category": "activities",
+        "pattern": "admission",
+        "aliases": []
+      },
+      {
+        "slug": "private-tour",
+        "label": "Private Tour",
+        "category": "activities",
+        "pattern": "exclusive",
+        "aliases": []
+      },
+      {
+        "slug": "tour",
+        "label": "Tour",
+        "category": "activities",
+        "pattern": "departure",
+        "aliases": []
+      },
+      {
+        "slug": "event",
+        "label": "Event",
+        "category": "events",
+        "pattern": "admission",
+        "aliases": []
+      },
+      {
+        "slug": "venue",
+        "label": "Venue",
+        "category": "events",
+        "pattern": "exclusive",
+        "aliases": []
+      },
+      {
+        "slug": "bar",
+        "label": "Bar",
+        "category": "eats",
+        "pattern": "covers",
+        "aliases": []
+      },
+      {
+        "slug": "cafe",
+        "label": "Cafe",
+        "category": "eats",
+        "pattern": "covers",
+        "aliases": []
+      },
+      {
+        "slug": "catering",
+        "label": "Catering",
+        "category": "eats",
+        "pattern": "dispatched",
+        "aliases": []
+      },
+      {
+        "slug": "chef",
+        "label": "Chef",
+        "category": "eats",
+        "pattern": "dispatched",
+        "aliases": []
+      },
+      {
+        "slug": "food-experience",
+        "label": "Food Experience",
+        "category": "eats",
+        "pattern": "departure",
+        "aliases": []
+      },
+      {
+        "slug": "food-truck",
+        "label": "Food Truck",
+        "category": "eats",
+        "pattern": "covers",
+        "aliases": []
+      },
+      {
+        "slug": "restaurant",
+        "label": "Restaurant",
+        "category": "eats",
+        "pattern": "covers",
+        "aliases": []
+      },
+      {
+        "slug": "equipment-rental",
+        "label": "Equipment Rental",
+        "category": "rides",
+        "pattern": "self_drive",
+        "aliases": []
+      },
+      {
+        "slug": "private-transfer",
+        "label": "Private Transfer",
+        "category": "rides",
+        "pattern": "transport",
+        "aliases": []
+      },
+      {
+        "slug": "shuttle",
+        "label": "Shuttle",
+        "category": "rides",
+        "pattern": "transport",
+        "aliases": []
+      },
+      {
+        "slug": "taxi",
+        "label": "Taxi",
+        "category": "rides",
+        "pattern": "transport",
+        "aliases": []
+      },
+      {
+        "slug": "vehicle-rental",
+        "label": "Vehicle Rental",
+        "category": "rides",
+        "pattern": "self_drive",
+        "aliases": []
+      },
+      {
+        "slug": "vessel-rental",
+        "label": "Vessel Rental",
+        "category": "rides",
+        "pattern": "self_drive",
+        "aliases": []
+      },
+      {
+        "slug": "water-taxi",
+        "label": "Water Taxi",
+        "category": "rides",
+        "pattern": "transport",
+        "aliases": []
+      },
+      {
+        "slug": "chartered",
+        "label": "Chartered Flight",
+        "category": "flights",
+        "pattern": "exclusive",
+        "aliases": []
+      },
+      {
+        "slug": "scheduled",
+        "label": "Scheduled Flight",
+        "category": "flights",
+        "pattern": "transport",
+        "aliases": []
+      },
+      {
+        "slug": "beauty",
+        "label": "Beauty",
+        "category": "services",
+        "pattern": "dispatched",
+        "aliases": []
+      },
+      {
+        "slug": "business-services",
+        "label": "Business Services",
+        "category": "services",
+        "pattern": "dispatched",
+        "aliases": []
+      },
+      {
+        "slug": "childcare",
+        "label": "Childcare",
+        "category": "services",
+        "pattern": "dispatched",
+        "aliases": []
+      },
+      {
+        "slug": "concierge",
+        "label": "Concierge",
+        "category": "services",
+        "pattern": "dispatched",
+        "aliases": []
+      },
+      {
+        "slug": "event-services",
+        "label": "Event Services",
+        "category": "services",
+        "pattern": "dispatched",
+        "aliases": []
+      },
+      {
+        "slug": "housekeeping",
+        "label": "Housekeeping",
+        "category": "services",
+        "pattern": "dispatched",
+        "aliases": []
+      },
+      {
+        "slug": "laundry",
+        "label": "Laundry",
+        "category": "services",
+        "pattern": "dispatched",
+        "aliases": []
+      },
+      {
+        "slug": "marine-services",
+        "label": "Marine Services",
+        "category": "services",
+        "pattern": "dispatched",
+        "aliases": []
+      },
+      {
+        "slug": "pet-care",
+        "label": "Pet Care",
+        "category": "services",
+        "pattern": "dispatched",
+        "aliases": []
+      },
+      {
+        "slug": "provisioning",
+        "label": "Provisioning",
+        "category": "services",
+        "pattern": "dispatched",
+        "aliases": []
+      },
+      {
+        "slug": "spa",
+        "label": "Spa",
+        "category": "services",
+        "pattern": "dispatched",
+        "aliases": []
+      }
+    ],
+    "facets": {
+      "activity_kind": {
+        "cardinality": "multi",
+        "source": "asked",
+        "values": [
+          {
+            "value": "art",
+            "label": "Art"
+          },
+          {
+            "value": "atv",
+            "label": "Atv"
+          },
+          {
+            "value": "balloon",
+            "label": "Balloon"
+          },
+          {
+            "value": "birding",
+            "label": "Birding"
+          },
+          {
+            "value": "canyoning",
+            "label": "Canyoning"
+          },
+          {
+            "value": "caving",
+            "label": "Caving"
+          },
+          {
+            "value": "climbing",
+            "label": "Climbing"
+          },
+          {
+            "value": "cooking",
+            "label": "Cooking"
+          },
+          {
+            "value": "culture",
+            "label": "Culture"
+          },
+          {
+            "value": "dance",
+            "label": "Dance"
+          },
+          {
+            "value": "dive",
+            "label": "Dive"
+          },
+          {
+            "value": "fitness",
+            "label": "Fitness"
+          },
+          {
+            "value": "flight_training",
+            "label": "Flight Training"
+          },
+          {
+            "value": "food",
+            "label": "Food"
+          },
+          {
+            "value": "helicopter",
+            "label": "Helicopter"
+          },
+          {
+            "value": "hiking",
+            "label": "Hiking"
+          },
+          {
+            "value": "history",
+            "label": "History"
+          },
+          {
+            "value": "jetski",
+            "label": "Jetski"
+          },
+          {
+            "value": "kayak",
+            "label": "Kayak"
+          },
+          {
+            "value": "music",
+            "label": "Music"
+          },
+          {
+            "value": "nature",
+            "label": "Nature"
+          },
+          {
+            "value": "paddleboard",
+            "label": "Paddleboard"
+          },
+          {
+            "value": "paraglide",
+            "label": "Paraglide"
+          },
+          {
+            "value": "photography",
+            "label": "Photography"
+          },
+          {
+            "value": "pottery",
+            "label": "Pottery"
+          },
+          {
+            "value": "sail",
+            "label": "Sail"
+          },
+          {
+            "value": "scenic_flight",
+            "label": "Scenic Flight"
+          },
+          {
+            "value": "sightseeing",
+            "label": "Sightseeing"
+          },
+          {
+            "value": "skydive",
+            "label": "Skydive"
+          },
+          {
+            "value": "snorkel",
+            "label": "Snorkel"
+          },
+          {
+            "value": "surf",
+            "label": "Surf"
+          },
+          {
+            "value": "wakeboard",
+            "label": "Wakeboard"
+          },
+          {
+            "value": "whale_watching",
+            "label": "Whale Watching"
+          },
+          {
+            "value": "wildlife",
+            "label": "Wildlife"
+          },
+          {
+            "value": "yoga",
+            "label": "Yoga"
+          },
+          {
+            "value": "zipline",
+            "label": "Zipline"
+          }
+        ]
+      },
+      "aircraft_class": {
+        "cardinality": "single",
+        "source": "asked",
+        "values": [
+          {
+            "value": "helicopter",
+            "label": "Helicopter"
+          },
+          {
+            "value": "jet",
+            "label": "Jet"
+          },
+          {
+            "value": "seaplane",
+            "label": "Seaplane"
+          },
+          {
+            "value": "turboprop",
+            "label": "Turboprop"
+          }
+        ]
+      },
+      "bar_kind": {
+        "cardinality": "single",
+        "source": "asked",
+        "values": [
+          {
+            "value": "beach",
+            "label": "Beach"
+          },
+          {
+            "value": "brewery",
+            "label": "Brewery"
+          },
+          {
+            "value": "cocktail",
+            "label": "Cocktail"
+          },
+          {
+            "value": "distillery",
+            "label": "Distillery"
+          },
+          {
+            "value": "nightclub",
+            "label": "Nightclub"
+          },
+          {
+            "value": "rooftop",
+            "label": "Rooftop"
+          },
+          {
+            "value": "sports",
+            "label": "Sports"
+          },
+          {
+            "value": "wine",
+            "label": "Wine"
+          }
+        ]
+      },
+      "business_service_kind": {
+        "cardinality": "multi",
+        "source": "asked",
+        "values": [
+          {
+            "value": "assistant",
+            "label": "Assistant"
+          },
+          {
+            "value": "driver",
+            "label": "Driver"
+          },
+          {
+            "value": "it_support",
+            "label": "It Support"
+          },
+          {
+            "value": "security",
+            "label": "Security"
+          },
+          {
+            "value": "translator",
+            "label": "Translator"
+          }
+        ]
+      },
+      "charter_kind": {
+        "cardinality": "multi",
+        "source": "asked",
+        "values": [
+          {
+            "value": "day_sail",
+            "label": "Day Sail"
+          },
+          {
+            "value": "dive",
+            "label": "Dive"
+          },
+          {
+            "value": "fishing",
+            "label": "Fishing"
+          },
+          {
+            "value": "island_hopping",
+            "label": "Island Hopping"
+          },
+          {
+            "value": "overnight",
+            "label": "Overnight"
+          },
+          {
+            "value": "party",
+            "label": "Party"
+          },
+          {
+            "value": "sunset",
+            "label": "Sunset"
+          }
+        ]
+      },
+      "cuisine": {
+        "cardinality": "multi",
+        "source": "asked",
+        "values": [
+          {
+            "value": "american",
+            "label": "American"
+          },
+          {
+            "value": "caribbean",
+            "label": "Caribbean"
+          },
+          {
+            "value": "chinese",
+            "label": "Chinese"
+          },
+          {
+            "value": "french",
+            "label": "French"
+          },
+          {
+            "value": "indian",
+            "label": "Indian"
+          },
+          {
+            "value": "italian",
+            "label": "Italian"
+          },
+          {
+            "value": "japanese",
+            "label": "Japanese"
+          },
+          {
+            "value": "mediterranean",
+            "label": "Mediterranean"
+          },
+          {
+            "value": "mexican",
+            "label": "Mexican"
+          },
+          {
+            "value": "seafood",
+            "label": "Seafood"
+          },
+          {
+            "value": "thai",
+            "label": "Thai"
+          },
+          {
+            "value": "vegan",
+            "label": "Vegan"
+          }
+        ]
+      },
+      "dwelling": {
+        "cardinality": "single",
+        "source": "asked",
+        "values": [
+          {
+            "value": "apartment",
+            "label": "Apartment"
+          },
+          {
+            "value": "bungalow",
+            "label": "Bungalow"
+          },
+          {
+            "value": "cabin",
+            "label": "Cabin"
+          },
+          {
+            "value": "condo",
+            "label": "Condo"
+          },
+          {
+            "value": "cottage",
+            "label": "Cottage"
+          },
+          {
+            "value": "dome",
+            "label": "Dome"
+          },
+          {
+            "value": "glamping",
+            "label": "Glamping"
+          },
+          {
+            "value": "house",
+            "label": "House"
+          },
+          {
+            "value": "loft",
+            "label": "Loft"
+          },
+          {
+            "value": "rv",
+            "label": "Rv"
+          },
+          {
+            "value": "tent",
+            "label": "Tent"
+          },
+          {
+            "value": "tiny_home",
+            "label": "Tiny Home"
+          },
+          {
+            "value": "townhome",
+            "label": "Townhome"
+          },
+          {
+            "value": "treehouse",
+            "label": "Treehouse"
+          },
+          {
+            "value": "villa",
+            "label": "Villa"
+          },
+          {
+            "value": "yurt",
+            "label": "Yurt"
+          }
+        ]
+      },
+      "equipment_kind": {
+        "cardinality": "multi",
+        "source": "asked",
+        "values": [
+          {
+            "value": "av",
+            "label": "Av"
+          },
+          {
+            "value": "baby",
+            "label": "Baby"
+          },
+          {
+            "value": "beach",
+            "label": "Beach"
+          },
+          {
+            "value": "camping",
+            "label": "Camping"
+          },
+          {
+            "value": "dive",
+            "label": "Dive"
+          },
+          {
+            "value": "mobility",
+            "label": "Mobility"
+          },
+          {
+            "value": "sports",
+            "label": "Sports"
+          }
+        ]
+      },
+      "event_kind": {
+        "cardinality": "multi",
+        "source": "asked",
+        "values": [
+          {
+            "value": "birthday",
+            "label": "Birthday"
+          },
+          {
+            "value": "celebration",
+            "label": "Celebration"
+          },
+          {
+            "value": "comedy",
+            "label": "Comedy"
+          },
+          {
+            "value": "concert",
+            "label": "Concert"
+          },
+          {
+            "value": "conference",
+            "label": "Conference"
+          },
+          {
+            "value": "corporate",
+            "label": "Corporate"
+          },
+          {
+            "value": "festival",
+            "label": "Festival"
+          },
+          {
+            "value": "pageant",
+            "label": "Pageant"
+          },
+          {
+            "value": "parade",
+            "label": "Parade"
+          },
+          {
+            "value": "race",
+            "label": "Race"
+          },
+          {
+            "value": "regatta",
+            "label": "Regatta"
+          },
+          {
+            "value": "retreat",
+            "label": "Retreat"
+          },
+          {
+            "value": "reunion",
+            "label": "Reunion"
+          },
+          {
+            "value": "sports",
+            "label": "Sports"
+          },
+          {
+            "value": "theatre",
+            "label": "Theatre"
+          },
+          {
+            "value": "wedding",
+            "label": "Wedding"
+          }
+        ]
+      },
+      "event_service_kind": {
+        "cardinality": "multi",
+        "source": "asked",
+        "values": [
+          {
+            "value": "av",
+            "label": "Av"
+          },
+          {
+            "value": "band",
+            "label": "Band"
+          },
+          {
+            "value": "decor",
+            "label": "Decor"
+          },
+          {
+            "value": "dj",
+            "label": "Dj"
+          },
+          {
+            "value": "florist",
+            "label": "Florist"
+          },
+          {
+            "value": "photographer",
+            "label": "Photographer"
+          },
+          {
+            "value": "planner",
+            "label": "Planner"
+          },
+          {
+            "value": "videographer",
+            "label": "Videographer"
+          }
+        ]
+      },
+      "intensity": {
+        "cardinality": "single",
+        "source": "asked",
+        "values": [
+          {
+            "value": "active",
+            "label": "Active"
+          },
+          {
+            "value": "moderate",
+            "label": "Moderate"
+          },
+          {
+            "value": "relaxed",
+            "label": "Relaxed"
+          }
+        ]
+      },
+      "lodging_style": {
+        "cardinality": "single",
+        "source": "asked",
+        "values": [
+          {
+            "value": "aparthotel",
+            "label": "Aparthotel"
+          },
+          {
+            "value": "bnb",
+            "label": "Bnb"
+          },
+          {
+            "value": "boutique",
+            "label": "Boutique"
+          },
+          {
+            "value": "guesthouse",
+            "label": "Guesthouse"
+          },
+          {
+            "value": "hotel",
+            "label": "Hotel"
+          },
+          {
+            "value": "inn",
+            "label": "Inn"
+          },
+          {
+            "value": "resort",
+            "label": "Resort"
+          }
+        ]
+      },
+      "marine_service_kind": {
+        "cardinality": "multi",
+        "source": "asked",
+        "values": [
+          {
+            "value": "captain",
+            "label": "Captain"
+          },
+          {
+            "value": "cleaning",
+            "label": "Cleaning"
+          },
+          {
+            "value": "crew",
+            "label": "Crew"
+          },
+          {
+            "value": "dockage",
+            "label": "Dockage"
+          },
+          {
+            "value": "maintenance",
+            "label": "Maintenance"
+          },
+          {
+            "value": "provisioning",
+            "label": "Provisioning"
+          }
+        ]
+      },
+      "mode": {
+        "cardinality": "single",
+        "source": "asked",
+        "values": [
+          {
+            "value": "air",
+            "label": "Air"
+          },
+          {
+            "value": "land",
+            "label": "Land"
+          },
+          {
+            "value": "water",
+            "label": "Water"
+          }
+        ]
+      },
+      "occasion": {
+        "cardinality": "multi",
+        "source": "asked",
+        "values": [
+          {
+            "value": "business",
+            "label": "Business"
+          },
+          {
+            "value": "celebration",
+            "label": "Celebration"
+          },
+          {
+            "value": "family",
+            "label": "Family"
+          },
+          {
+            "value": "friends",
+            "label": "Friends"
+          },
+          {
+            "value": "romantic",
+            "label": "Romantic"
+          },
+          {
+            "value": "solo",
+            "label": "Solo"
+          },
+          {
+            "value": "wellness",
+            "label": "Wellness"
+          }
+        ]
+      },
+      "service_style": {
+        "cardinality": "single",
+        "source": "asked",
+        "values": [
+          {
+            "value": "buffet",
+            "label": "Buffet"
+          },
+          {
+            "value": "casual",
+            "label": "Casual"
+          },
+          {
+            "value": "counter",
+            "label": "Counter"
+          },
+          {
+            "value": "fine_dining",
+            "label": "Fine Dining"
+          },
+          {
+            "value": "street",
+            "label": "Street"
+          },
+          {
+            "value": "tasting_menu",
+            "label": "Tasting Menu"
+          }
+        ]
+      },
+      "setting": {
+        "cardinality": "single",
+        "source": "asked",
+        "values": [
+          {
+            "value": "beachfront",
+            "label": "Beachfront"
+          },
+          {
+            "value": "countryside",
+            "label": "Countryside"
+          },
+          {
+            "value": "forest",
+            "label": "Forest"
+          },
+          {
+            "value": "lakefront",
+            "label": "Lakefront"
+          },
+          {
+            "value": "marina",
+            "label": "Marina"
+          },
+          {
+            "value": "mountain",
+            "label": "Mountain"
+          },
+          {
+            "value": "ocean_view",
+            "label": "Ocean View"
+          },
+          {
+            "value": "resort_grounds",
+            "label": "Resort Grounds"
+          },
+          {
+            "value": "riverside",
+            "label": "Riverside"
+          },
+          {
+            "value": "town_centre",
+            "label": "Town Centre"
+          }
+        ]
+      },
+      "treatment_kind": {
+        "cardinality": "multi",
+        "source": "asked",
+        "values": [
+          {
+            "value": "barber",
+            "label": "Barber"
+          },
+          {
+            "value": "body",
+            "label": "Body"
+          },
+          {
+            "value": "facial",
+            "label": "Facial"
+          },
+          {
+            "value": "hair",
+            "label": "Hair"
+          },
+          {
+            "value": "makeup",
+            "label": "Makeup"
+          },
+          {
+            "value": "massage",
+            "label": "Massage"
+          },
+          {
+            "value": "nails",
+            "label": "Nails"
+          }
+        ]
+      },
+      "vehicle_class": {
+        "cardinality": "single",
+        "source": "asked",
+        "values": [
+          {
+            "value": "atv",
+            "label": "Atv"
+          },
+          {
+            "value": "bicycle",
+            "label": "Bicycle"
+          },
+          {
+            "value": "car",
+            "label": "Car"
+          },
+          {
+            "value": "convertible",
+            "label": "Convertible"
+          },
+          {
+            "value": "e_bike",
+            "label": "E Bike"
+          },
+          {
+            "value": "exotic",
+            "label": "Exotic"
+          },
+          {
+            "value": "golf_cart",
+            "label": "Golf Cart"
+          },
+          {
+            "value": "moped",
+            "label": "Moped"
+          },
+          {
+            "value": "motorcycle",
+            "label": "Motorcycle"
+          },
+          {
+            "value": "mountain_bike",
+            "label": "Mountain Bike"
+          },
+          {
+            "value": "scooter",
+            "label": "Scooter"
+          },
+          {
+            "value": "suv",
+            "label": "Suv"
+          },
+          {
+            "value": "truck",
+            "label": "Truck"
+          },
+          {
+            "value": "van",
+            "label": "Van"
+          }
+        ]
+      },
+      "venue_kind": {
+        "cardinality": "single",
+        "source": "asked",
+        "values": [
+          {
+            "value": "ballroom",
+            "label": "Ballroom"
+          },
+          {
+            "value": "beach",
+            "label": "Beach"
+          },
+          {
+            "value": "beach_club",
+            "label": "Beach Club"
+          },
+          {
+            "value": "garden",
+            "label": "Garden"
+          },
+          {
+            "value": "meeting_room",
+            "label": "Meeting Room"
+          },
+          {
+            "value": "pool_club",
+            "label": "Pool Club"
+          },
+          {
+            "value": "private_island",
+            "label": "Private Island"
+          },
+          {
+            "value": "rooftop",
+            "label": "Rooftop"
+          },
+          {
+            "value": "studio",
+            "label": "Studio"
+          }
+        ]
+      },
+      "vessel_class": {
+        "cardinality": "single",
+        "source": "asked",
+        "values": [
+          {
+            "value": "catamaran",
+            "label": "Catamaran"
+          },
+          {
+            "value": "dinghy",
+            "label": "Dinghy"
+          },
+          {
+            "value": "houseboat",
+            "label": "Houseboat"
+          },
+          {
+            "value": "jetski",
+            "label": "Jetski"
+          },
+          {
+            "value": "motorboat",
+            "label": "Motorboat"
+          },
+          {
+            "value": "sailboat",
+            "label": "Sailboat"
+          },
+          {
+            "value": "yacht",
+            "label": "Yacht"
+          }
+        ]
+      },
+      "weather": {
+        "cardinality": "single",
+        "source": "asked",
+        "values": [
+          {
+            "value": "indoor",
+            "label": "Indoor"
+          },
+          {
+            "value": "outdoor",
+            "label": "Outdoor"
+          },
+          {
+            "value": "weather_dependent",
+            "label": "Weather Dependent"
+          }
+        ]
+      },
+      "access": {
+        "cardinality": "multi",
+        "source": "derived",
+        "values": [
+          {
+            "value": "service_animal",
+            "label": "Service Animal"
+          },
+          {
+            "value": "step_free",
+            "label": "Step Free"
+          },
+          {
+            "value": "wheelchair",
+            "label": "Wheelchair"
+          }
+        ]
+      },
+      "age:min": {
+        "cardinality": "single",
+        "source": "derived",
+        "values": []
+      },
+      "booking": {
+        "cardinality": "single",
+        "source": "derived",
+        "values": [
+          {
+            "value": "instant",
+            "label": "Instant"
+          },
+          {
+            "value": "request",
+            "label": "Request"
+          }
+        ]
+      },
+      "cancellation": {
+        "cardinality": "single",
+        "source": "derived",
+        "values": [
+          {
+            "value": "flexible",
+            "label": "Flexible"
+          },
+          {
+            "value": "moderate",
+            "label": "Moderate"
+          },
+          {
+            "value": "strict",
+            "label": "Strict"
+          }
+        ]
+      },
+      "capacity:max": {
+        "cardinality": "single",
+        "source": "derived",
+        "values": []
+      },
+      "capacity:min": {
+        "cardinality": "single",
+        "source": "derived",
+        "values": []
+      },
+      "crew:included": {
+        "cardinality": "single",
+        "source": "derived",
+        "values": []
+      },
+      "deposit:required": {
+        "cardinality": "single",
+        "source": "derived",
+        "values": []
+      },
+      "duration:band": {
+        "cardinality": "single",
+        "source": "derived",
+        "values": [
+          {
+            "value": "full_day",
+            "label": "Full Day"
+          },
+          {
+            "value": "half_day",
+            "label": "Half Day"
+          },
+          {
+            "value": "multi_day",
+            "label": "Multi Day"
+          },
+          {
+            "value": "under_1h",
+            "label": "Under 1H"
+          }
+        ]
+      },
+      "geo:area": {
+        "cardinality": "single",
+        "source": "derived",
+        "values": []
+      },
+      "geo:coords": {
+        "cardinality": "single",
+        "source": "derived",
+        "values": []
+      },
+      "geo:region": {
+        "cardinality": "single",
+        "source": "derived",
+        "values": []
+      },
+      "group:type": {
+        "cardinality": "single",
+        "source": "derived",
+        "values": [
+          {
+            "value": "couple",
+            "label": "Couple"
+          },
+          {
+            "value": "large",
+            "label": "Large"
+          },
+          {
+            "value": "small",
+            "label": "Small"
+          },
+          {
+            "value": "solo",
+            "label": "Solo"
+          }
+        ]
+      },
+      "licence:required": {
+        "cardinality": "single",
+        "source": "derived",
+        "values": []
+      },
+      "party": {
+        "cardinality": "single",
+        "source": "derived",
+        "values": [
+          {
+            "value": "private",
+            "label": "Private"
+          },
+          {
+            "value": "shared",
+            "label": "Shared"
+          }
+        ]
+      },
+      "pets:allowed": {
+        "cardinality": "single",
+        "source": "derived",
+        "values": []
+      },
+      "price:band": {
+        "cardinality": "single",
+        "source": "derived",
+        "values": [
+          {
+            "value": "1",
+            "label": "1"
+          },
+          {
+            "value": "2",
+            "label": "2"
+          },
+          {
+            "value": "3",
+            "label": "3"
+          },
+          {
+            "value": "4",
+            "label": "4"
+          }
+        ]
+      },
+      "season:months": {
+        "cardinality": "multi",
+        "source": "derived",
+        "values": []
+      },
+      "tier": {
+        "cardinality": "single",
+        "source": "derived",
+        "values": [
+          {
+            "value": "budget",
+            "label": "Budget"
+          },
+          {
+            "value": "luxury",
+            "label": "Luxury"
+          },
+          {
+            "value": "premium",
+            "label": "Premium"
+          },
+          {
+            "value": "standard",
+            "label": "Standard"
+          }
+        ]
+      }
+    }
+  },
+  "seed_v2": {
+    "resource_kinds_and_subkinds": {
+      "vessel": [
+        "yacht",
+        "catamaran",
+        "sailboat",
+        "center_console",
+        "ferry",
+        "dinghy",
+        "water_taxi"
+      ],
+      "vehicle": [
+        "car",
+        "suv",
+        "van",
+        "shuttle",
+        "atv",
+        "scooter",
+        "taxi",
+        "golf_cart"
+      ],
+      "aircraft": [
+        "jet",
+        "turboprop",
+        "helicopter",
+        "seaplane"
+      ],
+      "building": [
+        "home",
+        "villa",
+        "apartment",
+        "hotel",
+        "restaurant",
+        "coworking_floor",
+        "shop"
+      ],
+      "space": [
+        "room",
+        "bedroom",
+        "bathroom",
+        "kitchen",
+        "pool",
+        "table",
+        "desk",
+        "meeting_room",
+        "cabana",
+        "venue_hall",
+        "suite",
+        "facility"
+      ],
+      "place": [
+        "beach",
+        "park",
+        "trail",
+        "dock",
+        "dive_site",
+        "snorkel_site",
+        "viewpoint"
+      ],
+      "person": [
+        "captain",
+        "crew",
+        "chef",
+        "guide",
+        "therapist",
+        "instructor"
+      ],
+      "equipment": [
+        "jetski",
+        "kayak",
+        "paddleboard",
+        "dive_gear",
+        "snorkel_kit",
+        "bicycle",
+        "generic"
+      ]
+    },
+    "primary_categories": [
+      "stays",
+      "activities",
+      "dining",
+      "transportation",
+      "events",
+      "services",
+      "shopping",
+      "flights"
+    ],
+    "listing_categories": [
+      "activity",
+      "service",
+      "stay",
+      "dining",
+      "event",
+      "ride",
+      "taxi"
+    ]
+  }
+}

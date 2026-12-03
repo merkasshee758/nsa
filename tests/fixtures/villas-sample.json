@@ -1,0 +1,184 @@
+{
+  "schema_version": "2.0",
+  "workspaces": [
+    {
+      "name": "Ultimate villas sample",
+      "location": {
+        "country_code": "VI",
+        "city": "Cruz Bay"
+      },
+      "resources": [
+        {
+          "id": "res_bay",
+          "name": "Bay House",
+          "type": "home",
+          "kind": "building",
+          "subkind": "villa"
+        },
+        {
+          "id": "res_bay_bed",
+          "name": "Bedroom 1",
+          "type": "room",
+          "kind": "space",
+          "subkind": "bedroom",
+          "parent_id": "res_bay"
+        },
+        {
+          "id": "res_bay_pool",
+          "name": "Pool",
+          "type": "facility",
+          "kind": "space",
+          "subkind": "pool",
+          "parent_id": "res_bay",
+          "attributes": {
+            "length_ft": 30
+          },
+          "amenities": [
+            {
+              "key": "hot_tub",
+              "quantity": 1,
+              "details": {
+                "seats": 4,
+                "heated": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "res_hill",
+          "name": "Hill House",
+          "type": "home",
+          "kind": "building",
+          "subkind": "villa"
+        },
+        {
+          "id": "res_hill_bed",
+          "name": "Hill bedroom 1",
+          "type": "room",
+          "kind": "space",
+          "subkind": "bedroom",
+          "parent_id": "res_hill"
+        },
+        {
+          "id": "res_car",
+          "name": "Jeep Sample",
+          "type": "car",
+          "kind": "vehicle",
+          "subkind": "car"
+        },
+        {
+          "id": "res_ridge",
+          "name": "Ridge House",
+          "type": "home",
+          "kind": "building",
+          "subkind": "villa"
+        }
+      ],
+      "rules": [
+        {
+          "id": "r_price",
+          "name": "Bay nightly rate",
+          "type": "pricing",
+          "value": "300",
+          "currency": "USD",
+          "frequency": "per_night"
+        },
+        {
+          "id": "r_cancel",
+          "name": "Bay cancellation",
+          "type": "policy",
+          "subtype": "cancellation",
+          "description": "Full refund 7 days before"
+        }
+      ],
+      "listings": [
+        {
+          "id": "l_bay",
+          "name": "Bay House",
+          "category": "stay",
+          "primary_category": "stays",
+          "lifecycle_state": "active",
+          "is_bookable": true,
+          "rule_ids": [
+            "r_price",
+            "r_cancel"
+          ],
+          "composition": [
+            {
+              "slot": "space",
+              "resource_kind": "building",
+              "resource_ids": [
+                "res_bay"
+              ],
+              "quantity": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "l_hill",
+          "name": "Hill House",
+          "category": "stay",
+          "primary_category": "stays",
+          "lifecycle_state": "active",
+          "is_bookable": true,
+          "rule_ids": [
+            "r_price",
+            "r_cancel"
+          ],
+          "composition": [
+            {
+              "slot": "space",
+              "resource_kind": "building",
+              "resource_ids": [
+                "res_hill"
+              ],
+              "quantity": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "l_ridge",
+          "name": "Ridge House listing",
+          "category": "stay",
+          "primary_category": "stays",
+          "lifecycle_state": "active",
+          "is_bookable": true,
+          "rule_ids": [
+            "r_price",
+            "r_cancel"
+          ],
+          "composition": [
+            {
+              "slot": "space",
+              "resource_kind": "building",
+              "resource_ids": [
+                "res_ridge"
+              ],
+              "quantity": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "identities": [
+        {
+          "email": "owner@example.com",
+          "display_name": "Owner Sample",
+          "grants": [
+            {
+              "relation": "owner"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

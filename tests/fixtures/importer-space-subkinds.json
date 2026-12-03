@@ -1,0 +1,19 @@
+{
+  "source": "services/import/service/seed_schema_v2.go line 26 (the real importer's fixed list)",
+  "space_subkinds": [
+    "room",
+    "bedroom",
+    "bathroom",
+    "kitchen",
+    "pool",
+    "table",
+    "desk",
+    "meeting_room",
+    "cabana",
+    "venue_hall",
+    "suite",
+    "facility",
+    "cottage",
+    "boathouse"
+  ]
+}

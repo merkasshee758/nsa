@@ -1,0 +1,10 @@
+/* generated from DESIGN.md by audit-design-system-consistency.mjs; do not edit. */
+/* tokens.css ships the generator placeholder accent #2563eb; DESIGN.md names the brand primary (the original hand-written override) */
+:root {
+  --accent: #9333ea;
+  --meta: #9333ea;
+  --focus-ring: 0 0 0 4px rgba(147, 51, 234, 0.22);
+  --success: #10b981;
+  --danger: #ef4444;
+  --fg: #09090b;
+}

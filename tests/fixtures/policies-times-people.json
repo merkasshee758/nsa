@@ -1,0 +1,144 @@
+{
+  "schema_version": "2.0",
+  "workspaces": [
+    {
+      "name": "Policy and times sample",
+      "location": {
+        "country_code": "VI",
+        "city": "Cruz Bay"
+      },
+      "resources": [
+        {
+          "id": "res_villa",
+          "name": "Sample villa",
+          "type": "space",
+          "kind": "space",
+          "subkind": "bedroom"
+        }
+      ],
+      "rules": [
+        {
+          "id": "r_cancel_a",
+          "name": "Flexible cancellation",
+          "type": "policy",
+          "subtype": "cancellation",
+          "description": "Full refund 7 days before"
+        },
+        {
+          "id": "r_cancel_b",
+          "name": "Strict cancellation",
+          "type": "policy",
+          "subtype": "cancellation",
+          "description": "No refund inside 30 days"
+        },
+        {
+          "id": "r_cancel_c",
+          "name": "Only cancellation",
+          "type": "policy",
+          "subtype": "cancellation",
+          "description": "Full refund 14 days before"
+        },
+        {
+          "id": "r_times",
+          "name": "Stay times",
+          "type": "policy",
+          "subtype": "access",
+          "check_in_time": "04:00 PM",
+          "check_out_time": "11:00 AM"
+        },
+        {
+          "id": "r_odd_times",
+          "name": "Odd times",
+          "type": "policy",
+          "subtype": "access",
+          "check_in_time": "around noon",
+          "check_out_time": "11:00 AM"
+        },
+        {
+          "id": "r_price",
+          "name": "Sample villa nightly rate",
+          "type": "pricing",
+          "value": "150000",
+          "currency": "USD",
+          "frequency": "per_night"
+        }
+      ],
+      "listings": [
+        {
+          "id": "l_two",
+          "name": "Villa Two Policies",
+          "category": "stay",
+          "primary_category": "stays",
+          "lifecycle_state": "active",
+          "is_bookable": true,
+          "rule_ids": [
+            "r_cancel_a",
+            "r_cancel_b",
+            "r_times",
+            "r_price"
+          ],
+          "composition": [
+            {
+              "slot": "space",
+              "resource_kind": "space",
+              "resource_ids": [
+                "res_villa"
+              ],
+              "quantity": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "l_one",
+          "name": "Villa One Policy",
+          "category": "stay",
+          "primary_category": "stays",
+          "lifecycle_state": "active",
+          "is_bookable": true,
+          "rule_ids": [
+            "r_cancel_c",
+            "r_odd_times",
+            "r_price"
+          ],
+          "composition": [
+            {
+              "slot": "space",
+              "resource_kind": "space",
+              "resource_ids": [
+                "res_villa"
+              ],
+              "quantity": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "identities": [
+        {
+          "email": "owner@example.com",
+          "display_name": "Owner Sample",
+          "grants": [
+            {
+              "relation": "owner"
+            }
+          ]
+        },
+        {
+          "email": "ana@example.com",
+          "display_name": "Ana Sample",
+          "phone": "+1 340 555 0100",
+          "grants": [
+            {
+              "relation": "manager"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

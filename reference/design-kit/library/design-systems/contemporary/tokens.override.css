@@ -1,0 +1,13 @@
+/* generated from DESIGN.md by audit-design-system-consistency.mjs; do not edit. */
+/* tokens.css ships the generator placeholder accent #2563eb; DESIGN.md names the brand primary (the original hand-written override); tokens.css body font is the Inter placeholder */
+:root {
+  --accent: #c800df;
+  --meta: #c800df;
+  --focus-ring: 0 0 0 4px rgba(200, 0, 223, 0.22);
+  --warn: #d97706;
+  --danger: #dc2626;
+  --fg: #111827;
+  --font-body: Jost, system-ui, sans-serif;
+  --font-display: Jost, system-ui, sans-serif;
+  --font-mono: "Overpass Mono", ui-monospace, Menlo, monospace;
+}

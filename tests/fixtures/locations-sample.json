@@ -1,0 +1,121 @@
+{
+  "schema_version": "2.0",
+  "workspaces": [
+    {
+      "name": "Locations sample",
+      "location": {
+        "address": "1 Harbour Road, Cruz Bay",
+        "city": "Cruz Bay",
+        "country_code": "VI",
+        "latitude": 18.334,
+        "longitude": -64.795
+      },
+      "resources": [
+        {
+          "id": "res_villa",
+          "name": "Villa Sample",
+          "kind": "building",
+          "subkind": "villa",
+          "location": {
+            "address": "North Shore Road 12",
+            "latitude": 18.352,
+            "longitude": -64.761
+          }
+        },
+        {
+          "id": "res_car",
+          "name": "Jeep Sample",
+          "kind": "vehicle",
+          "subkind": "car",
+          "location": {
+            "address": "Jeep Sample yard, Cruz Bay",
+            "latitude": 18.337,
+            "longitude": -64.794
+          }
+        }
+      ],
+      "rules": [
+        {
+          "id": "r_villa_rate",
+          "name": "Villa Sample nightly rate",
+          "type": "pricing",
+          "value": "150000",
+          "currency": "USD",
+          "frequency": "per_night"
+        },
+        {
+          "id": "r_jeep_rate",
+          "name": "Jeep Sample daily rate",
+          "type": "pricing",
+          "value": "12000",
+          "currency": "USD",
+          "frequency": "per_day"
+        }
+      ],
+      "listings": [
+        {
+          "id": "l_villa",
+          "name": "Villa Sample stay",
+          "category": "stay",
+          "primary_category": "stays",
+          "lifecycle_state": "active",
+          "is_bookable": true,
+          "rule_ids": [
+            "r_villa_rate"
+          ],
+          "composition": [
+            {
+              "slot": "space",
+              "resource_kind": "space",
+              "resource_ids": [
+                "res_villa"
+              ],
+              "quantity": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "l_car",
+          "name": "Jeep Sample rental",
+          "category": "ride",
+          "primary_category": "transportation",
+          "lifecycle_state": "active",
+          "is_bookable": true,
+          "rule_ids": [
+            "r_jeep_rate"
+          ],
+          "composition": [
+            {
+              "slot": "vehicle",
+              "resource_kind": "vehicle",
+              "resource_ids": [
+                "res_car"
+              ],
+              "quantity": [
+                1,
+                1
+              ]
+            }
+          ],
+          "locations": [
+            {
+              "role": "pickup",
+              "address": "Cruz Bay ferry dock",
+              "latitude": 18.3375,
+              "longitude": -64.7945
+            },
+            {
+              "role": "dropoff",
+              "address": "Red Hook ferry dock",
+              "latitude": 18.319,
+              "longitude": -64.834
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

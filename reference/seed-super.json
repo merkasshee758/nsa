@@ -1,0 +1,1470 @@
+{
+  "schema_version": "2.0",
+  "workspaces": [
+    {
+      "name": "Belle Vue Villa",
+      "location": {
+        "address": "Bay Walk Mall, Office 12",
+        "city": "Rodney Bay",
+        "country_code": "LC",
+        "latitude": 14.0755,
+        "longitude": -60.9525
+      },
+      "identities": [
+        {
+          "email": "owner@bellevuevilla.example",
+          "display_name": "Belle Vue Villa",
+          "grants": [
+            {
+              "relation": "owner"
+            }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "id": "res_house",
+          "name": "Belle Vue Villa",
+          "type": "property",
+          "kind": "building",
+          "subkind": "villa",
+          "description": "Three-bedroom villa above Cap Estate.",
+          "capacity": 6,
+          "spaces": [
+            {
+              "id": "res_bed1",
+              "name": "Bedroom 1 (primary)",
+              "type": "room",
+              "kind": "space",
+              "subkind": "bedroom",
+              "parent_id": "res_house",
+              "capacity": 2,
+              "amenities": [
+                {
+                  "key": "air_conditioning",
+                  "quantity": 1,
+                  "details": {
+                    "type": "split",
+                    "remote": true
+                  }
+                },
+                {
+                  "key": "ceiling_fan",
+                  "quantity": 1
+                },
+                {
+                  "key": "king_bed",
+                  "quantity": 1,
+                  "details": {
+                    "size": "king"
+                  }
+                },
+                {
+                  "key": "wardrobe",
+                  "quantity": 1
+                }
+              ]
+            },
+            {
+              "id": "res_bath1",
+              "name": "Bedroom 1 en-suite",
+              "type": "room",
+              "kind": "space",
+              "subkind": "bathroom",
+              "parent_id": "res_bed1",
+              "amenities": [
+                {
+                  "key": "hot_water",
+                  "details": {
+                    "source": "solar"
+                  }
+                },
+                {
+                  "key": "rain_shower",
+                  "quantity": 1,
+                  "details": {
+                    "style": "rain"
+                  }
+                },
+                {
+                  "key": "toiletries",
+                  "details": {
+                    "items": [
+                      "shampoo",
+                      "soap",
+                      "lotion"
+                    ]
+                  }
+                },
+                {
+                  "key": "towels"
+                }
+              ]
+            },
+            {
+              "id": "res_bed2",
+              "name": "Bedroom 2",
+              "type": "room",
+              "kind": "space",
+              "subkind": "bedroom",
+              "parent_id": "res_house",
+              "capacity": 2,
+              "amenities": [
+                {
+                  "key": "air_conditioning",
+                  "quantity": 1,
+                  "details": {
+                    "type": "split"
+                  }
+                },
+                {
+                  "key": "twin_beds",
+                  "quantity": 2,
+                  "details": {
+                    "size": "twin"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "res_bed3",
+              "name": "Bedroom 3",
+              "type": "room",
+              "kind": "space",
+              "subkind": "bedroom",
+              "parent_id": "res_house",
+              "capacity": 2,
+              "amenities": [
+                {
+                  "key": "ceiling_fan",
+                  "quantity": 1
+                },
+                {
+                  "key": "queen_bed",
+                  "quantity": 1,
+                  "details": {
+                    "size": "queen"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "res_bath2",
+              "name": "Shared bathroom",
+              "type": "room",
+              "kind": "space",
+              "subkind": "bathroom",
+              "parent_id": "res_house",
+              "amenities": [
+                {
+                  "key": "hot_water",
+                  "details": {
+                    "source": "solar"
+                  }
+                },
+                {
+                  "key": "shower",
+                  "quantity": 1,
+                  "details": {
+                    "style": "walk_in"
+                  }
+                },
+                {
+                  "key": "towels"
+                }
+              ]
+            },
+            {
+              "id": "res_kitchen",
+              "name": "Kitchen",
+              "type": "room",
+              "kind": "space",
+              "subkind": "kitchen",
+              "parent_id": "res_house",
+              "amenities": [
+                {
+                  "key": "stove",
+                  "quantity": 1,
+                  "details": {
+                    "fuel": "gas",
+                    "burners": 6,
+                    "grade": "industrial"
+                  }
+                },
+                {
+                  "key": "microwave",
+                  "quantity": 1
+                },
+                {
+                  "key": "toaster_oven",
+                  "quantity": 1
+                },
+                {
+                  "key": "coffee_maker",
+                  "quantity": 1,
+                  "details": {
+                    "type": "espresso"
+                  }
+                },
+                {
+                  "key": "refrigerator",
+                  "quantity": 1,
+                  "details": {
+                    "size": "full"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "res_living",
+              "name": "Living room",
+              "type": "room",
+              "kind": "space",
+              "subkind": "room",
+              "parent_id": "res_house",
+              "amenities": [
+                {
+                  "key": "sofa",
+                  "quantity": 1,
+                  "details": {
+                    "seats": 4
+                  }
+                },
+                {
+                  "key": "tv",
+                  "quantity": 1,
+                  "details": {
+                    "size_in": 65,
+                    "smart": true
+                  }
+                },
+                {
+                  "key": "ceiling_fan",
+                  "quantity": 2
+                }
+              ]
+            },
+            {
+              "id": "res_pool",
+              "name": "Infinity pool",
+              "type": "facility",
+              "kind": "space",
+              "subkind": "pool",
+              "parent_id": "res_house",
+              "attributes": {
+                "length_ft": 30
+              },
+              "amenities": [
+                {
+                  "key": "loungers",
+                  "quantity": 4
+                },
+                {
+                  "key": "heated_pool",
+                  "details": {
+                    "availability": "on_request"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": {
+            "bedrooms": 3,
+            "bathrooms": 2,
+            "size_sqft": 2400
+          },
+          "amenities": [
+            {
+              "key": "wi_fi",
+              "details": {
+                "speed_mbps": 100,
+                "coverage": "whole_property"
+              }
+            },
+            {
+              "key": "electricity",
+              "details": {
+                "voltage": [
+                  "110",
+                  "220"
+                ],
+                "plug_types": [
+                  "A",
+                  "G"
+                ]
+              }
+            },
+            {
+              "key": "backup_generator",
+              "quantity": 1,
+              "details": {
+                "covers": "whole_house"
+              }
+            },
+            {
+              "key": "water",
+              "details": {
+                "drinkable": true,
+                "treatment": "filtered"
+              }
+            },
+            {
+              "key": "kitchen"
+            },
+            {
+              "key": "parking",
+              "quantity": 2,
+              "details": {
+                "type": "private",
+                "free": true
+              }
+            }
+          ],
+          "location": {
+            "address": "Cap Estate",
+            "city": "Gros Islet",
+            "country_code": "LC",
+            "latitude": 14.1003,
+            "longitude": -60.9381
+          }
+        }
+      ],
+      "rules": [
+        {
+          "id": "rul_rate_low",
+          "name": "Low season rate",
+          "type": "pricing",
+          "description": "$400 per night, 16 Apr to 14 Dec, minimum 3 nights",
+          "value": "40000",
+          "currency": "USD",
+          "frequency": "per_night",
+          "season": "low",
+          "season_start": "2026-04-16",
+          "season_end": "2026-12-14",
+          "min_days": 3
+        },
+        {
+          "id": "rul_rate_high",
+          "name": "High season rate",
+          "type": "pricing",
+          "description": "$550 per night, 15 Dec to 15 Apr, minimum 5 nights",
+          "value": "55000",
+          "currency": "USD",
+          "frequency": "per_night",
+          "season": "high",
+          "season_start": "2026-12-15",
+          "season_end": "2027-04-15",
+          "min_days": 5
+        },
+        {
+          "id": "rul_rate_peak",
+          "name": "Christmas and New Year rate",
+          "type": "pricing",
+          "description": "$750 per night, 20 Dec to 5 Jan, minimum 7 nights",
+          "value": "75000",
+          "currency": "USD",
+          "frequency": "per_night",
+          "season": "peak",
+          "season_start": "2026-12-20",
+          "season_end": "2027-01-05",
+          "min_days": 7
+        },
+        {
+          "id": "rul_weekend",
+          "name": "Weekend rate (low season)",
+          "type": "pricing",
+          "description": "$450 per night on Friday and Saturday in low season",
+          "value": "45000",
+          "currency": "USD",
+          "frequency": "per_night",
+          "season": "low",
+          "season_start": "2026-04-16",
+          "season_end": "2026-12-14",
+          "applicable_week_days": "friday,saturday"
+        },
+        {
+          "id": "rul_checkin",
+          "name": "Check-in and check-out",
+          "type": "availability",
+          "description": "Check-in from 3 PM, check-out by 11 AM",
+          "value": "checkin_checkout",
+          "check_in_time": "15:00",
+          "check_out_time": "11:00"
+        },
+        {
+          "id": "rul_closed",
+          "name": "Closed for maintenance",
+          "type": "availability",
+          "description": "Not bookable 1 Sep to 15 Oct (hurricane season maintenance)",
+          "value": "blocked",
+          "blocked_start": "2026-09-01",
+          "blocked_end": "2026-10-15"
+        },
+        {
+          "id": "rul_poolheat",
+          "name": "Pool heating fee",
+          "type": "pricing",
+          "value": "5000",
+          "currency": "USD",
+          "frequency": "per_day"
+        },
+        {
+          "id": "rul_cancel",
+          "name": "Cancellation",
+          "type": "policy",
+          "subtype": "cancellation",
+          "description": "Free cancellation up to 14 days before arrival",
+          "value": "moderate"
+        },
+        {
+          "name": "Public listing",
+          "type": "policy",
+          "subtype": "access",
+          "description": "Anyone can view and request to book",
+          "value": "public",
+          "id": "rul_public"
+        },
+        {
+          "id": "rul_nokids",
+          "name": "No children under 12",
+          "type": "policy",
+          "description": "Guests must be 12 or older",
+          "value": "min_age_12"
+        }
+      ],
+      "files": [
+        {
+          "id": "fil_villa_1",
+          "name": "villa-front.jpg",
+          "url": "https://example.com/villa/villa-front.jpg"
+        },
+        {
+          "id": "fil_villa_2",
+          "name": "villa-aerial.jpg",
+          "url": "https://example.com/villa/villa-aerial.jpg"
+        },
+        {
+          "id": "fil_villa_3",
+          "name": "bedroom-1.jpg",
+          "url": "https://example.com/villa/bedroom-1.jpg"
+        },
+        {
+          "id": "fil_villa_4",
+          "name": "bedroom-1-ensuite.jpg",
+          "url": "https://example.com/villa/bedroom-1-ensuite.jpg"
+        },
+        {
+          "id": "fil_villa_5",
+          "name": "bedroom-2.jpg",
+          "url": "https://example.com/villa/bedroom-2.jpg"
+        },
+        {
+          "id": "fil_villa_6",
+          "name": "bedroom-3.jpg",
+          "url": "https://example.com/villa/bedroom-3.jpg"
+        },
+        {
+          "id": "fil_villa_7",
+          "name": "shared-bathroom.jpg",
+          "url": "https://example.com/villa/shared-bathroom.jpg"
+        },
+        {
+          "id": "fil_villa_8",
+          "name": "kitchen.jpg",
+          "url": "https://example.com/villa/kitchen.jpg"
+        },
+        {
+          "id": "fil_villa_9",
+          "name": "living-room.jpg",
+          "url": "https://example.com/villa/living-room.jpg"
+        },
+        {
+          "id": "fil_villa_10",
+          "name": "infinity-pool.jpg",
+          "url": "https://example.com/villa/infinity-pool.jpg"
+        },
+        {
+          "id": "fil_villa_11",
+          "name": "pool-sunset.jpg",
+          "url": "https://example.com/villa/pool-sunset.jpg"
+        }
+      ],
+      "listings": [
+        {
+          "id": "lst_villa",
+          "name": "Belle Vue Villa Stay",
+          "category": "stay",
+          "primary_category": "stays",
+          "description": "Three-bedroom villa with an infinity pool and views to Martinique.",
+          "booking_mode": "request_only",
+          "is_bookable": true,
+          "lifecycle_state": "active",
+          "locations": [
+            {
+              "address": "Cap Estate",
+              "city": "Gros Islet",
+              "country_code": "LC",
+              "latitude": 14.1003,
+              "longitude": -60.9381,
+              "role": "meeting_point"
+            }
+          ],
+          "composition": [
+            {
+              "slot": "house",
+              "resource_kind": "building",
+              "resource_ids": [
+                "res_house"
+              ],
+              "quantity": [
+                1,
+                1
+              ]
+            }
+          ],
+          "rule_ids": [
+            "rul_rate_low",
+            "rul_rate_high",
+            "rul_rate_peak",
+            "rul_weekend",
+            "rul_checkin",
+            "rul_closed",
+            "rul_cancel",
+            "rul_public",
+            "rul_nokids"
+          ]
+        }
+      ],
+      "relationships": [
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_rate_low",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_rate_high",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_rate_peak",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_weekend",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_checkin",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_closed",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_cancel",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_public",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_nokids",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "res_house",
+          "target_type": "resource",
+          "role": "house"
+        },
+        {
+          "source_id": "fil_villa_1",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_1",
+          "source_type": "file",
+          "target_id": "res_house",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_2",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_2",
+          "source_type": "file",
+          "target_id": "res_house",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_3",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_3",
+          "source_type": "file",
+          "target_id": "res_bed1",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_4",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_4",
+          "source_type": "file",
+          "target_id": "res_bath1",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_5",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_5",
+          "source_type": "file",
+          "target_id": "res_bed2",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_6",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_6",
+          "source_type": "file",
+          "target_id": "res_bed3",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_7",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_7",
+          "source_type": "file",
+          "target_id": "res_bath2",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_8",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_8",
+          "source_type": "file",
+          "target_id": "res_kitchen",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_9",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_9",
+          "source_type": "file",
+          "target_id": "res_living",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_10",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_10",
+          "source_type": "file",
+          "target_id": "res_pool",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_11",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_11",
+          "source_type": "file",
+          "target_id": "res_pool",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "rul_poolheat",
+          "source_type": "rule",
+          "target_id": "res_pool",
+          "target_type": "resource"
+        }
+      ]
+    },
+    {
+      "name": "Rodney Bay Car Rentals",
+      "location": {
+        "address": "Rodney Bay",
+        "city": "Gros Islet",
+        "country_code": "LC",
+        "latitude": 14.0789,
+        "longitude": -60.95
+      },
+      "identities": [
+        {
+          "email": "bookings@rodneybaycars.example",
+          "display_name": "Rodney Bay Car Rentals",
+          "grants": [
+            {
+              "relation": "owner"
+            }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "id": "res_jeep",
+          "name": "Jeep Wrangler 2024 (Unit 7)",
+          "type": "vehicle",
+          "kind": "vehicle",
+          "subkind": "suv",
+          "capacity": 5,
+          "attributes": {
+            "make": "Jeep",
+            "model": "Wrangler",
+            "year": 2024,
+            "seats": 5,
+            "transmission": "automatic",
+            "fuel": "petrol",
+            "drive": "4wd",
+            "steering": "left"
+          },
+          "amenities": [
+            {
+              "key": "air_conditioning",
+              "details": {
+                "type": "vehicle"
+              }
+            },
+            {
+              "key": "4_wheel_drive"
+            },
+            {
+              "key": "automatic_transmission"
+            },
+            {
+              "key": "bluetooth_audio"
+            },
+            {
+              "key": "usb_charging",
+              "quantity": 2,
+              "details": {
+                "connector": [
+                  "USB-A",
+                  "USB-C"
+                ]
+              }
+            },
+            {
+              "key": "child_seat",
+              "quantity": 1,
+              "details": {
+                "age_group": "toddler",
+                "availability": "on_request"
+              }
+            }
+          ],
+          "location": {
+            "address": "Reduit Beach Avenue depot",
+            "city": "Gros Islet",
+            "country_code": "LC",
+            "latitude": 14.0731,
+            "longitude": -60.9497
+          }
+        }
+      ],
+      "rules": [
+        {
+          "id": "rul_c_rate_low",
+          "name": "Low season daily rate",
+          "type": "pricing",
+          "description": "$75 per day, 16 Apr to 14 Dec, minimum 2 days",
+          "value": "7500",
+          "currency": "USD",
+          "frequency": "per_day",
+          "season": "low",
+          "season_start": "2026-04-16",
+          "season_end": "2026-12-14",
+          "min_days": 2
+        },
+        {
+          "id": "rul_c_rate_high",
+          "name": "High season daily rate",
+          "type": "pricing",
+          "description": "$95 per day, 15 Dec to 15 Apr, minimum 3 days",
+          "value": "9500",
+          "currency": "USD",
+          "frequency": "per_day",
+          "season": "high",
+          "season_start": "2026-12-15",
+          "season_end": "2027-04-15",
+          "min_days": 3
+        },
+        {
+          "id": "rul_c_hours",
+          "name": "Pickup and return hours",
+          "type": "availability",
+          "description": "Pickup from 8 AM, return by 6 PM",
+          "value": "pickup_return",
+          "check_in_time": "08:00",
+          "check_out_time": "18:00"
+        },
+        {
+          "id": "rul_c_child",
+          "name": "Child seat fee",
+          "type": "pricing",
+          "value": "1000",
+          "currency": "USD",
+          "frequency": "per_day"
+        },
+        {
+          "id": "rul_c_airport",
+          "name": "Airport delivery fee",
+          "type": "pricing",
+          "value": "4000",
+          "currency": "USD",
+          "frequency": "flat",
+          "locations": [
+            {
+              "address": "Hewanorra International Airport",
+              "city": "Vieux Fort",
+              "country_code": "LC",
+              "latitude": 13.7332,
+              "longitude": -60.9526,
+              "role": "applicability"
+            }
+          ]
+        },
+        {
+          "id": "rul_c_cancel",
+          "name": "Cancellation",
+          "type": "policy",
+          "subtype": "cancellation",
+          "description": "Free cancellation up to 24 hours before pickup",
+          "value": "flexible"
+        },
+        {
+          "name": "Public listing",
+          "type": "policy",
+          "subtype": "access",
+          "description": "Anyone can view and request to book",
+          "value": "public",
+          "id": "rul_c_public"
+        },
+        {
+          "id": "rul_c_permit",
+          "name": "Local driving permit required",
+          "type": "policy",
+          "description": "Renter must buy a Saint Lucia driving permit",
+          "value": "permit_required"
+        }
+      ],
+      "files": [
+        {
+          "id": "fil_jeep_1",
+          "name": "jeep-front.jpg",
+          "url": "https://example.com/jeep/jeep-front.jpg"
+        },
+        {
+          "id": "fil_jeep_2",
+          "name": "jeep-side.jpg",
+          "url": "https://example.com/jeep/jeep-side.jpg"
+        },
+        {
+          "id": "fil_jeep_3",
+          "name": "jeep-interior.jpg",
+          "url": "https://example.com/jeep/jeep-interior.jpg"
+        },
+        {
+          "id": "fil_jeep_4",
+          "name": "jeep-roof-off.jpg",
+          "url": "https://example.com/jeep/jeep-roof-off.jpg"
+        }
+      ],
+      "listings": [
+        {
+          "id": "lst_jeep",
+          "name": "4x4 Jeep Rental",
+          "category": "ride",
+          "primary_category": "transportation",
+          "description": "Open-top 4x4 Jeep, pickup at Rodney Bay.",
+          "booking_mode": "request_only",
+          "is_bookable": true,
+          "lifecycle_state": "active",
+          "locations": [
+            {
+              "address": "Hewanorra International Airport",
+              "city": "Vieux Fort",
+              "country_code": "LC",
+              "latitude": 13.7332,
+              "longitude": -60.9526,
+              "role": "pickup"
+            },
+            {
+              "address": "Rodney Bay",
+              "city": "Gros Islet",
+              "country_code": "LC",
+              "latitude": 14.0789,
+              "longitude": -60.95,
+              "role": "pickup"
+            },
+            {
+              "address": "Rodney Bay",
+              "city": "Gros Islet",
+              "country_code": "LC",
+              "latitude": 14.0789,
+              "longitude": -60.95,
+              "role": "dropoff"
+            },
+            {
+              "address": "Hewanorra International Airport",
+              "city": "Vieux Fort",
+              "country_code": "LC",
+              "latitude": 13.7332,
+              "longitude": -60.9526,
+              "role": "dropoff"
+            }
+          ],
+          "composition": [
+            {
+              "slot": "vehicle",
+              "resource_kind": "vehicle",
+              "resource_ids": [
+                "res_jeep"
+              ],
+              "quantity": [
+                1,
+                1
+              ]
+            }
+          ],
+          "rule_ids": [
+            "rul_c_rate_low",
+            "rul_c_rate_high",
+            "rul_c_hours",
+            "rul_c_child",
+            "rul_c_airport",
+            "rul_c_cancel",
+            "rul_c_public",
+            "rul_c_permit"
+          ]
+        }
+      ],
+      "relationships": [
+        {
+          "source_id": "lst_jeep",
+          "source_type": "listing",
+          "target_id": "rul_c_rate_low",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_jeep",
+          "source_type": "listing",
+          "target_id": "rul_c_rate_high",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_jeep",
+          "source_type": "listing",
+          "target_id": "rul_c_hours",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_jeep",
+          "source_type": "listing",
+          "target_id": "rul_c_child",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_jeep",
+          "source_type": "listing",
+          "target_id": "rul_c_airport",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_jeep",
+          "source_type": "listing",
+          "target_id": "rul_c_cancel",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_jeep",
+          "source_type": "listing",
+          "target_id": "rul_c_public",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_jeep",
+          "source_type": "listing",
+          "target_id": "rul_c_permit",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_jeep",
+          "source_type": "listing",
+          "target_id": "res_jeep",
+          "target_type": "resource",
+          "role": "vehicle"
+        },
+        {
+          "source_id": "fil_jeep_1",
+          "source_type": "file",
+          "target_id": "lst_jeep",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_jeep_1",
+          "source_type": "file",
+          "target_id": "res_jeep",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_jeep_2",
+          "source_type": "file",
+          "target_id": "lst_jeep",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_jeep_2",
+          "source_type": "file",
+          "target_id": "res_jeep",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_jeep_3",
+          "source_type": "file",
+          "target_id": "lst_jeep",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_jeep_3",
+          "source_type": "file",
+          "target_id": "res_jeep",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_jeep_4",
+          "source_type": "file",
+          "target_id": "lst_jeep",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_jeep_4",
+          "source_type": "file",
+          "target_id": "res_jeep",
+          "target_type": "resource"
+        }
+      ]
+    },
+    {
+      "name": "Island Express Ferry",
+      "location": {
+        "address": "Jeremie Street",
+        "city": "Castries",
+        "country_code": "LC",
+        "latitude": 14.0103,
+        "longitude": -60.9893
+      },
+      "identities": [
+        {
+          "email": "ops@islandexpress.example",
+          "display_name": "Island Express Ferry",
+          "grants": [
+            {
+              "relation": "owner"
+            }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "id": "res_ferry",
+          "name": "MV Island Express",
+          "type": "vessel",
+          "kind": "vessel",
+          "subkind": "ferry",
+          "capacity": 120,
+          "attributes": {
+            "length_ft": 120,
+            "crew": 4,
+            "seat_map": [
+              {
+                "seat": "1A",
+                "class": "premium",
+                "window": true
+              },
+              {
+                "seat": "1B",
+                "class": "premium",
+                "window": false
+              },
+              {
+                "seat": "2A",
+                "class": "standard",
+                "window": true
+              }
+            ]
+          },
+          "amenities": [
+            {
+              "key": "life_jackets",
+              "quantity": 120,
+              "details": {
+                "sizes": [
+                  "child",
+                  "adult"
+                ]
+              }
+            },
+            {
+              "key": "air_conditioning",
+              "details": {
+                "type": "central"
+              }
+            },
+            {
+              "key": "usb_charging",
+              "details": {
+                "connector": [
+                  "USB-A"
+                ]
+              }
+            },
+            {
+              "key": "onboard_toilet",
+              "quantity": 2
+            }
+          ],
+          "location": {
+            "address": "Castries Ferry Terminal",
+            "city": "Castries",
+            "country_code": "LC",
+            "latitude": 14.0144,
+            "longitude": -60.991
+          }
+        },
+        {
+          "id": "res_captain",
+          "name": "Captain on duty",
+          "type": "staff",
+          "kind": "person",
+          "subkind": "captain",
+          "attributes": {
+            "licensed": true,
+            "certifications_held": [
+              "master_200_ton"
+            ],
+            "languages": [
+              "English",
+              "French",
+              "Kweyol"
+            ]
+          }
+        }
+      ],
+      "rules": [
+        {
+          "id": "rul_f_std",
+          "name": "Standard fare",
+          "type": "pricing",
+          "value": "8000",
+          "currency": "USD",
+          "frequency": "per_person"
+        },
+        {
+          "id": "rul_f_prem",
+          "name": "Premium fare",
+          "type": "pricing",
+          "value": "12000",
+          "currency": "USD",
+          "frequency": "per_person"
+        },
+        {
+          "id": "rul_f_cancel",
+          "name": "Cancellation",
+          "type": "policy",
+          "subtype": "cancellation",
+          "description": "Refund up to 24 hours before departure",
+          "value": "moderate"
+        },
+        {
+          "name": "Public listing",
+          "type": "policy",
+          "subtype": "access",
+          "description": "Anyone can view and request to book",
+          "value": "public",
+          "id": "rul_f_public"
+        },
+        {
+          "id": "rul_f_sched_high",
+          "name": "High season timetable",
+          "type": "availability",
+          "description": "Daily departures at 8 AM and 4 PM, 15 Dec to 15 Apr",
+          "value": "timetable",
+          "season": "high",
+          "season_start": "2026-12-15",
+          "season_end": "2027-04-15",
+          "departure_times": [
+            "08:00",
+            "16:00"
+          ],
+          "applicable_week_days": "monday,tuesday,wednesday,thursday,friday,saturday,sunday"
+        },
+        {
+          "id": "rul_f_sched_low",
+          "name": "Low season timetable",
+          "type": "availability",
+          "description": "Departures at 8 AM on Monday, Wednesday and Friday, 16 Apr to 14 Dec",
+          "value": "timetable",
+          "season": "low",
+          "season_start": "2026-04-16",
+          "season_end": "2026-12-14",
+          "departure_times": [
+            "08:00"
+          ],
+          "applicable_week_days": "monday,wednesday,friday"
+        },
+        {
+          "id": "rul_f_carnival",
+          "name": "No sailings on Carnival Monday",
+          "type": "availability",
+          "description": "Blocked on 20 Jul 2026",
+          "value": "blocked",
+          "blocked_start": "2026-07-20",
+          "blocked_end": "2026-07-20"
+        }
+      ],
+      "files": [
+        {
+          "id": "fil_ferry_1",
+          "name": "ferry-at-dock.jpg",
+          "url": "https://example.com/ferry/ferry-at-dock.jpg"
+        },
+        {
+          "id": "fil_ferry_2",
+          "name": "premium-seats.jpg",
+          "url": "https://example.com/ferry/premium-seats.jpg"
+        },
+        {
+          "id": "fil_ferry_3",
+          "name": "standard-cabin.jpg",
+          "url": "https://example.com/ferry/standard-cabin.jpg"
+        },
+        {
+          "id": "fil_ferry_4",
+          "name": "crossing-view.jpg",
+          "url": "https://example.com/ferry/crossing-view.jpg"
+        }
+      ],
+      "listings": [
+        {
+          "id": "lst_ferry",
+          "name": "Castries to Fort-de-France Ferry",
+          "category": "ride",
+          "primary_category": "transportation",
+          "description": "Fast ferry crossing with assigned seats.",
+          "booking_mode": "instant",
+          "is_bookable": true,
+          "lifecycle_state": "active",
+          "locations": [
+            {
+              "address": "Castries Ferry Terminal",
+              "city": "Castries",
+              "country_code": "LC",
+              "latitude": 14.0144,
+              "longitude": -60.991,
+              "role": "meeting_point"
+            },
+            {
+              "address": "Fort-de-France Ferry Terminal",
+              "city": "Fort-de-France",
+              "country_code": "MQ",
+              "latitude": 14.6006,
+              "longitude": -61.0686,
+              "role": "dropoff"
+            }
+          ],
+          "composition": [
+            {
+              "slot": "boat",
+              "resource_kind": "vessel",
+              "resource_ids": [
+                "res_ferry"
+              ],
+              "quantity": [
+                1,
+                1
+              ]
+            },
+            {
+              "slot": "captain",
+              "resource_kind": "person",
+              "resource_ids": [
+                "res_captain"
+              ],
+              "quantity": [
+                1,
+                1
+              ]
+            }
+          ],
+          "rule_ids": [
+            "rul_f_std",
+            "rul_f_prem",
+            "rul_f_cancel",
+            "rul_f_public",
+            "rul_f_sched_high",
+            "rul_f_sched_low",
+            "rul_f_carnival"
+          ]
+        }
+      ],
+      "relationships": [
+        {
+          "source_id": "lst_ferry",
+          "source_type": "listing",
+          "target_id": "rul_f_std",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_ferry",
+          "source_type": "listing",
+          "target_id": "rul_f_prem",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_ferry",
+          "source_type": "listing",
+          "target_id": "rul_f_cancel",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_ferry",
+          "source_type": "listing",
+          "target_id": "rul_f_public",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_ferry",
+          "source_type": "listing",
+          "target_id": "rul_f_sched_high",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_ferry",
+          "source_type": "listing",
+          "target_id": "rul_f_sched_low",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_ferry",
+          "source_type": "listing",
+          "target_id": "rul_f_carnival",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_ferry",
+          "source_type": "listing",
+          "target_id": "res_ferry",
+          "target_type": "resource",
+          "role": "boat"
+        },
+        {
+          "source_id": "lst_ferry",
+          "source_type": "listing",
+          "target_id": "res_captain",
+          "target_type": "resource",
+          "role": "captain"
+        },
+        {
+          "source_id": "fil_ferry_1",
+          "source_type": "file",
+          "target_id": "lst_ferry",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_ferry_1",
+          "source_type": "file",
+          "target_id": "res_ferry",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_ferry_2",
+          "source_type": "file",
+          "target_id": "lst_ferry",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_ferry_2",
+          "source_type": "file",
+          "target_id": "res_ferry",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_ferry_3",
+          "source_type": "file",
+          "target_id": "lst_ferry",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_ferry_3",
+          "source_type": "file",
+          "target_id": "res_ferry",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_ferry_4",
+          "source_type": "file",
+          "target_id": "lst_ferry",
+          "target_type": "listing"
+        }
+      ]
+    }
+  ]
+}

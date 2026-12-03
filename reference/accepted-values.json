@@ -1,0 +1,1379 @@
+{
+  "spec": "Jouvae import super schema",
+  "spec_version": "2026-11-30",
+  "how_to_use": [
+    "This one file is the importer's reference. 'accepted' lists every value the importer allows. 'example' shows exactly how a data file must look.",
+    "A real data file (USVI, BVI and so on) contains only what is inside 'example': schema_version and workspaces.",
+    "Built on the importer's existing seed schema 2.0 (services/import/service/seed_schema_v2.go)."
+  ],
+  "importer_changes_needed": [
+    "Read the 'spaces' list inside a resource and create each space as its own resource with its parent. Seed schema 2.0 today refuses 'spaces' as an unknown field.",
+    "Amenities on a resource are objects {key, quantity, details}. Seed schema 2.0 today only reads plain names like \"pool\". The reader must accept the object form.",
+    "Check each amenity key against accepted.amenities, its details against that entry's allowed values, and quantity only where counted is true. Send rejects to the import audit log with the reason.",
+    "Rules accept the season fields in accepted.rule_season_fields. The platform already has these (PricingDetail and AvailabilityDetail in apis/protos/reservations.proto); the importer just needs to read them and pass them through. season_start and season_end are new.",
+    "On dispatch, send each resource's kind, subkind, attributes (make, model, length, seat_map, certifications) and amenities to reservations. Today only name, type, capacity and location are sent; reservations CreateResource already accepts kind and attributes.",
+    "Store parent_id (rooms inside a house). Today resource>resource links are skipped: 'reservations has no resource containment yet'.",
+    "Rule subtype 'access' (public listing policy) is new; 2.0 only knows 'cancellation' today."
+  ],
+  "accepted": {
+    "schema_version": "2.0",
+    "listing_category": [
+      "activity",
+      "service",
+      "stay",
+      "dining",
+      "event",
+      "ride",
+      "taxi"
+    ],
+    "listing_primary_category": [
+      "stays",
+      "activities",
+      "dining",
+      "transportation",
+      "events",
+      "services",
+      "shopping",
+      "flights"
+    ],
+    "listing_location_role": [
+      "pickup",
+      "dropoff",
+      "meeting_point"
+    ],
+    "rule_location_role": [
+      "applicability"
+    ],
+    "location_levels": {
+      "workspace.location": "The business itself: head office or HQ. One per workspace.",
+      "resources[].location": "Where that villa, car or boat actually is. Optional; can differ from the HQ. Rooms inside a house can leave it out.",
+      "listings[].locations": "Where the guest goes. Any number, each with a role: pickup, dropoff or meeting_point. The map pin uses the first meeting_point, else the first pickup, else the HQ.",
+      "rules[].locations": "Where a rule applies, role applicability. Example: an airport delivery fee only applies at the airport."
+    },
+    "location_fields": "address, city, country_code (2 letters), latitude, longitude. Latitude and longitude come together or not at all.",
+    "listing_lifecycle_state": [
+      "draft",
+      "active"
+    ],
+    "rule_type": [
+      "pricing",
+      "availability",
+      "policy",
+      "action",
+      "inclusion"
+    ],
+    "rule_subtype": [
+      "cancellation",
+      "damage",
+      "house_rules",
+      "access"
+    ],
+    "rule_season_fields": {
+      "season": "low | high | peak (or another name the operator uses)",
+      "season_start": "YYYY-MM-DD, first day the rule applies",
+      "season_end": "YYYY-MM-DD, last day the rule applies (inclusive)",
+      "min_days": "Pricing only. Minimum nights or days",
+      "max_days": "Pricing only. Maximum nights or days",
+      "applicable_week_days": "Comma-separated day names, e.g. friday,saturday",
+      "check_in_time": "Availability only. HH:MM (also pickup time for rentals)",
+      "check_out_time": "Availability only. HH:MM (also return time for rentals)",
+      "departure_times": "Availability only. List of HH:MM",
+      "blocked_start": "Availability only. YYYY-MM-DD, first blocked day",
+      "blocked_end": "Availability only. YYYY-MM-DD, last blocked day (inclusive)"
+    },
+    "price_frequency": [
+      "per_night",
+      "per_day",
+      "per_hour",
+      "per_person",
+      "flat"
+    ],
+    "price_value": "Whole number in cents. 40000 means $400.00",
+    "identity_relation": [
+      "owner",
+      "administrator",
+      "manager",
+      "member",
+      "viewer"
+    ],
+    "relationship_pairs": [
+      "listing>rule",
+      "listing>resource",
+      "rule>resource",
+      "file>listing",
+      "file>resource",
+      "resource>resource",
+      "amenity>resource",
+      "amenity>listing",
+      "rule>amenity"
+    ],
+    "resource_kinds": {
+      "vessel": [
+        "yacht",
+        "catamaran",
+        "sailboat",
+        "center_console",
+        "ferry",
+        "dinghy",
+        "water_taxi"
+      ],
+      "vehicle": [
+        "car",
+        "suv",
+        "van",
+        "shuttle",
+        "atv",
+        "scooter",
+        "taxi",
+        "golf_cart"
+      ],
+      "aircraft": [
+        "jet",
+        "turboprop",
+        "helicopter",
+        "seaplane"
+      ],
+      "building": [
+        "home",
+        "villa",
+        "apartment",
+        "hotel",
+        "restaurant",
+        "coworking_floor",
+        "shop"
+      ],
+      "space": [
+        "room",
+        "bedroom",
+        "bathroom",
+        "kitchen",
+        "pool",
+        "table",
+        "desk",
+        "meeting_room",
+        "cabana",
+        "venue_hall",
+        "suite",
+        "facility",
+        "cottage",
+        "boathouse"
+      ],
+      "place": [
+        "beach",
+        "park",
+        "trail",
+        "dock",
+        "dive_site",
+        "snorkel_site",
+        "viewpoint"
+      ],
+      "person": [
+        "captain",
+        "crew",
+        "chef",
+        "guide",
+        "therapist",
+        "instructor"
+      ],
+      "equipment": [
+        "jetski",
+        "kayak",
+        "paddleboard",
+        "dive_gear",
+        "snorkel_kit",
+        "bicycle",
+        "generic"
+      ]
+    },
+    "file_rules": [
+      "A file has id, name and url (https only). Link it to the listing (file>listing) so it shows on the platform. Also link it to the room, car or boat it shows (file>resource) so it is ready when the platform supports it."
+    ],
+    "link_rules": [
+      "Links are made through relationships, not rule_ids or composition: the importer only reads relationships when it links. Every listing needs listing>rule for each of its rules and listing>resource for each resource it uses (role = the composition slot)."
+    ],
+    "resource_rules": [
+      "Rooms and other spaces sit inside their building in a 'spaces' list. Each space still carries parent_id. A space inside another space (an en-suite inside a bedroom) stays in the building's 'spaces' list with parent_id pointing at the bedroom.",
+      "A resource inside another uses parent_id. At most 3 levels (house > bedroom > en-suite).",
+      "Seats are not resources. List them in the vessel's attributes.seat_map.",
+      "Every bookable listing needs a pricing rule, a cancellation policy and a public access policy."
+    ],
+    "amenities": [
+      {
+        "key": "wi_fi",
+        "name": "Wi-Fi",
+        "category": "Internet",
+        "counted": false,
+        "goes_on": [
+          "property",
+          "vessel",
+          "vehicle"
+        ],
+        "details": {
+          "speed_mbps": "number",
+          "coverage": [
+            "whole_property",
+            "common_areas",
+            "rooms_only"
+          ]
+        }
+      },
+      {
+        "key": "electricity",
+        "name": "Electricity",
+        "category": "Power",
+        "counted": false,
+        "goes_on": [
+          "property",
+          "bedroom",
+          "living_room",
+          "kitchen"
+        ],
+        "details": {
+          "voltage": [
+            "110",
+            "220"
+          ],
+          "plug_types": [
+            "A",
+            "B",
+            "G",
+            "USB"
+          ]
+        }
+      },
+      {
+        "key": "backup_generator",
+        "name": "Backup generator",
+        "category": "Power",
+        "counted": true,
+        "goes_on": [
+          "property",
+          "vessel"
+        ],
+        "details": {
+          "covers": [
+            "whole_house",
+            "essentials"
+          ]
+        }
+      },
+      {
+        "key": "solar_power",
+        "name": "Solar power",
+        "category": "Power",
+        "counted": false,
+        "goes_on": [
+          "property"
+        ],
+        "details": {}
+      },
+      {
+        "key": "usb_charging",
+        "name": "USB charging",
+        "category": "Power",
+        "counted": true,
+        "goes_on": [
+          "vehicle",
+          "seat",
+          "bedroom"
+        ],
+        "details": {
+          "connector": [
+            "USB-A",
+            "USB-C"
+          ]
+        }
+      },
+      {
+        "key": "water",
+        "name": "Water",
+        "category": "Water",
+        "counted": false,
+        "goes_on": [
+          "property"
+        ],
+        "details": {
+          "drinkable": "yes/no",
+          "treatment": [
+            "filtered",
+            "municipal",
+            "cistern_treated"
+          ]
+        }
+      },
+      {
+        "key": "water_tank_cistern",
+        "name": "Water tank / cistern",
+        "category": "Water",
+        "counted": false,
+        "goes_on": [
+          "property"
+        ],
+        "details": {
+          "capacity_gallons": "number"
+        }
+      },
+      {
+        "key": "hot_water",
+        "name": "Hot water",
+        "category": "Bathroom",
+        "counted": false,
+        "goes_on": [
+          "bathroom",
+          "kitchen",
+          "pool",
+          "property"
+        ],
+        "details": {
+          "source": [
+            "solar",
+            "electric",
+            "gas",
+            "on_demand"
+          ]
+        }
+      },
+      {
+        "key": "air_conditioning",
+        "name": "Air conditioning",
+        "category": "Comfort",
+        "counted": true,
+        "goes_on": [
+          "bedroom",
+          "living_room",
+          "vehicle",
+          "vessel"
+        ],
+        "details": {
+          "type": [
+            "split",
+            "window",
+            "central",
+            "portable",
+            "vehicle"
+          ],
+          "remote": "yes/no",
+          "btu": "number",
+          "inverter": "yes/no"
+        }
+      },
+      {
+        "key": "ceiling_fan",
+        "name": "Ceiling fan",
+        "category": "Comfort",
+        "counted": true,
+        "goes_on": [
+          "bedroom",
+          "living_room"
+        ],
+        "details": {}
+      },
+      {
+        "key": "mosquito_net",
+        "name": "Mosquito net",
+        "category": "Comfort",
+        "counted": true,
+        "goes_on": [
+          "bedroom"
+        ],
+        "details": {}
+      },
+      {
+        "key": "blackout_curtains",
+        "name": "Blackout curtains",
+        "category": "Comfort",
+        "counted": false,
+        "goes_on": [
+          "bedroom"
+        ],
+        "details": {}
+      },
+      {
+        "key": "king_bed",
+        "name": "King bed",
+        "category": "Beds",
+        "counted": true,
+        "goes_on": [
+          "bedroom"
+        ],
+        "details": {
+          "size": [
+            "king"
+          ]
+        }
+      },
+      {
+        "key": "queen_bed",
+        "name": "Queen bed",
+        "category": "Beds",
+        "counted": true,
+        "goes_on": [
+          "bedroom"
+        ],
+        "details": {
+          "size": [
+            "queen"
+          ]
+        }
+      },
+      {
+        "key": "double_bed",
+        "name": "Double bed",
+        "category": "Beds",
+        "counted": true,
+        "goes_on": [
+          "bedroom"
+        ],
+        "details": {
+          "size": [
+            "double"
+          ]
+        }
+      },
+      {
+        "key": "twin_beds",
+        "name": "Twin beds",
+        "category": "Beds",
+        "counted": true,
+        "goes_on": [
+          "bedroom"
+        ],
+        "details": {
+          "size": [
+            "twin"
+          ]
+        }
+      },
+      {
+        "key": "bunk_bed",
+        "name": "Bunk bed",
+        "category": "Beds",
+        "counted": true,
+        "goes_on": [
+          "bedroom"
+        ],
+        "details": {
+          "size": [
+            "twin",
+            "full"
+          ]
+        }
+      },
+      {
+        "key": "sofa_bed",
+        "name": "Sofa bed",
+        "category": "Beds",
+        "counted": true,
+        "goes_on": [
+          "living_room",
+          "bedroom"
+        ],
+        "details": {
+          "size": [
+            "full",
+            "queen",
+            "double",
+            "twin"
+          ]
+        }
+      },
+      {
+        "key": "crib",
+        "name": "Crib",
+        "category": "Beds",
+        "counted": true,
+        "goes_on": [
+          "bedroom"
+        ],
+        "details": {}
+      },
+      {
+        "key": "wardrobe",
+        "name": "Wardrobe",
+        "category": "Furniture",
+        "counted": true,
+        "goes_on": [
+          "bedroom"
+        ],
+        "details": {}
+      },
+      {
+        "key": "sofa",
+        "name": "Sofa",
+        "category": "Furniture",
+        "counted": true,
+        "goes_on": [
+          "living_room",
+          "bedroom"
+        ],
+        "details": {
+          "seats": "number"
+        }
+      },
+      {
+        "key": "dining_table",
+        "name": "Dining table",
+        "category": "Furniture",
+        "counted": true,
+        "goes_on": [
+          "living_room",
+          "kitchen"
+        ],
+        "details": {
+          "seats": "number"
+        }
+      },
+      {
+        "key": "desk_workspace",
+        "name": "Desk / workspace",
+        "category": "Furniture",
+        "counted": true,
+        "goes_on": [
+          "bedroom",
+          "living_room"
+        ],
+        "details": {}
+      },
+      {
+        "key": "in_room_safe",
+        "name": "In-room safe",
+        "category": "Security",
+        "counted": false,
+        "goes_on": [
+          "bedroom"
+        ],
+        "details": {}
+      },
+      {
+        "key": "shower",
+        "name": "Shower",
+        "category": "Bathroom",
+        "counted": true,
+        "goes_on": [
+          "bathroom",
+          "pool"
+        ],
+        "details": {
+          "style": [
+            "walk_in",
+            "tub_combo",
+            "outdoor"
+          ]
+        }
+      },
+      {
+        "key": "rain_shower",
+        "name": "Rain shower",
+        "category": "Bathroom",
+        "counted": true,
+        "goes_on": [
+          "bathroom"
+        ],
+        "details": {
+          "style": [
+            "rain"
+          ]
+        }
+      },
+      {
+        "key": "bathtub",
+        "name": "Bathtub",
+        "category": "Bathroom",
+        "counted": true,
+        "goes_on": [
+          "bathroom"
+        ],
+        "details": {
+          "style": [
+            "standard",
+            "soaking",
+            "jacuzzi"
+          ]
+        }
+      },
+      {
+        "key": "toiletries",
+        "name": "Toiletries",
+        "category": "Bathroom",
+        "counted": false,
+        "goes_on": [
+          "bathroom"
+        ],
+        "details": {
+          "items": "list"
+        }
+      },
+      {
+        "key": "towels",
+        "name": "Towels",
+        "category": "Bathroom",
+        "counted": false,
+        "goes_on": [
+          "bathroom",
+          "pool",
+          "vessel"
+        ],
+        "details": {}
+      },
+      {
+        "key": "hair_dryer",
+        "name": "Hair dryer",
+        "category": "Bathroom",
+        "counted": true,
+        "goes_on": [
+          "bathroom"
+        ],
+        "details": {}
+      },
+      {
+        "key": "kitchen",
+        "name": "Kitchen",
+        "category": "Kitchen",
+        "counted": false,
+        "goes_on": [
+          "property"
+        ],
+        "details": {}
+      },
+      {
+        "key": "kitchenette",
+        "name": "Kitchenette",
+        "category": "Kitchen",
+        "counted": false,
+        "goes_on": [
+          "property",
+          "bedroom"
+        ],
+        "details": {}
+      },
+      {
+        "key": "stove",
+        "name": "Stove",
+        "category": "Kitchen",
+        "counted": true,
+        "goes_on": [
+          "kitchen"
+        ],
+        "details": {
+          "fuel": [
+            "gas",
+            "electric",
+            "induction"
+          ],
+          "burners": "number",
+          "grade": [
+            "home",
+            "industrial"
+          ],
+          "brand": "text",
+          "size_in": "number"
+        }
+      },
+      {
+        "key": "oven",
+        "name": "Oven",
+        "category": "Kitchen",
+        "counted": true,
+        "goes_on": [
+          "kitchen"
+        ],
+        "details": {
+          "fuel": [
+            "gas",
+            "electric"
+          ],
+          "brand": "text",
+          "size_in": "number"
+        }
+      },
+      {
+        "key": "microwave",
+        "name": "Microwave",
+        "category": "Kitchen",
+        "counted": true,
+        "goes_on": [
+          "kitchen",
+          "vessel"
+        ],
+        "details": {
+          "brand": "text",
+          "size_in": "number"
+        }
+      },
+      {
+        "key": "toaster_oven",
+        "name": "Toaster oven",
+        "category": "Kitchen",
+        "counted": true,
+        "goes_on": [
+          "kitchen"
+        ],
+        "details": {}
+      },
+      {
+        "key": "toaster",
+        "name": "Toaster",
+        "category": "Kitchen",
+        "counted": true,
+        "goes_on": [
+          "kitchen"
+        ],
+        "details": {}
+      },
+      {
+        "key": "coffee_maker",
+        "name": "Coffee maker",
+        "category": "Kitchen",
+        "counted": true,
+        "goes_on": [
+          "kitchen",
+          "vessel"
+        ],
+        "details": {
+          "type": [
+            "drip",
+            "espresso",
+            "pod",
+            "french_press"
+          ],
+          "brand": "text",
+          "size_in": "number"
+        }
+      },
+      {
+        "key": "refrigerator",
+        "name": "Refrigerator",
+        "category": "Kitchen",
+        "counted": true,
+        "goes_on": [
+          "kitchen",
+          "vessel"
+        ],
+        "details": {
+          "size": [
+            "full",
+            "mini"
+          ],
+          "brand": "text"
+        }
+      },
+      {
+        "key": "freezer",
+        "name": "Freezer",
+        "category": "Kitchen",
+        "counted": true,
+        "goes_on": [
+          "kitchen"
+        ],
+        "details": {}
+      },
+      {
+        "key": "dishwasher",
+        "name": "Dishwasher",
+        "category": "Kitchen",
+        "counted": true,
+        "goes_on": [
+          "kitchen"
+        ],
+        "details": {
+          "brand": "text",
+          "size_in": "number"
+        }
+      },
+      {
+        "key": "blender",
+        "name": "Blender",
+        "category": "Kitchen",
+        "counted": true,
+        "goes_on": [
+          "kitchen"
+        ],
+        "details": {}
+      },
+      {
+        "key": "cookware",
+        "name": "Cookware",
+        "category": "Kitchen",
+        "counted": false,
+        "goes_on": [
+          "kitchen"
+        ],
+        "details": {}
+      },
+      {
+        "key": "barbecue",
+        "name": "Barbecue",
+        "category": "Kitchen",
+        "counted": true,
+        "goes_on": [
+          "property",
+          "pool"
+        ],
+        "details": {
+          "fuel": [
+            "gas",
+            "charcoal"
+          ]
+        }
+      },
+      {
+        "key": "gym",
+        "name": "Gym",
+        "category": "Facilities",
+        "counted": false,
+        "goes_on": [
+          "property"
+        ],
+        "details": {}
+      },
+      {
+        "key": "spa",
+        "name": "Spa",
+        "category": "Facilities",
+        "counted": false,
+        "goes_on": [
+          "property"
+        ],
+        "details": {}
+      },
+      {
+        "key": "tennis_court",
+        "name": "Tennis court",
+        "category": "Facilities",
+        "counted": true,
+        "goes_on": [
+          "property"
+        ],
+        "details": {}
+      },
+      {
+        "key": "pet_friendly",
+        "name": "Pet friendly",
+        "category": "Policy",
+        "counted": false,
+        "goes_on": [
+          "property"
+        ],
+        "details": {
+          "pets": [
+            "dogs",
+            "cats",
+            "small_pets"
+          ]
+        }
+      },
+      {
+        "key": "laundry_service",
+        "name": "Laundry service",
+        "category": "Service",
+        "counted": false,
+        "goes_on": [
+          "property"
+        ],
+        "details": {
+          "availability": [
+            "included",
+            "on_request"
+          ]
+        }
+      },
+      {
+        "key": "washer_and_dryer",
+        "name": "Washer and dryer",
+        "category": "Laundry",
+        "counted": true,
+        "goes_on": [
+          "property"
+        ],
+        "details": {}
+      },
+      {
+        "key": "washer",
+        "name": "Washer",
+        "category": "Laundry",
+        "counted": true,
+        "goes_on": [
+          "property"
+        ],
+        "details": {}
+      },
+      {
+        "key": "dryer",
+        "name": "Dryer",
+        "category": "Laundry",
+        "counted": true,
+        "goes_on": [
+          "property"
+        ],
+        "details": {}
+      },
+      {
+        "key": "iron_and_board",
+        "name": "Iron and board",
+        "category": "Laundry",
+        "counted": false,
+        "goes_on": [
+          "property",
+          "bedroom"
+        ],
+        "details": {}
+      },
+      {
+        "key": "tv",
+        "name": "TV",
+        "category": "Entertainment",
+        "counted": true,
+        "goes_on": [
+          "living_room",
+          "bedroom",
+          "vessel"
+        ],
+        "details": {
+          "size_in": "number",
+          "smart": "yes/no",
+          "cable": "yes/no",
+          "streaming_apps": [
+            "netflix",
+            "prime_video",
+            "disney_plus",
+            "hulu",
+            "youtube",
+            "apple_tv",
+            "other"
+          ]
+        }
+      },
+      {
+        "key": "bluetooth_audio",
+        "name": "Bluetooth audio",
+        "category": "Entertainment",
+        "counted": false,
+        "goes_on": [
+          "vehicle",
+          "vessel",
+          "living_room"
+        ],
+        "details": {}
+      },
+      {
+        "key": "sound_system",
+        "name": "Sound system",
+        "category": "Entertainment",
+        "counted": false,
+        "goes_on": [
+          "living_room",
+          "vessel",
+          "pool"
+        ],
+        "details": {}
+      },
+      {
+        "key": "pool",
+        "name": "Pool",
+        "category": "Outdoors",
+        "counted": false,
+        "goes_on": [
+          "property"
+        ],
+        "details": {
+          "kind": [
+            "private",
+            "shared",
+            "infinity",
+            "plunge"
+          ]
+        }
+      },
+      {
+        "key": "heated_pool",
+        "name": "Heated pool",
+        "category": "Outdoors",
+        "counted": false,
+        "goes_on": [
+          "pool"
+        ],
+        "details": {
+          "availability": [
+            "included",
+            "on_request"
+          ]
+        }
+      },
+      {
+        "key": "hot_tub",
+        "name": "Hot tub",
+        "category": "Outdoors",
+        "counted": true,
+        "goes_on": [
+          "property",
+          "pool"
+        ],
+        "details": {
+          "seats": "number",
+          "heated": "yes/no",
+          "jets": "number"
+        }
+      },
+      {
+        "key": "loungers",
+        "name": "Loungers",
+        "category": "Outdoors",
+        "counted": true,
+        "goes_on": [
+          "pool",
+          "property"
+        ],
+        "details": {}
+      },
+      {
+        "key": "balcony_or_terrace",
+        "name": "Balcony or terrace",
+        "category": "Outdoors",
+        "counted": true,
+        "goes_on": [
+          "bedroom",
+          "property"
+        ],
+        "details": {}
+      },
+      {
+        "key": "ocean_view",
+        "name": "Ocean view",
+        "category": "Outdoors",
+        "counted": false,
+        "goes_on": [
+          "property",
+          "bedroom"
+        ],
+        "details": {}
+      },
+      {
+        "key": "beach_access",
+        "name": "Beach access",
+        "category": "Outdoors",
+        "counted": false,
+        "goes_on": [
+          "property"
+        ],
+        "details": {
+          "distance_m": "number",
+          "private": "yes/no"
+        }
+      },
+      {
+        "key": "garden",
+        "name": "Garden",
+        "category": "Outdoors",
+        "counted": false,
+        "goes_on": [
+          "property"
+        ],
+        "details": {}
+      },
+      {
+        "key": "outdoor_shower",
+        "name": "Outdoor shower",
+        "category": "Outdoors",
+        "counted": true,
+        "goes_on": [
+          "property",
+          "pool"
+        ],
+        "details": {}
+      },
+      {
+        "key": "parking",
+        "name": "Parking",
+        "category": "Access",
+        "counted": true,
+        "goes_on": [
+          "property"
+        ],
+        "details": {
+          "type": [
+            "private",
+            "street",
+            "garage"
+          ],
+          "free": "yes/no"
+        }
+      },
+      {
+        "key": "wheelchair_access",
+        "name": "Wheelchair access",
+        "category": "Access",
+        "counted": false,
+        "goes_on": [
+          "property",
+          "bedroom",
+          "bathroom",
+          "vessel",
+          "vehicle"
+        ],
+        "details": {}
+      },
+      {
+        "key": "elevator",
+        "name": "Elevator",
+        "category": "Access",
+        "counted": false,
+        "goes_on": [
+          "property"
+        ],
+        "details": {}
+      },
+      {
+        "key": "housekeeping",
+        "name": "Housekeeping",
+        "category": "Service",
+        "counted": false,
+        "goes_on": [
+          "property"
+        ],
+        "details": {
+          "frequency": [
+            "daily",
+            "weekly",
+            "on_request"
+          ]
+        }
+      },
+      {
+        "key": "private_chef",
+        "name": "Private chef",
+        "category": "Service",
+        "counted": false,
+        "goes_on": [
+          "property",
+          "vessel"
+        ],
+        "details": {
+          "availability": [
+            "included",
+            "on_request"
+          ]
+        }
+      },
+      {
+        "key": "airport_transfer",
+        "name": "Airport transfer",
+        "category": "Service",
+        "counted": false,
+        "goes_on": [
+          "property"
+        ],
+        "details": {
+          "availability": [
+            "included",
+            "on_request"
+          ]
+        }
+      },
+      {
+        "key": "security_gated",
+        "name": "Security / gated",
+        "category": "Security",
+        "counted": false,
+        "goes_on": [
+          "property"
+        ],
+        "details": {}
+      },
+      {
+        "key": "smoke_detector",
+        "name": "Smoke detector",
+        "category": "Safety",
+        "counted": true,
+        "goes_on": [
+          "property",
+          "bedroom",
+          "kitchen"
+        ],
+        "details": {}
+      },
+      {
+        "key": "fire_extinguisher",
+        "name": "Fire extinguisher",
+        "category": "Safety",
+        "counted": true,
+        "goes_on": [
+          "property",
+          "kitchen",
+          "vehicle",
+          "vessel"
+        ],
+        "details": {}
+      },
+      {
+        "key": "first_aid_kit",
+        "name": "First aid kit",
+        "category": "Safety",
+        "counted": false,
+        "goes_on": [
+          "property",
+          "vehicle",
+          "vessel"
+        ],
+        "details": {}
+      },
+      {
+        "key": "4_wheel_drive",
+        "name": "4-wheel drive",
+        "category": "Vehicle",
+        "counted": false,
+        "goes_on": [
+          "vehicle"
+        ],
+        "details": {}
+      },
+      {
+        "key": "automatic_transmission",
+        "name": "Automatic transmission",
+        "category": "Vehicle",
+        "counted": false,
+        "goes_on": [
+          "vehicle"
+        ],
+        "details": {}
+      },
+      {
+        "key": "manual_transmission",
+        "name": "Manual transmission",
+        "category": "Vehicle",
+        "counted": false,
+        "goes_on": [
+          "vehicle"
+        ],
+        "details": {}
+      },
+      {
+        "key": "child_seat",
+        "name": "Child seat",
+        "category": "Safety",
+        "counted": true,
+        "goes_on": [
+          "vehicle"
+        ],
+        "details": {
+          "age_group": [
+            "infant",
+            "toddler",
+            "booster"
+          ],
+          "availability": [
+            "included",
+            "on_request"
+          ]
+        }
+      },
+      {
+        "key": "gps_navigation",
+        "name": "GPS navigation",
+        "category": "Vehicle",
+        "counted": false,
+        "goes_on": [
+          "vehicle"
+        ],
+        "details": {}
+      },
+      {
+        "key": "roof_rack",
+        "name": "Roof rack",
+        "category": "Vehicle",
+        "counted": false,
+        "goes_on": [
+          "vehicle"
+        ],
+        "details": {}
+      },
+      {
+        "key": "life_jackets",
+        "name": "Life jackets",
+        "category": "Safety",
+        "counted": true,
+        "goes_on": [
+          "vessel",
+          "seat"
+        ],
+        "details": {
+          "sizes": [
+            "child",
+            "adult"
+          ]
+        }
+      },
+      {
+        "key": "snorkel_gear",
+        "name": "Snorkel gear",
+        "category": "Equipment",
+        "counted": true,
+        "goes_on": [
+          "vessel",
+          "property"
+        ],
+        "details": {}
+      },
+      {
+        "key": "swim_ladder",
+        "name": "Swim ladder",
+        "category": "Equipment",
+        "counted": false,
+        "goes_on": [
+          "vessel"
+        ],
+        "details": {}
+      },
+      {
+        "key": "shade_bimini_top",
+        "name": "Shade / bimini top",
+        "category": "Comfort",
+        "counted": false,
+        "goes_on": [
+          "vessel"
+        ],
+        "details": {}
+      },
+      {
+        "key": "onboard_toilet",
+        "name": "Onboard toilet",
+        "category": "Bathroom",
+        "counted": true,
+        "goes_on": [
+          "vessel"
+        ],
+        "details": {}
+      },
+      {
+        "key": "cooler_with_ice",
+        "name": "Cooler with ice",
+        "category": "Kitchen",
+        "counted": true,
+        "goes_on": [
+          "vessel",
+          "vehicle"
+        ],
+        "details": {}
+      },
+      {
+        "key": "fishing_tackle",
+        "name": "Fishing tackle",
+        "category": "Equipment",
+        "counted": true,
+        "goes_on": [
+          "vessel"
+        ],
+        "details": {}
+      }
+    ],
+    "space_attributes": {
+      "pool": {
+        "length_ft": "number",
+        "width_ft": "number",
+        "depth_ft": "number",
+        "heated": "yes/no",
+        "saltwater": "yes/no",
+        "fenced": "yes/no"
+      }
+    }
+  }
+}

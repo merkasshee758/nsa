@@ -1,0 +1,136 @@
+{
+  "schema_version": "2.0",
+  "workspaces": [
+    {
+      "name": "Shape sample villa",
+      "resources": [
+        {
+          "id": "w0_res_house",
+          "name": "Main house",
+          "kind": "building",
+          "subkind": "villa"
+        }
+      ],
+      "rules": [
+        {
+          "id": "w0_rul_rate",
+          "name": "Summer rate",
+          "type": "pricing",
+          "value": "250000",
+          "currency": "USD",
+          "frequency": "per_night"
+        },
+        {
+          "id": "w0_rul_cancel",
+          "name": "Flexible cancellation",
+          "type": "policy",
+          "subtype": "cancellation",
+          "description": "Full refund up to 7 days before arrival"
+        }
+      ],
+      "listings": [
+        {
+          "id": "w0_lst_stay",
+          "name": "Main house stay",
+          "category": "stay",
+          "is_bookable": true,
+          "rule_ids": [
+            "w0_rul_rate",
+            "w0_rul_cancel"
+          ],
+          "composition": [
+            {
+              "slot": "space",
+              "resource_kind": "space",
+              "resource_ids": [
+                "w0_res_house"
+              ],
+              "quantity": [
+                1,
+                1
+              ]
+            }
+          ],
+          "primary_category": "stays",
+          "lifecycle_state": "active"
+        }
+      ]
+    },
+    {
+      "name": "Shape sample with a broken link",
+      "resources": [],
+      "rules": [],
+      "listings": [
+        {
+          "id": "w1_lst_lost",
+          "name": "Lost listing",
+          "category": "stay",
+          "is_bookable": true,
+          "rule_ids": [
+            "w1_rul_missing"
+          ],
+          "composition": [
+            {
+              "slot": "space",
+              "resource_kind": "space",
+              "resource_ids": [
+                "w1_res_missing"
+              ],
+              "quantity": [
+                1,
+                1
+              ]
+            }
+          ],
+          "primary_category": "stays",
+          "lifecycle_state": "active"
+        }
+      ]
+    },
+    {
+      "name": "Shape sample cottage",
+      "resources": [
+        {
+          "id": "w2_res_cottage",
+          "name": "Cottage",
+          "kind": "building",
+          "subkind": "villa"
+        }
+      ],
+      "rules": [
+        {
+          "id": "w2_rul_rate",
+          "name": "Cottage rate",
+          "type": "pricing",
+          "value": "100000",
+          "currency": "USD",
+          "frequency": "per_night"
+        }
+      ],
+      "listings": [
+        {
+          "id": "w2_lst_cottage",
+          "name": "Cottage",
+          "category": "stay",
+          "is_bookable": true,
+          "rule_ids": [],
+          "composition": [
+            {
+              "slot": "space",
+              "resource_kind": "building",
+              "resource_ids": [
+                "w2_res_cottage"
+              ],
+              "quantity": [
+                1,
+                1
+              ]
+            }
+          ],
+          "primary_category": "stays",
+          "lifecycle_state": "active"
+        }
+      ]
+    }
+  ]
+}

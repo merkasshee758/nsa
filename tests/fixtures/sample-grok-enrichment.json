@@ -1,0 +1,1643 @@
+{
+  "schema_version": "0.20261122.00000000",
+  "workspaces": [
+    {
+      "name": "Erin",
+      "location": {
+        "address": "5000 Estate Enighed, St. John, J, 00830",
+        "city": "St. John",
+        "country_code": "VI",
+        "latitude": 18.3394,
+        "longitude": -64.7322
+      },
+      "identities": [
+        {
+          "email": "info@stjohnsignature.com",
+          "display_name": "Virgin Islands National Park",
+          "grants": [
+            {
+              "relation": "owner"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "id": "fil_erin_off_0",
+          "name": "Photo",
+          "url": "https://www.stjohnsignature.com/sites/nsjs/files/styles/short_banner_large/public/pages/header-images/GettyImages-medwt1009.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "id": "res_8958",
+          "name": "Yaya's Perch @ Bordeaux Botanica, VI National Park",
+          "type": "property",
+          "capacity": 2
+        },
+        {
+          "id": "res_21419_br1",
+          "name": "Bedroom 1",
+          "type": "room",
+          "location": {
+            "address": "5000 Estate Enighed, St. John, J, 00830",
+            "city": "Coral Bay",
+            "country_code": "VI",
+            "latitude": 18.3394,
+            "longitude": -64.7322
+          }
+        },
+        {
+          "id": "res_erin_111_kitchen",
+          "name": "Kitchen",
+          "type": "room",
+          "location": {
+            "address": "5000 Estate Enighed, St. John, J, 00830",
+            "city": "Coral Bay",
+            "country_code": "VI",
+            "latitude": 18.3394,
+            "longitude": -64.7322
+          }
+        }
+      ],
+      "rules": [
+        {
+          "id": "rul_4940",
+          "name": "Yaya's Perch @ Bordeaux Botanica, VI National Park price",
+          "type": "pricing",
+          "value": "33400",
+          "currency": "USD",
+          "frequency": "per_night"
+        },
+        {
+          "id": "rul_erin_check_in",
+          "name": "Check-in",
+          "type": "policy",
+          "description": "time for all villas. Check-out time is 10:00 AM or earlier. Exceptions for early che (source: https://www.stjohnsignature.com/virgin-islands-national-park)"
+        },
+        {
+          "id": "rul_erin_check_out",
+          "name": "Check-out",
+          "type": "policy",
+          "description": "\u2013 3 PM is the earliest allowed check-in time f (source: https://www.stjohnsignature.com/virgin-islands-national-park)"
+        },
+        {
+          "id": "rul_erin_cancellation",
+          "name": "Cancellation",
+          "type": "policy",
+          "description": "Cancellation Policy \u2013 No deposits will be refunded unless a replacement rental is obtained. Should you be forced to cancel for ANY reason and a replacement rental is obtained, your deposit will be refunded, less 20% of the complete rental rate/total booking charges. No monies will be refunded unless a replacement renta (source: https://www.stjohnsignature.com/virgin-islands-national-park)"
+        },
+        {
+          "id": "rul_erin_pets",
+          "name": "Pets",
+          "type": "policy",
+          "description": "Pets are not allowed in St. John Signature Villas & Condos. Penalties are a $100+ charge to the credit card on file, immediate removal of the pet and/or eviction of the gue (source: https://www.stjohnsignature.com/virgin-islands-national-park)"
+        },
+        {
+          "id": "rul_erin_smoking",
+          "name": "Smoking",
+          "type": "policy",
+          "description": "Smoking is not permitted inside any of our properties. There is a penalty of up to $150/day (plus the cost of cleaning the house) for (source: https://www.stjohnsignature.com/virgin-islands-national-park)"
+        }
+      ],
+      "listings": [
+        {
+          "id": "lst_21419",
+          "name": "Yaya's Perch @ Bordeaux Botanica, VI National Park",
+          "category": "stay",
+          "description": "2 guests \u00b7 1 bedroom \u00b7 1 bed \u00b7 1 bath. Hidden high on Bordeaux Mountain, overlooking the Virgin Islands National Park and the Caribbean Sea, Yaya's Perch @ Bordeaux Botanica is unlike anywhere else in the Caribbean. This immersive eco-glamping experience is for those seeking adventure, tranquility, and a genuine connection with nature. A winding forest path leads through lush botanical gardens alive with tropical flora and fauna. With every step, the modern world fades away until you arrive at your own private mountain sanctuary. The spaceExperience the wild beauty of the island without sacrificing comfort at Yaya's Perch, where authentic nature meets modern comfort. The elevated open-air pavilion overlooks miles of protected Virgin Islands National Park descending to the Caribbean Sea. Wake to birdsong, fresh mountain air, and distant ocean waves. Spend the day exploring St. John's world-famous beaches, hiking trails, and crystal-clear waters before returning to your private retreat in the mountains. As night falls, the forest comes alive with tree frogs, crickets, night birds, and countless hidden creatures. It's one of nature's greatest performances. Yaya's Perch is located within Bordeaux Botanica, a regenerative food forest and botanical garden on Bordeaux Mountain. Explore our shaded walking trails and enjoy exclusive guest access to fresh, seasonal produce harvested straight from our food forest!This unique glamping experience is ideal for adventurous nature lovers! If you are not a nature lover, this is not for you. If your dream vacation includes beaches, forests, wildlife, mountain breezes, and unforgettable views, you'll feel right at home. Everything you need for a comfortable island adventure:\u2022 10x10 Kodiak Canvas Crossbow tent. Queen-size bed with bamboo sheets, blankets, and pillows.\u2022 Indoor bathroom with flushing toilet and sink. 4 sets of shower towels, hand towels, wash cloths, beach towels\u2022 Outdoor hot-water shower\u2022 Covered outdoor kitchen with mini",
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "Coral Bay, St. John, U.S. Virgin Islands",
+              "city": "Coral Bay",
+              "country_code": "VI",
+              "latitude": 18.3394,
+              "longitude": -64.7322
+            }
+          ]
+        }
+      ],
+      "amenities": [
+        {
+          "id": "amn_9704",
+          "name": "Kitchen",
+          "category": "Kitchen",
+          "description": "4 sets of shower towels, hand towels, wash cloths, beach towels\u2022 Outdoor hot-water shower\u2022 Covered outdoor kitchen with mini"
+        },
+        {
+          "id": "amn_9705",
+          "name": "Garden",
+          "category": "Outdoors",
+          "description": "A winding forest path leads through lush botanical gardens alive with tropical flora and fauna."
+        }
+      ],
+      "relationships": [
+        {
+          "source_id": "lst_21419",
+          "source_type": "listing",
+          "target_id": "rul_4940",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_21419",
+          "source_type": "listing",
+          "target_id": "res_8958",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "amn_9704",
+          "source_type": "amenity",
+          "target_id": "lst_21419",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9705",
+          "source_type": "amenity",
+          "target_id": "lst_21419",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "res_8958",
+          "source_type": "resource",
+          "target_id": "res_21419_br1",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "res_8958",
+          "source_type": "resource",
+          "target_id": "res_erin_111_kitchen",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21419",
+          "source_type": "listing",
+          "target_id": "res_21419_br1",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21419",
+          "source_type": "listing",
+          "target_id": "res_erin_111_kitchen",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "rul_4940",
+          "source_type": "rule",
+          "target_id": "res_8958",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "amn_9704",
+          "source_type": "amenity",
+          "target_id": "res_8958",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "amn_9705",
+          "source_type": "amenity",
+          "target_id": "res_8958",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_erin_off_0",
+          "source_type": "file",
+          "target_id": "lst_21419",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "lst_21419",
+          "source_type": "listing",
+          "target_id": "rul_erin_check_in",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "rul_erin_check_in",
+          "source_type": "rule",
+          "target_id": "res_8958",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21419",
+          "source_type": "listing",
+          "target_id": "rul_erin_check_out",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "rul_erin_check_out",
+          "source_type": "rule",
+          "target_id": "res_8958",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21419",
+          "source_type": "listing",
+          "target_id": "rul_erin_cancellation",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "rul_erin_cancellation",
+          "source_type": "rule",
+          "target_id": "res_8958",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21419",
+          "source_type": "listing",
+          "target_id": "rul_erin_pets",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "rul_erin_pets",
+          "source_type": "rule",
+          "target_id": "res_8958",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21419",
+          "source_type": "listing",
+          "target_id": "rul_erin_smoking",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "rul_erin_smoking",
+          "source_type": "rule",
+          "target_id": "res_8958",
+          "target_type": "resource"
+        }
+      ]
+    },
+    {
+      "name": "Dwight",
+      "location": {
+        "address": "St. John, U.S. Virgin Islands",
+        "city": "St. John",
+        "country_code": "VI",
+        "latitude": 18.326,
+        "longitude": -64.7023
+      },
+      "identities": [
+        {
+          "email": "",
+          "display_name": "Dwight",
+          "grants": [
+            {
+              "relation": "owner"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "id": "fil_dwight_off_0",
+          "name": "Photo",
+          "url": "https://www.philovillas.com/wp-content/uploads/2023/11/Philo-Villas_primary_150ppi.png"
+        },
+        {
+          "id": "fil_dwight_off_1",
+          "name": "Photo",
+          "url": "https://www.philovillas.com/wp-content/uploads/2026/03/php-_0004_pinpar-1-1024x683.jpg"
+        },
+        {
+          "id": "fil_dwight_off_2",
+          "name": "Photo",
+          "url": "https://www.philovillas.com/wp-content/uploads/2026/03/php-_0003_pinpar-2-1024x683.jpg"
+        },
+        {
+          "id": "fil_dwight_off_3",
+          "name": "Photo",
+          "url": "https://www.philovillas.com/wp-content/uploads/2026/03/php-_0002_pinpar-3-1024x683.jpg"
+        },
+        {
+          "id": "fil_dwight_off_4",
+          "name": "Photo",
+          "url": "https://www.philovillas.com/wp-content/uploads/2026/03/php-_0001_pinpar-4-1024x683.jpg"
+        },
+        {
+          "id": "fil_dwight_off_5",
+          "name": "Photo",
+          "url": "https://www.philovillas.com/wp-content/uploads/2026/03/php-_0000_pinpar-5-1024x683.jpg"
+        },
+        {
+          "id": "fil_dwight_off_6",
+          "name": "Photo",
+          "url": "https://www.philovillas.com/wp-content/uploads/2026/03/1_0006_pinpar-13-1024x683.jpg"
+        },
+        {
+          "id": "fil_dwight_off_7",
+          "name": "Photo",
+          "url": "https://www.philovillas.com/wp-content/uploads/2026/03/1_0005_pinpar-14-1024x683.jpg"
+        },
+        {
+          "id": "fil_dwight_off_8",
+          "name": "Photo",
+          "url": "https://www.philovillas.com/wp-content/uploads/2026/03/1_0004_pinpar-15-1024x683.jpg"
+        },
+        {
+          "id": "fil_dwight_off_9",
+          "name": "Photo",
+          "url": "https://www.philovillas.com/wp-content/uploads/2026/03/1_0003_pinpar-16-1024x683.jpg"
+        },
+        {
+          "id": "fil_dwight_off_10",
+          "name": "Photo",
+          "url": "https://www.philovillas.com/wp-content/uploads/2026/03/1_0002_pinpar-17-1024x683.jpg"
+        },
+        {
+          "id": "fil_dwight_off_11",
+          "name": "Photo",
+          "url": "https://www.philovillas.com/wp-content/uploads/2026/03/1_0001_pinpar-18-1024x683.jpg"
+        },
+        {
+          "id": "fil_dwight_off_12",
+          "name": "Photo",
+          "url": "https://www.philovillas.com/wp-content/uploads/2026/03/1_0000_pinpar-7-683x1024.jpg"
+        },
+        {
+          "id": "fil_dwight_off_13",
+          "name": "Photo",
+          "url": "https://www.philovillas.com/wp-content/uploads/2026/03/1_0000_pinpar-20-1024x683.jpg"
+        },
+        {
+          "id": "fil_dwight_off_14",
+          "name": "Photo",
+          "url": "https://www.philovillas.com/wp-content/uploads/2026/03/1_0004_pinpar-11-683x1024.jpg"
+        },
+        {
+          "id": "fil_dwight_off_15",
+          "name": "Photo",
+          "url": "https://www.philovillas.com/wp-content/uploads/2026/03/1_0003_pinpar-10-683x1024.jpg"
+        },
+        {
+          "id": "fil_dwight_off_16",
+          "name": "Photo",
+          "url": "https://www.philovillas.com/wp-content/uploads/2026/03/1_0002_pinpar-9-683x1024.jpg"
+        },
+        {
+          "id": "fil_dwight_off_17",
+          "name": "Photo",
+          "url": "https://www.philovillas.com/wp-content/uploads/2026/03/1_0001_pinpar-8-683x1024.jpg"
+        },
+        {
+          "id": "fil_dwight_off_18",
+          "name": "Photo",
+          "url": "https://www.philovillas.com/wp-content/uploads/2025/12/exterior-main-1024x683.jpg"
+        },
+        {
+          "id": "fil_dwight_off_19",
+          "name": "Photo",
+          "url": "https://www.philovillas.com/wp-content/uploads/2025/12/exterior-1-1024x683.jpg"
+        }
+      ],
+      "resources": [
+        {
+          "id": "res_8830",
+          "name": "25% off October! Book now - amazing views!",
+          "type": "property",
+          "capacity": 8
+        },
+        {
+          "id": "res_21291_br1",
+          "name": "Bedroom 1",
+          "type": "room",
+          "location": {
+            "address": "St. John, U.S. Virgin Islands",
+            "city": "St. John",
+            "country_code": "VI",
+            "latitude": 18.326,
+            "longitude": -64.7023
+          }
+        },
+        {
+          "id": "res_21291_br2",
+          "name": "Bedroom 2",
+          "type": "room",
+          "location": {
+            "address": "St. John, U.S. Virgin Islands",
+            "city": "St. John",
+            "country_code": "VI",
+            "latitude": 18.326,
+            "longitude": -64.7023
+          }
+        },
+        {
+          "id": "res_21291_br3",
+          "name": "Bedroom 3",
+          "type": "room",
+          "location": {
+            "address": "St. John, U.S. Virgin Islands",
+            "city": "St. John",
+            "country_code": "VI",
+            "latitude": 18.326,
+            "longitude": -64.7023
+          }
+        },
+        {
+          "id": "res_dwight_55_kitchen",
+          "name": "Kitchen",
+          "type": "room",
+          "location": {
+            "address": "St. John, U.S. Virgin Islands",
+            "city": "St. John",
+            "country_code": "VI",
+            "latitude": 18.326,
+            "longitude": -64.7023
+          }
+        }
+      ],
+      "rules": [
+        {
+          "id": "rul_4812",
+          "name": "25% off October! Book now - amazing views! price",
+          "type": "pricing",
+          "value": "46482",
+          "currency": "USD",
+          "frequency": "per_night"
+        },
+        {
+          "id": "rul_dwight_21291_official_rate",
+          "name": "Official nightly rate",
+          "type": "pricing",
+          "value": "15000",
+          "currency": "USD",
+          "frequency": "per_night",
+          "description": "ds: 2 | Baths: 1 | Guest: 4 Starting at $150/night View Details Book Now Judi\u2019s Gem Type: (source: https://www.philovillas.com/book-now/)"
+        }
+      ],
+      "listings": [
+        {
+          "id": "lst_21291",
+          "name": "25% off October! Book now - amazing views!",
+          "category": "stay",
+          "description": "8 guests \u00b7 3 bedrooms \u00b7 3 beds \u00b7 3 baths. Welcome to The Horizon\u2019s Edge! The moment you step inside, you are greeted by breathtaking views that stretch from Leduck Island to the BVIs \u2013 Norman and Peter Island. With an open floor plan, every corner of this home showcases the panoramic beauty of Coral Bay\u2019s mouth as it meets the ocean. And yes, there\u2019s AC throughout the entire house for your comfort. This beautiful 3 BR/3 bathroom villa is the most relaxing and peaceful place to soak in the caribbean sun!The spaceAs you soak in the scenery, you\u2019ll also be serenaded by the soothing sounds of waves crashing against Friis Bay\u2019s shores and feel the refreshing trade-wind breezes on the expansive deck. The view can\u2019t be beat! Waking up and falling asleep to the sound of the ocean - there is not a more relaxing sound! Horizon\u2019s Edge features three bedrooms, each with its own ensuite and remarkable views. Access is effortless with just three steps from the flat driveway to the entrance, making it convenient for those with mobility concerns. Interior stairs lead to the additional bedrooms and laundry room, providing both accessibility and privacy. There is a spacious dining area for six, a well-equipped kitchen with granite countertops and soft-close drawers, and a cozy family room perfect for unwinding. The primary suite boasts a luxurious four-poster king bed, offering stunning sunrise views or the option for restful slumber with blackout curtains. The ensuite features an exquisite octopus penny tile mural in the shower, adding a touch of artistry to your stay. While not ADA compliant, Horizon\u2019s Edge offers several mobility-friendly features such as a flat driveway, minimal steps to the front door, a first-floor bedroom with ensuite, and wide doors. The road to access the villa is very manageable and parking is right in front of the main door. All rooms are under one roof - which is not always the case here on the island! Located in Coral Bay, known as the \u201csleepy\u201d side o",
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "St. John, U.S. Virgin Islands",
+              "city": "St. John",
+              "country_code": "VI",
+              "latitude": 18.326,
+              "longitude": -64.7023
+            }
+          ]
+        }
+      ],
+      "amenities": [
+        {
+          "id": "amn_9469",
+          "name": "Kitchen",
+          "category": "Kitchen",
+          "description": "There is a spacious dining area for six, a well-equipped kitchen with granite countertops and soft-close drawers, and a cozy family room perfect for unwinding."
+        },
+        {
+          "id": "amn_9470",
+          "name": "Laundry service",
+          "category": "Service",
+          "description": "Interior stairs lead to the additional bedrooms and laundry room, providing both accessibility and privacy."
+        },
+        {
+          "id": "amn_9471",
+          "name": "Parking",
+          "category": "Access",
+          "description": "The road to access the villa is very manageable and parking is right in front of the main door."
+        }
+      ],
+      "relationships": [
+        {
+          "source_id": "lst_21291",
+          "source_type": "listing",
+          "target_id": "rul_4812",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_21291",
+          "source_type": "listing",
+          "target_id": "res_8830",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "amn_9469",
+          "source_type": "amenity",
+          "target_id": "lst_21291",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9470",
+          "source_type": "amenity",
+          "target_id": "lst_21291",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9471",
+          "source_type": "amenity",
+          "target_id": "lst_21291",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "res_8830",
+          "source_type": "resource",
+          "target_id": "res_21291_br1",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "res_8830",
+          "source_type": "resource",
+          "target_id": "res_21291_br2",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "res_8830",
+          "source_type": "resource",
+          "target_id": "res_21291_br3",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "res_8830",
+          "source_type": "resource",
+          "target_id": "res_dwight_55_kitchen",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21291",
+          "source_type": "listing",
+          "target_id": "res_21291_br1",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21291",
+          "source_type": "listing",
+          "target_id": "res_21291_br2",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21291",
+          "source_type": "listing",
+          "target_id": "res_21291_br3",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21291",
+          "source_type": "listing",
+          "target_id": "res_dwight_55_kitchen",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "rul_4812",
+          "source_type": "rule",
+          "target_id": "res_8830",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "amn_9469",
+          "source_type": "amenity",
+          "target_id": "res_8830",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "amn_9470",
+          "source_type": "amenity",
+          "target_id": "res_8830",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "amn_9471",
+          "source_type": "amenity",
+          "target_id": "res_8830",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_dwight_off_0",
+          "source_type": "file",
+          "target_id": "lst_21291",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_dwight_off_1",
+          "source_type": "file",
+          "target_id": "lst_21291",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_dwight_off_2",
+          "source_type": "file",
+          "target_id": "lst_21291",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_dwight_off_3",
+          "source_type": "file",
+          "target_id": "lst_21291",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_dwight_off_4",
+          "source_type": "file",
+          "target_id": "lst_21291",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_dwight_off_5",
+          "source_type": "file",
+          "target_id": "lst_21291",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_dwight_off_6",
+          "source_type": "file",
+          "target_id": "lst_21291",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_dwight_off_7",
+          "source_type": "file",
+          "target_id": "lst_21291",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_dwight_off_8",
+          "source_type": "file",
+          "target_id": "lst_21291",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_dwight_off_9",
+          "source_type": "file",
+          "target_id": "lst_21291",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_dwight_off_10",
+          "source_type": "file",
+          "target_id": "lst_21291",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_dwight_off_11",
+          "source_type": "file",
+          "target_id": "lst_21291",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_dwight_off_12",
+          "source_type": "file",
+          "target_id": "lst_21291",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_dwight_off_13",
+          "source_type": "file",
+          "target_id": "lst_21291",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_dwight_off_14",
+          "source_type": "file",
+          "target_id": "lst_21291",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_dwight_off_15",
+          "source_type": "file",
+          "target_id": "lst_21291",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_dwight_off_16",
+          "source_type": "file",
+          "target_id": "lst_21291",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_dwight_off_17",
+          "source_type": "file",
+          "target_id": "lst_21291",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_dwight_off_18",
+          "source_type": "file",
+          "target_id": "lst_21291",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_dwight_off_19",
+          "source_type": "file",
+          "target_id": "lst_21291",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "lst_21291",
+          "source_type": "listing",
+          "target_id": "rul_dwight_21291_official_rate",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "rul_dwight_21291_official_rate",
+          "source_type": "rule",
+          "target_id": "res_8830",
+          "target_type": "resource"
+        }
+      ]
+    },
+    {
+      "name": "Francis",
+      "location": {
+        "address": "Charlotte Amalie, St. Thomas, U.S. Virgin Islands",
+        "city": "Charlotte Amalie",
+        "country_code": "VI",
+        "latitude": 18.33884,
+        "longitude": -64.91093
+      },
+      "identities": [
+        {
+          "email": "getaway@caribbean-getaway.com",
+          "display_name": "Caribbean Getaway",
+          "grants": [
+            {
+              "relation": "owner"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "id": "fil_francis_off_0",
+          "name": "Open graph image",
+          "url": "https://caribbean-getaway.com/wp-content/uploads/2023/08/DSC_0380-675x525.jpg?crop=1"
+        },
+        {
+          "id": "fil_francis_off_1",
+          "name": "Photo",
+          "url": "https://i0.wp.com/caribbean-getaway.com/wp-content/uploads/2023/08/cropped-Untitled-design-94.png?fit=500%2C333&ssl=1"
+        },
+        {
+          "id": "fil_francis_off_2",
+          "name": "Photo",
+          "url": "https://i0.wp.com/caribbean-getaway.com/wp-content/uploads/2023/08/cropped-Untitled-design-94.png?resize=300%2C200&ssl=1"
+        },
+        {
+          "id": "fil_francis_off_3",
+          "name": "01",
+          "url": "https://i0.wp.com/caribbean-getaway.com/wp-content/plugins/revslider/public/assets/assets/dummy.png?w=980"
+        },
+        {
+          "id": "fil_francis_off_4",
+          "name": "Photo",
+          "url": "https://i0.wp.com/caribbean-getaway.com/wp-content/uploads/2023/08/DSC_0380.jpg?resize=675%2C525&ssl=1"
+        },
+        {
+          "id": "fil_francis_off_5",
+          "name": "Photo",
+          "url": "https://i0.wp.com/caribbean-getaway.com/wp-content/uploads/2023/08/DSC_0380.jpg?zoom=3&resize=675%2C525&ssl=1"
+        },
+        {
+          "id": "fil_francis_off_6",
+          "name": "Magic by the Sea",
+          "url": "https://i0.wp.com/caribbean-getaway.com/wp-content/uploads/2023/08/DSC_0335.jpg?resize=675%2C855&ssl=1"
+        },
+        {
+          "id": "fil_francis_off_7",
+          "name": "Seaside Lux",
+          "url": "https://i0.wp.com/caribbean-getaway.com/wp-content/uploads/2024/01/20231207_094801.jpg?resize=675%2C855&ssl=1"
+        },
+        {
+          "id": "fil_francis_off_8",
+          "name": "Seaside Charm",
+          "url": "https://i0.wp.com/caribbean-getaway.com/wp-content/uploads/2024/01/20231207_085654.jpg?resize=675%2C855&ssl=1"
+        },
+        {
+          "id": "fil_francis_off_9",
+          "name": "A1 by the Sea",
+          "url": "https://i0.wp.com/caribbean-getaway.com/wp-content/uploads/2024/01/CAM00001.jpeg?resize=675%2C855&ssl=1"
+        },
+        {
+          "id": "fil_francis_off_10",
+          "name": "Pillsbury Overlook (Upper, Lower, Whole House)",
+          "url": "https://i0.wp.com/caribbean-getaway.com/wp-content/uploads/2023/08/CAM00003-1.jpeg?resize=675%2C855&ssl=1"
+        },
+        {
+          "id": "fil_francis_off_11",
+          "name": "Photo",
+          "url": "https://i0.wp.com/caribbean-getaway.com/wp-content/uploads/2023/08/cropped-Untitled-design-94.png?fit=300%2C200&ssl=1"
+        }
+      ],
+      "resources": [
+        {
+          "id": "res_9017",
+          "name": "Hilltop Paradise Vacation Package with Jeep",
+          "type": "property",
+          "capacity": 5
+        },
+        {
+          "id": "res_9018",
+          "name": "Tranquil Getaway with Jeep",
+          "type": "property",
+          "capacity": 5
+        },
+        {
+          "id": "res_9019",
+          "name": "Caribbean Getaway With Jeep",
+          "type": "property",
+          "capacity": 6
+        },
+        {
+          "id": "res_9020",
+          "name": "Home With A View",
+          "type": "property",
+          "capacity": 5
+        },
+        {
+          "id": "res_21478_br1",
+          "name": "Bedroom 1",
+          "type": "room",
+          "location": {
+            "address": "Charlotte Amalie, St. Thomas, U.S. Virgin Islands",
+            "city": "Charlotte Amalie",
+            "country_code": "VI",
+            "latitude": 18.33884,
+            "longitude": -64.91093
+          }
+        },
+        {
+          "id": "res_21478_br2",
+          "name": "Bedroom 2",
+          "type": "room",
+          "location": {
+            "address": "Charlotte Amalie, St. Thomas, U.S. Virgin Islands",
+            "city": "Charlotte Amalie",
+            "country_code": "VI",
+            "latitude": 18.33884,
+            "longitude": -64.91093
+          }
+        },
+        {
+          "id": "res_francis_140_pool",
+          "name": "Pool",
+          "type": "facility",
+          "location": {
+            "address": "Charlotte Amalie, St. Thomas, U.S. Virgin Islands",
+            "city": "Charlotte Amalie",
+            "country_code": "VI",
+            "latitude": 18.33884,
+            "longitude": -64.91093
+          }
+        },
+        {
+          "id": "res_francis_140_kitchen",
+          "name": "Kitchen",
+          "type": "room",
+          "location": {
+            "address": "Charlotte Amalie, St. Thomas, U.S. Virgin Islands",
+            "city": "Charlotte Amalie",
+            "country_code": "VI",
+            "latitude": 18.33884,
+            "longitude": -64.91093
+          }
+        }
+      ],
+      "rules": [
+        {
+          "id": "rul_4999",
+          "name": "Hilltop Paradise Vacation Package with Jeep price",
+          "type": "pricing",
+          "value": "71700",
+          "currency": "USD",
+          "frequency": "per_night"
+        },
+        {
+          "id": "rul_5000",
+          "name": "Tranquil Getaway with Jeep price",
+          "type": "pricing",
+          "value": "48940",
+          "currency": "USD",
+          "frequency": "per_night"
+        },
+        {
+          "id": "rul_5001",
+          "name": "Caribbean Getaway With Jeep price",
+          "type": "pricing",
+          "value": "47180",
+          "currency": "USD",
+          "frequency": "per_night"
+        },
+        {
+          "id": "rul_5002",
+          "name": "Home With A View price",
+          "type": "pricing",
+          "value": "26080",
+          "currency": "USD",
+          "frequency": "per_night"
+        },
+        {
+          "id": "rul_francis_21480_official_rate",
+          "name": "Official nightly rate",
+          "type": "pricing",
+          "value": "50000",
+          "currency": "USD",
+          "frequency": "per_night",
+          "description": "Villas see all properties Featured From $ 500.00 /night 2 Beds 2 Baths 6 guests Magic by the Se (source: https://caribbean-getaway.com/)"
+        }
+      ],
+      "listings": [
+        {
+          "id": "lst_21478",
+          "name": "Hilltop Paradise Vacation Package with Jeep",
+          "category": "stay",
+          "description": "5 guests \u00b7 2 bedrooms \u00b7 2 beds \u00b7 2 baths. Start your next adventure and step into this brand new contemporary modern home hidden in the hills of St. Thomas. Here, you will be greeted with incredible, breathtaking views and an infinity pool overlooking the beautiful Charlotte Amalie. This carefully designed retreat sets the tone for a perfect adventure getaway for a group of friends/couples, or the perfect relaxation stop for a family. Whatever you choose, this home will not disappoint. The spaceHilltop Paradise is fully equipped to be your home away from home. A fully stocked kitchen with all essentials for morning coffee, mid-day lunch, or an evening BBQ. Washer and dryer for your use. Large flat screen TV with cable and streaming services. Infinity pool and patio for relaxation and soaking in the incredible picturesque views. Additionally, access your own private gym for daily workouts and staying fit on island. To ensure your stay is phenomenal, a Jeep will be provided to you for use during your stay. Guest accessThis is a brand new stand alone home with private gym. You are free to explore the home safely. Please always practice safety. Other things to notePlease be aware that this home is situated on top a hill. Drive way may appear to be steep for most. However, driveway is safe and manageable. Review pictures for visual representation.",
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "Charlotte Amalie, St. Thomas, U.S. Virgin Islands",
+              "city": "Charlotte Amalie",
+              "country_code": "VI",
+              "latitude": 18.33884,
+              "longitude": -64.91093
+            }
+          ]
+        },
+        {
+          "id": "lst_21479",
+          "name": "Tranquil Getaway with Jeep",
+          "category": "stay",
+          "description": "5 guests \u00b7 2 bedrooms \u00b7 2 beds \u00b7 2 baths. Immerse yourself in the beauty of this island and experience ultimate relaxation in this contemporary modern and elegant apartment. Indulge in the beauty of nature while soaking in breathtaking views of the historic waterfront/downtown Charlotte Amalie, French Town, Yacht Haven Grand, St Croix, Hassel Island, Water Island and so much more. Unwind in the infinity pool and relish the secluded paradise. Jeep is included with this home to ensure a remarkable experience!Guest accessEntire property including infinity poolOther things to noteJeep is provided with request of proof of Valid Drivers license and insurance.",
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "Charlotte Amalie, St. Thomas, U.S. Virgin Islands",
+              "city": "Charlotte Amalie",
+              "country_code": "VI",
+              "latitude": 18.33884,
+              "longitude": -64.91093
+            }
+          ]
+        },
+        {
+          "id": "lst_21480",
+          "name": "Caribbean Getaway With Jeep",
+          "category": "stay",
+          "description": "6 guests \u00b7 3 bedrooms \u00b7 2 baths. The perfect getaway with the best views on island. Enjoy your time while soaking in picturesque views of Charlotte Amalie. We have included the jeep with this listing as of February 2nd 2026. If you booked after that date, the jeepWill be included. We require proof of active drivers license and proof of insurance immediately after booking. The spacePerfect for a group of friends exploring the island or family coming together to celebrate and enjoy what this beautifulIsland offers. Guest accessWe have included the jeep with this listing as of February 2nd 2026. If you booked after that date, the jeepWill be included. We require proof of active drivers license and proof of insurance immediately after booking. Other things to noteFriendly social dog Rolitto on property. He will be happy to greet you. We have included the jeep with this listing as of February 2nd 2026. If you booked after that date, the jeepWill be included. We require proof of active drivers license and proof of insurance immediately after booking.",
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "Charlotte Amalie, St. Thomas, U.S. Virgin Islands",
+              "city": "Charlotte Amalie",
+              "country_code": "VI",
+              "latitude": 18.33884,
+              "longitude": -64.91093
+            }
+          ]
+        },
+        {
+          "id": "lst_21481",
+          "name": "Home With A View",
+          "category": "stay",
+          "description": "5 guests \u00b7 2 bedrooms \u00b7 2 beds \u00b7 2 baths. Come enjoy this magnificent view. Wake up every morning to a beautiful and cozy space. Island city and ocean views to die for! Perfect for couples, friends or even solo travelers. Whether you are here to enjoy the beaches, explore local bars, or family events you will find our location to be premium.",
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "Charlotte Amalie, St. Thomas, U.S. Virgin Islands",
+              "city": "Charlotte Amalie",
+              "country_code": "VI",
+              "latitude": 18.33884,
+              "longitude": -64.91093
+            }
+          ]
+        }
+      ],
+      "amenities": [
+        {
+          "id": "amn_9837",
+          "name": "Pool",
+          "category": "Outdoors",
+          "description": "Here, you will be greeted with incredible, breathtaking views and an infinity pool overlooking the beautiful Charlotte Amalie."
+        },
+        {
+          "id": "amn_9838",
+          "name": "Gym",
+          "category": "Equipment",
+          "description": "Additionally, access your own private gym for daily workouts and staying fit on island."
+        },
+        {
+          "id": "amn_9839",
+          "name": "Kitchen",
+          "category": "Kitchen",
+          "description": "A fully stocked kitchen with all essentials for morning coffee, mid-day lunch, or an evening BBQ."
+        },
+        {
+          "id": "amn_9840",
+          "name": "Washer and dryer",
+          "category": "Laundry",
+          "description": "Washer and dryer for your use."
+        },
+        {
+          "id": "amn_9841",
+          "name": "Barbecue",
+          "category": "Outdoors",
+          "description": "A fully stocked kitchen with all essentials for morning coffee, mid-day lunch, or an evening BBQ."
+        },
+        {
+          "id": "amn_9842",
+          "name": "Balcony or terrace",
+          "category": "Outdoors",
+          "description": "Infinity pool and patio for relaxation and soaking in the incredible picturesque views."
+        },
+        {
+          "id": "amn_9843",
+          "name": "TV",
+          "category": "Entertainment",
+          "description": "Large flat screen TV with cable and streaming services."
+        },
+        {
+          "id": "amn_9844",
+          "name": "Ocean view",
+          "category": "Outdoors",
+          "description": "Island city and ocean views to die for!"
+        }
+      ],
+      "relationships": [
+        {
+          "source_id": "lst_21478",
+          "source_type": "listing",
+          "target_id": "rul_4999",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_21478",
+          "source_type": "listing",
+          "target_id": "res_9017",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "amn_9837",
+          "source_type": "amenity",
+          "target_id": "lst_21478",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9838",
+          "source_type": "amenity",
+          "target_id": "lst_21478",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9839",
+          "source_type": "amenity",
+          "target_id": "lst_21478",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9840",
+          "source_type": "amenity",
+          "target_id": "lst_21478",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9841",
+          "source_type": "amenity",
+          "target_id": "lst_21478",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9842",
+          "source_type": "amenity",
+          "target_id": "lst_21478",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9843",
+          "source_type": "amenity",
+          "target_id": "lst_21478",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "lst_21479",
+          "source_type": "listing",
+          "target_id": "rul_5000",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_21479",
+          "source_type": "listing",
+          "target_id": "res_9018",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "amn_9837",
+          "source_type": "amenity",
+          "target_id": "lst_21479",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "lst_21480",
+          "source_type": "listing",
+          "target_id": "rul_5001",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_21480",
+          "source_type": "listing",
+          "target_id": "res_9019",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21481",
+          "source_type": "listing",
+          "target_id": "rul_5002",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_21481",
+          "source_type": "listing",
+          "target_id": "res_9020",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "amn_9844",
+          "source_type": "amenity",
+          "target_id": "lst_21481",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "res_9017",
+          "source_type": "resource",
+          "target_id": "res_21478_br1",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "res_9017",
+          "source_type": "resource",
+          "target_id": "res_21478_br2",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "res_9017",
+          "source_type": "resource",
+          "target_id": "res_francis_140_pool",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "res_9017",
+          "source_type": "resource",
+          "target_id": "res_francis_140_kitchen",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21478",
+          "source_type": "listing",
+          "target_id": "res_21478_br1",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21478",
+          "source_type": "listing",
+          "target_id": "res_21478_br2",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21478",
+          "source_type": "listing",
+          "target_id": "res_francis_140_kitchen",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "rul_4999",
+          "source_type": "rule",
+          "target_id": "res_9017",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21478",
+          "source_type": "listing",
+          "target_id": "rul_5000",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "rul_5000",
+          "source_type": "rule",
+          "target_id": "res_9017",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21478",
+          "source_type": "listing",
+          "target_id": "rul_5001",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "rul_5001",
+          "source_type": "rule",
+          "target_id": "res_9017",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21478",
+          "source_type": "listing",
+          "target_id": "rul_5002",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "rul_5002",
+          "source_type": "rule",
+          "target_id": "res_9017",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "amn_9837",
+          "source_type": "amenity",
+          "target_id": "res_9017",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "amn_9838",
+          "source_type": "amenity",
+          "target_id": "res_9017",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "amn_9839",
+          "source_type": "amenity",
+          "target_id": "res_9017",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "amn_9840",
+          "source_type": "amenity",
+          "target_id": "res_9017",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "amn_9841",
+          "source_type": "amenity",
+          "target_id": "res_9017",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "amn_9842",
+          "source_type": "amenity",
+          "target_id": "res_9017",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "amn_9843",
+          "source_type": "amenity",
+          "target_id": "res_9017",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "amn_9844",
+          "source_type": "amenity",
+          "target_id": "lst_21478",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9844",
+          "source_type": "amenity",
+          "target_id": "res_9017",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21479",
+          "source_type": "listing",
+          "target_id": "res_9017",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21479",
+          "source_type": "listing",
+          "target_id": "res_21478_br1",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21479",
+          "source_type": "listing",
+          "target_id": "res_21478_br2",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21479",
+          "source_type": "listing",
+          "target_id": "res_francis_140_kitchen",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21479",
+          "source_type": "listing",
+          "target_id": "rul_4999",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_21479",
+          "source_type": "listing",
+          "target_id": "rul_5001",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_21479",
+          "source_type": "listing",
+          "target_id": "rul_5002",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "amn_9838",
+          "source_type": "amenity",
+          "target_id": "lst_21479",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9839",
+          "source_type": "amenity",
+          "target_id": "lst_21479",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9840",
+          "source_type": "amenity",
+          "target_id": "lst_21479",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9841",
+          "source_type": "amenity",
+          "target_id": "lst_21479",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9842",
+          "source_type": "amenity",
+          "target_id": "lst_21479",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9843",
+          "source_type": "amenity",
+          "target_id": "lst_21479",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9844",
+          "source_type": "amenity",
+          "target_id": "lst_21479",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "lst_21480",
+          "source_type": "listing",
+          "target_id": "res_9017",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21480",
+          "source_type": "listing",
+          "target_id": "res_21478_br1",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21480",
+          "source_type": "listing",
+          "target_id": "res_21478_br2",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21480",
+          "source_type": "listing",
+          "target_id": "res_francis_140_kitchen",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21480",
+          "source_type": "listing",
+          "target_id": "rul_4999",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_21480",
+          "source_type": "listing",
+          "target_id": "rul_5000",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_21480",
+          "source_type": "listing",
+          "target_id": "rul_5002",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "amn_9837",
+          "source_type": "amenity",
+          "target_id": "lst_21480",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9838",
+          "source_type": "amenity",
+          "target_id": "lst_21480",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9839",
+          "source_type": "amenity",
+          "target_id": "lst_21480",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9840",
+          "source_type": "amenity",
+          "target_id": "lst_21480",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9841",
+          "source_type": "amenity",
+          "target_id": "lst_21480",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9842",
+          "source_type": "amenity",
+          "target_id": "lst_21480",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9843",
+          "source_type": "amenity",
+          "target_id": "lst_21480",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9844",
+          "source_type": "amenity",
+          "target_id": "lst_21480",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "lst_21481",
+          "source_type": "listing",
+          "target_id": "res_9017",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21481",
+          "source_type": "listing",
+          "target_id": "res_21478_br1",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21481",
+          "source_type": "listing",
+          "target_id": "res_21478_br2",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21481",
+          "source_type": "listing",
+          "target_id": "res_francis_140_kitchen",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "lst_21481",
+          "source_type": "listing",
+          "target_id": "rul_4999",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_21481",
+          "source_type": "listing",
+          "target_id": "rul_5000",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_21481",
+          "source_type": "listing",
+          "target_id": "rul_5001",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "amn_9837",
+          "source_type": "amenity",
+          "target_id": "lst_21481",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9838",
+          "source_type": "amenity",
+          "target_id": "lst_21481",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9839",
+          "source_type": "amenity",
+          "target_id": "lst_21481",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9840",
+          "source_type": "amenity",
+          "target_id": "lst_21481",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9841",
+          "source_type": "amenity",
+          "target_id": "lst_21481",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9842",
+          "source_type": "amenity",
+          "target_id": "lst_21481",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "amn_9843",
+          "source_type": "amenity",
+          "target_id": "lst_21481",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_francis_off_0",
+          "source_type": "file",
+          "target_id": "lst_21480",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_francis_off_1",
+          "source_type": "file",
+          "target_id": "lst_21480",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_francis_off_2",
+          "source_type": "file",
+          "target_id": "lst_21480",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_francis_off_3",
+          "source_type": "file",
+          "target_id": "lst_21480",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_francis_off_4",
+          "source_type": "file",
+          "target_id": "lst_21480",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_francis_off_5",
+          "source_type": "file",
+          "target_id": "lst_21480",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_francis_off_6",
+          "source_type": "file",
+          "target_id": "lst_21480",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_francis_off_7",
+          "source_type": "file",
+          "target_id": "lst_21480",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_francis_off_8",
+          "source_type": "file",
+          "target_id": "lst_21480",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_francis_off_9",
+          "source_type": "file",
+          "target_id": "lst_21480",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_francis_off_10",
+          "source_type": "file",
+          "target_id": "lst_21480",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_francis_off_11",
+          "source_type": "file",
+          "target_id": "lst_21480",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "lst_21480",
+          "source_type": "listing",
+          "target_id": "rul_francis_21480_official_rate",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "rul_francis_21480_official_rate",
+          "source_type": "rule",
+          "target_id": "res_9017",
+          "target_type": "resource"
+        }
+      ]
+    }
+  ]
+}

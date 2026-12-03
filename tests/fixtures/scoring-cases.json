@@ -1,0 +1,253 @@
+{
+  "schema_version": "2.0",
+  "workspaces": [
+    {
+      "name": "Score complete stay",
+      "identities": [
+        {
+          "email": "owner@example.com",
+          "display_name": "Owner",
+          "grants": [
+            {
+              "relation": "owner"
+            }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "id": "r_house",
+          "name": "Stay house",
+          "kind": "building",
+          "subkind": "villa",
+          "capacity": 6,
+          "spaces": [
+            {
+              "id": "r_bed",
+              "name": "Bedroom 1",
+              "type": "room",
+              "kind": "space",
+              "subkind": "bedroom",
+              "amenities": [
+                {
+                  "key": "air_conditioning",
+                  "quantity": 1
+                }
+              ]
+            },
+            {
+              "id": "r_bath",
+              "name": "Bathroom 1",
+              "type": "room",
+              "kind": "space",
+              "subkind": "bathroom"
+            }
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "p1",
+          "name": "Rate",
+          "type": "pricing",
+          "value": "40000",
+          "currency": "USD",
+          "frequency": "per_night",
+          "season": "low",
+          "season_start": "2026-04-16",
+          "season_end": "2026-12-14"
+        },
+        {
+          "id": "c1",
+          "name": "Flexible cancellation",
+          "type": "policy",
+          "subtype": "cancellation",
+          "description": "Full refund up to 7 days before arrival"
+        },
+        {
+          "id": "a1",
+          "name": "Public access",
+          "type": "policy",
+          "subtype": "access",
+          "description": "Guests get a code by email"
+        },
+        {
+          "id": "t1",
+          "name": "Times",
+          "type": "availability",
+          "check_in_time": "15:00",
+          "check_out_time": "11:00"
+        }
+      ],
+      "files": [
+        {
+          "id": "f1",
+          "name": "front.jpg",
+          "url": "https://example.com/front.jpg"
+        },
+        {
+          "id": "f2",
+          "name": "bedroom.jpg",
+          "url": "https://example.com/bedroom.jpg"
+        }
+      ],
+      "listings": [
+        {
+          "id": "l_stay",
+          "name": "Stay",
+          "category": "stay",
+          "description": "Three-bedroom villa with a pool.",
+          "is_bookable": true,
+          "rule_ids": [
+            "p1",
+            "c1",
+            "a1",
+            "t1"
+          ],
+          "composition": [
+            {
+              "slot": "house",
+              "resource_kind": "building",
+              "resource_ids": [
+                "r_house"
+              ],
+              "quantity": [
+                1,
+                1
+              ]
+            }
+          ],
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "1 Beach Road",
+              "city": "Gros Islet",
+              "country_code": "LC",
+              "latitude": 14.1003,
+              "longitude": -60.9381
+            }
+          ],
+          "primary_category": "stays",
+          "lifecycle_state": "active"
+        }
+      ],
+      "relationships": [
+        {
+          "source_id": "f1",
+          "source_type": "file",
+          "target_id": "l_stay",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "f2",
+          "source_type": "file",
+          "target_id": "r_bed",
+          "target_type": "resource"
+        }
+      ]
+    },
+    {
+      "name": "Score incomplete ride",
+      "identities": [],
+      "resources": [],
+      "rules": [],
+      "listings": [
+        {
+          "id": "l_ride",
+          "name": "Ride",
+          "category": "ride",
+          "description": "",
+          "is_bookable": true,
+          "rule_ids": [],
+          "composition": [],
+          "primary_category": "transportation",
+          "lifecycle_state": "active"
+        }
+      ]
+    },
+    {
+      "name": "Score unlinked price",
+      "identities": [
+        {
+          "email": "owner@example.com",
+          "display_name": "Owner",
+          "grants": [
+            {
+              "relation": "owner"
+            }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "id": "r_room",
+          "name": "Room",
+          "kind": "space",
+          "subkind": "room",
+          "capacity": 2
+        }
+      ],
+      "rules": [
+        {
+          "id": "p_free",
+          "name": "Rate",
+          "type": "pricing",
+          "value": "25000",
+          "currency": "USD",
+          "frequency": "per_night"
+        }
+      ],
+      "listings": [
+        {
+          "id": "l_unlinked",
+          "name": "Unlinked stay",
+          "category": "stay",
+          "description": "Simple room.",
+          "is_bookable": true,
+          "rule_ids": [],
+          "composition": [],
+          "primary_category": "stays",
+          "lifecycle_state": "active"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "name": "Score guessed type",
+      "identities": [
+        {
+          "email": "owner@example.com",
+          "display_name": "Owner",
+          "grants": [
+            {
+              "relation": "owner"
+            }
+          ]
+        }
+      ],
+      "resources": [],
+      "rules": [],
+      "listings": [
+        {
+          "id": "l_guess",
+          "name": "Guessed",
+          "category": "stay",
+          "description": "Cabin in the hills.",
+          "is_bookable": true,
+          "rule_ids": [],
+          "composition": [],
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "Hill road",
+              "latitude": 14.1,
+              "longitude": -60.9
+            }
+          ],
+          "primary_category": "stays",
+          "lifecycle_state": "active"
+        }
+      ]
+    }
+  ]
+}

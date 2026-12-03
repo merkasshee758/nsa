@@ -1,0 +1,1008 @@
+{
+  "$comment": "Extension-owned 'what can I make' catalog (openspec add-surface-picker). Entries are catalog directory ids; each expands to every non-stub skill, design template and example with that id. Only 'ready' surfaces are shown. check-content-sync.mjs fails on missing or stub entries and unknown prompts. Goals (openspec desktop-first-run-welcome) route a plain-language aim to ready surfaces, in order; the same check fails on a goal naming an unknown or planned surface.",
+  "surfaces": [
+    {
+      "id": "prototype",
+      "label": "Prototype",
+      "description": "A web page: landing page, pricing, waitlist or a product site.",
+      "icon": "browser",
+      "status": "ready",
+      "entries": [
+        "web-prototype",
+        "saas-landing",
+        "pricing-page",
+        "waitlist-page",
+        "web-prototype-taste-editorial",
+        "web-prototype-taste-soft",
+        "web-prototype-taste-brutalist"
+      ],
+      "questions": [
+        {
+          "id": "purpose",
+          "text": "What is the page for?",
+          "options": [
+            "Sign-ups or a waitlist",
+            "Selling a product",
+            "Explaining a product or service",
+            "A portfolio or event"
+          ],
+          "default": "Explaining a product or service",
+          "changes": "the sections and the main button"
+        },
+        {
+          "id": "theme",
+          "text": "Light or dark?",
+          "options": [
+            "Light",
+            "Dark",
+            "You pick"
+          ],
+          "default": "You pick",
+          "changes": "palette and contrast"
+        },
+        {
+          "id": "density",
+          "text": "How much should it say?",
+          "options": [
+            "One short screen",
+            "A full landing page",
+            "A multi-section site page"
+          ],
+          "default": "A full landing page",
+          "changes": "length and layout density"
+        }
+      ]
+    },
+    {
+      "id": "redesign",
+      "label": "Redesign a website",
+      "description": "A new version of a live site that keeps its words, photos and brand, fixes what's wrong with it, and shows as a concept until the owner agrees.",
+      "icon": "refresh",
+      "status": "ready",
+      "prompt": "feima-design-redesign",
+      "entries": [
+        "web-prototype"
+      ]
+    },
+    {
+      "id": "app-screens",
+      "label": "App screens",
+      "description": "Screens people use to get a task done in your app or web product: forms, tables, settings, sign-in and whole flows.",
+      "icon": "layout",
+      "status": "ready",
+      "entries": [
+        "app-shell",
+        "app-form",
+        "app-table",
+        "app-detail",
+        "app-settings",
+        "app-search",
+        "flow-sign-in",
+        "flow-onboarding",
+        "flow-paywall",
+        "flow-settings",
+        "flow-ai-chat",
+        "dashboard",
+        "kanban-board",
+        "login-flow"
+      ],
+      "questions": [
+        {
+          "id": "task",
+          "text": "What is the main thing someone should get done here, in a few words (for example \"change plan to Team\")?",
+          "options": [
+            "Sign in or sign up",
+            "Find and manage records",
+            "Change settings",
+            "A whole flow (several linked screens)"
+          ],
+          "default": "Find and manage records",
+          "changes": "which patterns and how many screens, and the task the check and the critic walk through"
+        },
+        {
+          "id": "platform",
+          "text": "Where does the app run?",
+          "options": [
+            "Web app",
+            "iPhone",
+            "Android",
+            "Tablet"
+          ],
+          "default": "Web app",
+          "changes": "navigation, screen width and touch target size"
+        },
+        {
+          "id": "density",
+          "text": "How dense should it be?",
+          "options": [
+            "Compact",
+            "Medium",
+            "Airy"
+          ],
+          "default": "Medium",
+          "changes": "control height, text size and spacing"
+        }
+      ]
+    },
+    {
+      "id": "mobile",
+      "label": "Mobile app",
+      "description": "Phone screens in device frames: an app's main screens or its onboarding.",
+      "icon": "device-mobile",
+      "status": "ready",
+      "entries": [
+        "mobile-app",
+        "mobile-onboarding",
+        "gamified-app"
+      ],
+      "questions": [
+        {
+          "id": "screens",
+          "text": "Which screens matter most?",
+          "options": [
+            "Home and one detail screen",
+            "Onboarding",
+            "A full core flow (3 to 5 screens)"
+          ],
+          "default": "Home and one detail screen",
+          "changes": "how many screens and which ones"
+        },
+        {
+          "id": "platform",
+          "text": "Which phone?",
+          "options": [
+            "iPhone",
+            "Android",
+            "Either"
+          ],
+          "default": "iPhone",
+          "changes": "navigation patterns and system chrome"
+        },
+        {
+          "id": "theme",
+          "text": "Light or dark?",
+          "options": [
+            "Light",
+            "Dark",
+            "You pick"
+          ],
+          "default": "You pick",
+          "changes": "palette and contrast"
+        }
+      ]
+    },
+    {
+      "id": "slides",
+      "label": "Slides",
+      "description": "A presentation deck, from a brief or from a document you already have.",
+      "icon": "preview",
+      "status": "ready",
+      "entries": [
+        "deck-swiss-international",
+        "deck-guizang-editorial",
+        "simple-deck",
+        "html-ppt-pitch-deck",
+        "html-ppt-product-launch",
+        "html-ppt-weekly-report",
+        "html-ppt-tech-sharing"
+      ],
+      "questions": [
+        {
+          "id": "audience",
+          "text": "Who is it for?",
+          "options": [
+            "Investors or executives",
+            "A team or internal review",
+            "A conference audience",
+            "Customers"
+          ],
+          "default": "A team or internal review",
+          "changes": "tone, density and how much each slide says"
+        },
+        {
+          "id": "length",
+          "text": "How long?",
+          "options": [
+            "5 slides",
+            "10 slides",
+            "15 to 20 slides"
+          ],
+          "default": "10 slides",
+          "changes": "number of slides and depth"
+        },
+        {
+          "id": "source",
+          "text": "Is there a document or data to build it from?",
+          "options": [
+            "Yes, in this folder",
+            "I'll paste it",
+            "No, write it from the brief"
+          ],
+          "default": "No, write it from the brief",
+          "changes": "whether numbers come from a source or stay placeholders"
+        }
+      ]
+    },
+    {
+      "id": "document",
+      "label": "Document",
+      "description": "A designed document to read in a browser: RFC, ADR, postmortem, PR explainer, spec, runbook, report, memo.",
+      "icon": "file-text",
+      "status": "ready",
+      "entries": [
+        "doc-kami-parchment",
+        "docs-page",
+        "pm-spec",
+        "eng-runbook",
+        "release-notes-one-pager",
+        "weekly-update",
+        "meeting-notes",
+        "blog-post",
+        "article-magazine",
+        "rfc",
+        "adr",
+        "postmortem",
+        "pr-explainer",
+        "changelog-page",
+        "exec-briefing-memo",
+        "experiment-readout",
+        "competitive-teardown",
+        "article-sketchnote-editorial"
+      ],
+      "questions": [
+        {
+          "id": "kind",
+          "text": "What kind of document?",
+          "options": [
+            "Report or memo",
+            "Article or essay",
+            "One-pager or brochure",
+            "Handbook or guide"
+          ],
+          "default": "Report or memo",
+          "changes": "layout, type scale and page structure"
+        },
+        {
+          "id": "source",
+          "text": "Is there material to start from?",
+          "options": [
+            "Yes, in this folder",
+            "I'll paste it",
+            "No, write it from the brief"
+          ],
+          "default": "No, write it from the brief",
+          "changes": "whether the text comes from a source or is drafted"
+        }
+      ]
+    },
+    {
+      "id": "wireframe",
+      "label": "Wireframe",
+      "description": "Low-fidelity layouts to agree on structure before visual design.",
+      "icon": "layout",
+      "status": "ready",
+      "entries": [
+        "wireframe-sketch",
+        "wireframe-annotated",
+        "wireframe-greybox",
+        "wireframe-mobile-flow"
+      ],
+      "questions": [
+        {
+          "id": "style",
+          "text": "Hand-drawn or grey-box?",
+          "options": [
+            "Hand-drawn sketch",
+            "Grey-box",
+            "You pick"
+          ],
+          "default": "Grey-box",
+          "changes": "the whole rendering style"
+        },
+        {
+          "id": "scope",
+          "text": "How much of the flow?",
+          "options": [
+            "One screen",
+            "A short flow (3 to 5 screens)",
+            "The whole flow"
+          ],
+          "default": "A short flow (3 to 5 screens)",
+          "changes": "how many screens"
+        }
+      ]
+    },
+    {
+      "id": "animation",
+      "label": "Animation",
+      "description": "Motion frames and short animated pieces: title cards, logo reveals, animated charts.",
+      "icon": "play-circle",
+      "status": "ready",
+      "entries": [
+        "motion-frames",
+        "video-hyperframes",
+        "frame-logo-outro",
+        "frame-liquid-bg-hero",
+        "frame-glitch-title",
+        "frame-data-chart-nyt",
+        "sprite-animation",
+        "vfx-text-cursor"
+      ],
+      "questions": [
+        {
+          "id": "length",
+          "text": "How long should it run?",
+          "options": [
+            "Under 5 seconds",
+            "5 to 15 seconds",
+            "15 to 60 seconds"
+          ],
+          "default": "5 to 15 seconds",
+          "changes": "pacing and how many scenes"
+        },
+        {
+          "id": "shape",
+          "text": "What shape?",
+          "options": [
+            "Landscape 16:9",
+            "Square",
+            "Vertical 9:16"
+          ],
+          "default": "Landscape 16:9",
+          "changes": "canvas size and composition"
+        }
+      ]
+    },
+    {
+      "id": "portfolio",
+      "label": "Portfolio",
+      "description": "Your design portfolio from your own work: a site with case studies, the deck for a portfolio interview, a PDF for one job, client, school or promotion, posts for Dribbble, Behance and LinkedIn, or an anonymous version for a community critique.",
+      "icon": "briefcase",
+      "status": "ready",
+      "prompt": "feima-design-portfolio",
+      "entries": [
+        "portfolio-site",
+        "portfolio-interview-deck",
+        "portfolio-pdf",
+        "portfolio-share-pack",
+        "portfolio-review-round"
+      ],
+      "questions": [
+        {
+          "id": "discipline",
+          "text": "What kind of design do you do?",
+          "options": [
+            "Product or UX",
+            "Visual or brand",
+            "Motion or 3D",
+            "Several"
+          ],
+          "default": "Product or UX",
+          "changes": "which work leads and how case studies are told"
+        },
+        {
+          "id": "audience",
+          "text": "Who is it for?",
+          "options": [
+            "Hiring managers for a role",
+            "Clients",
+            "A school or programme",
+            "A portfolio interview panel"
+          ],
+          "default": "Hiring managers for a role",
+          "changes": "site or interview deck, and what each project stresses"
+        },
+        {
+          "id": "projects",
+          "text": "How many projects should it show?",
+          "options": [
+            "One or two",
+            "Three",
+            "Four or five"
+          ],
+          "default": "Three",
+          "changes": "the number of case studies or the talk's length"
+        }
+      ]
+    },
+    {
+      "id": "resume",
+      "label": "Résumé",
+      "description": "A one-page résumé, ready to print or export as PDF.",
+      "icon": "person",
+      "status": "ready",
+      "entries": [
+        "resume-modern"
+      ],
+      "questions": [
+        {
+          "id": "experience",
+          "text": "Where is your experience?",
+          "options": [
+            "I'll paste it",
+            "A file in this folder",
+            "Make a sample I can fill in"
+          ],
+          "default": "Make a sample I can fill in",
+          "changes": "whether the content is real or placeholder"
+        },
+        {
+          "id": "style",
+          "text": "Which style?",
+          "options": [
+            "Classic and plain",
+            "Modern with some colour",
+            "Design-forward portfolio"
+          ],
+          "default": "Classic and plain",
+          "changes": "layout, type and colour"
+        },
+        {
+          "id": "length",
+          "text": "How long?",
+          "options": [
+            "One page",
+            "Two pages"
+          ],
+          "default": "One page",
+          "changes": "how much detail fits"
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "label": "Research",
+      "description": "Turn interviews, notes or posts into an evidence-backed synthesis board.",
+      "icon": "search",
+      "status": "ready",
+      "entries": [
+        "research-decision-room",
+        "x-research",
+        "competitive-teardown"
+      ],
+      "questions": [
+        {
+          "id": "source",
+          "text": "Where are the notes, transcripts or data?",
+          "options": [
+            "In this folder",
+            "I'll paste them",
+            "Make a sample"
+          ],
+          "default": "In this folder",
+          "changes": "whether findings come from real material"
+        },
+        {
+          "id": "output",
+          "text": "What should it be?",
+          "options": [
+            "A one-page summary",
+            "A full report",
+            "A slide readout"
+          ],
+          "default": "A one-page summary",
+          "changes": "length and format"
+        }
+      ]
+    },
+    {
+      "id": "data-report",
+      "label": "Data report",
+      "description": "Charts and KPIs from a CSV or spreadsheet: reports, dashboards, finance summaries.",
+      "icon": "graph",
+      "status": "ready",
+      "prompt": "feima-design-dashboard",
+      "entries": [
+        "data-report",
+        "dashboard",
+        "finance-report",
+        "info-funnel"
+      ],
+      "questions": [
+        {
+          "id": "source",
+          "text": "Which data?",
+          "options": [
+            "A file in this folder",
+            "I'll paste it",
+            "Make sample data"
+          ],
+          "default": "A file in this folder",
+          "changes": "whether the numbers are real"
+        },
+        {
+          "id": "format",
+          "text": "What shape?",
+          "options": [
+            "A dashboard",
+            "A written report with charts",
+            "A one-page summary"
+          ],
+          "default": "A written report with charts",
+          "changes": "layout and chart count"
+        }
+      ]
+    },
+    {
+      "id": "poster",
+      "label": "Poster / flier",
+      "description": "A poster or flier for print or screens, in any size, with real QR codes.",
+      "icon": "file-media",
+      "status": "ready",
+      "prompt": "feima-design-poster",
+      "entries": [
+        "poster-hero",
+        "magazine-poster",
+        "image-poster"
+      ],
+      "questions": [
+        {
+          "id": "where",
+          "text": "Where will it be seen?",
+          "options": [
+            "Printed",
+            "On screens",
+            "Both"
+          ],
+          "default": "Both",
+          "changes": "size, bleed and file type"
+        },
+        {
+          "id": "size",
+          "text": "Which size?",
+          "options": [
+            "A3",
+            "A4",
+            "18×24 in",
+            "You pick"
+          ],
+          "default": "A3",
+          "changes": "canvas size and type scale"
+        },
+        {
+          "id": "mood",
+          "text": "How should it feel?",
+          "options": [
+            "Bold and loud",
+            "Calm and elegant",
+            "Playful",
+            "You pick"
+          ],
+          "default": "You pick",
+          "changes": "type, colour and composition"
+        }
+      ]
+    },
+    {
+      "id": "social",
+      "label": "Social post",
+      "description": "Images sized for X, Instagram, LinkedIn, Xiaohongshu or a YouTube thumbnail.",
+      "icon": "comment-discussion",
+      "status": "ready",
+      "prompt": "feima-design-social-post",
+      "entries": [
+        "card-twitter",
+        "social-carousel",
+        "card-xiaohongshu",
+        "social-x-post-card",
+        "social-youtube-thumbnail"
+      ],
+      "questions": [
+        {
+          "id": "platform",
+          "text": "Which platform?",
+          "options": [
+            "Instagram",
+            "LinkedIn",
+            "X",
+            "Several"
+          ],
+          "default": "Instagram",
+          "changes": "size and aspect ratio"
+        },
+        {
+          "id": "count",
+          "text": "One image or a carousel?",
+          "options": [
+            "One image",
+            "A carousel",
+            "You pick"
+          ],
+          "default": "One image",
+          "changes": "how many frames"
+        }
+      ]
+    },
+    {
+      "id": "campaign",
+      "label": "Campaign",
+      "description": "One message across every channel: social sizes, banners, display ads, landing page and email, in every language.",
+      "icon": "megaphone",
+      "status": "ready",
+      "prompt": "feima-design-campaign",
+      "entries": [
+        "poster-hero",
+        "social-carousel"
+      ],
+      "questions": [
+        {
+          "id": "channels",
+          "text": "Which channels?",
+          "options": [
+            "Social only",
+            "Social and display ads",
+            "Social, ads, landing page and email"
+          ],
+          "default": "Social only",
+          "changes": "how many sizes and pieces"
+        },
+        {
+          "id": "languages",
+          "text": "Which languages?",
+          "options": [
+            "Just one",
+            "Two or three",
+            "More than three"
+          ],
+          "default": "Just one",
+          "changes": "how many language versions"
+        }
+      ]
+    },
+    {
+      "id": "email",
+      "label": "HTML email",
+      "description": "A newsletter or launch email that renders in Gmail, Outlook and Apple Mail.",
+      "icon": "mail",
+      "status": "ready",
+      "entries": [
+        "email-campaign"
+      ],
+      "questions": [
+        {
+          "id": "kind",
+          "text": "What kind of email?",
+          "options": [
+            "Announcement or launch",
+            "Newsletter",
+            "Promotion or sale",
+            "Welcome or onboarding"
+          ],
+          "default": "Announcement or launch",
+          "changes": "structure and number of sections"
+        },
+        {
+          "id": "theme",
+          "text": "Light or dark?",
+          "options": [
+            "Light",
+            "Dark",
+            "You pick"
+          ],
+          "default": "Light",
+          "changes": "palette and contrast"
+        }
+      ]
+    },
+    {
+      "id": "diagram",
+      "label": "Diagram",
+      "description": "Architecture, flow, schema, state or sequence diagrams drawn from your code.",
+      "icon": "type-hierarchy",
+      "status": "ready",
+      "entries": [
+        "diagram"
+      ],
+      "questions": [
+        {
+          "id": "kind",
+          "text": "What kind of diagram?",
+          "options": [
+            "Architecture or system",
+            "Flow or sequence",
+            "Data model",
+            "You pick"
+          ],
+          "default": "You pick",
+          "changes": "layout and shapes"
+        },
+        {
+          "id": "source",
+          "text": "Should it come from the code here?",
+          "options": [
+            "Yes, read the code",
+            "No, from my description"
+          ],
+          "default": "Yes, read the code",
+          "changes": "whether boxes and arrows are taken from real code"
+        }
+      ]
+    },
+    {
+      "id": "color-type",
+      "label": "Color + type",
+      "description": "Compare color and type pairings side by side, then keep one as your design system.",
+      "icon": "symbol-color",
+      "status": "ready",
+      "entries": [
+        "style-tile"
+      ],
+      "questions": [
+        {
+          "id": "feel",
+          "text": "How should the brand feel?",
+          "options": [
+            "Calm and trustworthy",
+            "Bold and energetic",
+            "Warm and friendly",
+            "Minimal and technical"
+          ],
+          "default": "Calm and trustworthy",
+          "changes": "palette and type pairing"
+        },
+        {
+          "id": "theme",
+          "text": "Light or dark?",
+          "options": [
+            "Light",
+            "Dark",
+            "Both"
+          ],
+          "default": "Light",
+          "changes": "background and contrast"
+        }
+      ]
+    },
+    {
+      "id": "3d",
+      "label": "3D object",
+      "description": "A product or object in 3D, from a brief or your own model, as stills or a turntable.",
+      "icon": "package",
+      "status": "ready",
+      "entries": [
+        "3d-object"
+      ],
+      "questions": [
+        {
+          "id": "model",
+          "text": "Do you have a model of it?",
+          "options": [
+            "A .glb model",
+            "An SVG logo",
+            "No, build it from shapes"
+          ],
+          "default": "No, build it from shapes",
+          "changes": "how the object is made"
+        },
+        {
+          "id": "output",
+          "text": "Where will it go?",
+          "options": [
+            "A hero still",
+            "A transparent cut-out",
+            "A turntable video"
+          ],
+          "default": "A hero still",
+          "changes": "framing, background and export"
+        }
+      ]
+    },
+    {
+      "id": "3d-scene",
+      "label": "3D scene",
+      "description": "A small 3D world: a diorama, room, courtyard or tabletop with a real sky and free CC0 textures and models, as stills or a flythrough video.",
+      "icon": "globe",
+      "status": "ready",
+      "entries": [
+        "3d-scene"
+      ],
+      "questions": [
+        {
+          "id": "output",
+          "text": "A still, a flythrough video, or both?",
+          "options": [
+            "A still",
+            "A flythrough video",
+            "Both"
+          ],
+          "default": "A still",
+          "changes": "camera work and export"
+        },
+        {
+          "id": "match",
+          "text": "Does it need to match a real place or photo?",
+          "options": [
+            "Yes, I'll share a reference",
+            "No, imagine it"
+          ],
+          "default": "No, imagine it",
+          "changes": "how closely the scene follows a reference"
+        }
+      ]
+    },
+    {
+      "id": "shop",
+      "label": "Online shop",
+      "description": "Product images, a store banner, parcel cards and launch posts for a Shopify, Big Cartel or Etsy shop.",
+      "icon": "tag",
+      "status": "ready",
+      "entries": [
+        "shop-pack"
+      ],
+      "questions": [
+        {
+          "id": "platform",
+          "text": "Where do you sell?",
+          "options": [
+            "Shopify",
+            "Etsy",
+            "Big Cartel",
+            "Other or not yet"
+          ],
+          "default": "Shopify",
+          "changes": "image sizes and the hand-off steps"
+        },
+        {
+          "id": "products",
+          "text": "Do you have a product list and photos?",
+          "options": [
+            "Yes, in this folder",
+            "Some of it",
+            "No, make samples"
+          ],
+          "default": "No, make samples",
+          "changes": "whether products are real or placeholders"
+        }
+      ]
+    },
+    {
+      "id": "cards",
+      "label": "Game cards",
+      "description": "Card fronts, a back and a proof sheet from your card list and art, ready for a print house.",
+      "icon": "layers",
+      "status": "ready",
+      "entries": [
+        "card-set"
+      ],
+      "questions": [
+        {
+          "id": "size",
+          "text": "Which card size?",
+          "options": [
+            "Poker / trading card",
+            "Tarot",
+            "Mini"
+          ],
+          "default": "Poker / trading card",
+          "changes": "card size, corners and bleed"
+        },
+        {
+          "id": "content",
+          "text": "Do you have the card list and art?",
+          "options": [
+            "Yes, in this folder",
+            "The list but no art",
+            "No, make samples"
+          ],
+          "default": "No, make samples",
+          "changes": "whether cards are real or placeholders"
+        }
+      ]
+    }
+  ],
+  "goals": [
+    {
+      "id": "promote-event",
+      "label": "Promote an event",
+      "description": "A flyer, posts and a campaign for a meetup, sale, gig or open day.",
+      "icon": "megaphone",
+      "surfaces": [
+        "poster",
+        "social",
+        "campaign"
+      ]
+    },
+    {
+      "id": "run-a-shop",
+      "label": "Sell or run a small shop",
+      "description": "Menus, posters, posts and a newsletter for a café, market stall or shop counter.",
+      "icon": "tag",
+      "surfaces": [
+        "poster",
+        "social",
+        "campaign",
+        "email",
+        "redesign"
+      ]
+    },
+    {
+      "id": "sell-online",
+      "label": "Sell online",
+      "description": "Product images, a banner, posts and emails for your online shop, from your product list and photos.",
+      "icon": "package",
+      "surfaces": [
+        "shop",
+        "social",
+        "email",
+        "campaign"
+      ]
+    },
+    {
+      "id": "make-cards",
+      "label": "Make cards to print and sell",
+      "description": "A card set for your game, ready for the print house, and posts to show it off.",
+      "icon": "layers",
+      "surfaces": [
+        "cards",
+        "social"
+      ]
+    },
+    {
+      "id": "show-an-idea",
+      "label": "Show an idea",
+      "description": "A landing page, phone screens or a short pitch to show people what you're building.",
+      "icon": "lightbulb",
+      "surfaces": [
+        "prototype",
+        "mobile",
+        "slides"
+      ]
+    },
+    {
+      "id": "build-an-app",
+      "label": "Build an app",
+      "description": "The screens of an app or web product: sign-in, lists, forms, settings and whole flows you can click through.",
+      "icon": "layout",
+      "surfaces": [
+        "app-screens",
+        "mobile",
+        "wireframe"
+      ]
+    },
+    {
+      "id": "get-hired",
+      "label": "Get hired",
+      "description": "A portfolio site or interview deck from your own work, a résumé, and posts about your work.",
+      "icon": "briefcase",
+      "surfaces": [
+        "portfolio",
+        "resume",
+        "document",
+        "social"
+      ]
+    },
+    {
+      "id": "explain-something",
+      "label": "Explain something",
+      "description": "Slides, a one-pager, a diagram or a report that makes a topic clear.",
+      "icon": "book",
+      "surfaces": [
+        "slides",
+        "document",
+        "diagram",
+        "data-report"
+      ]
+    },
+    {
+      "id": "post-regularly",
+      "label": "Post regularly",
+      "description": "Social posts and thumbnails in the same style every week.",
+      "icon": "calendar",
+      "surfaces": [
+        "social",
+        "campaign"
+      ]
+    },
+    {
+      "id": "build-a-screen",
+      "label": "Build a product screen",
+      "description": "Prototypes, wireframes and app screens for a product team.",
+      "icon": "browser",
+      "surfaces": [
+        "prototype",
+        "mobile",
+        "wireframe"
+      ]
+    }
+  ]
+}

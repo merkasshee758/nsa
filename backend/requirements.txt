@@ -1,0 +1,5 @@
+fastapi
+uvicorn
+pytest
+httpx2  # used by FastAPI TestClient in tests
+python-multipart  # lets the API accept uploaded files (free, Apache 2.0)

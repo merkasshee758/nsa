@@ -1,0 +1,40 @@
+{
+  "schema_version": "2.0",
+  "workspaces": [
+    {
+      "name": "Cleanup",
+      "identities": [
+        {
+          "email": "owner@example.com",
+          "display_name": "Owner",
+          "grants": [
+            {
+              "relation": "owner"
+            }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "id": "house",
+          "name": "House",
+          "kind": "building",
+          "subkind": "home",
+          "attributes": {
+            "bedroom_records": 2
+          },
+          "amenities": [
+            {
+              "key": "wi_fi",
+              "details": {
+                "from_description": "Fast, reliable"
+              }
+            }
+          ]
+        }
+      ],
+      "rules": [],
+      "listings": []
+    }
+  ]
+}

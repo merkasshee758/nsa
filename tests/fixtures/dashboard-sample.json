@@ -1,0 +1,89 @@
+{
+  "schema_version": "2.0",
+  "workspaces": [
+    {
+      "name": "Dashboard sample",
+      "location": {
+        "country_code": "VI",
+        "city": "Cruz Bay"
+      },
+      "resources": [
+        {
+          "id": "res_villa",
+          "name": "Dashboard villa",
+          "type": "space",
+          "kind": "space",
+          "subkind": "bedroom"
+        }
+      ],
+      "rules": [
+        {
+          "id": "r_cancel",
+          "name": "Dashboard cancellation",
+          "type": "policy",
+          "subtype": "cancellation",
+          "description": "Full refund 7 days before"
+        }
+      ],
+      "listings": [
+        {
+          "id": "l_villa",
+          "name": "Dashboard Villa",
+          "category": "stay",
+          "primary_category": "stays",
+          "lifecycle_state": "active",
+          "is_bookable": true,
+          "rule_ids": [
+            "r_cancel"
+          ],
+          "composition": [
+            {
+              "slot": "space",
+              "resource_kind": "space",
+              "resource_ids": [
+                "res_villa"
+              ],
+              "quantity": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "l_cottage",
+          "name": "Dashboard Cottage",
+          "category": "stay",
+          "primary_category": "stays",
+          "lifecycle_state": "active",
+          "is_bookable": true,
+          "rule_ids": [],
+          "composition": [
+            {
+              "slot": "space",
+              "resource_kind": "space",
+              "resource_ids": [
+                "res_villa"
+              ],
+              "quantity": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "identities": [
+        {
+          "email": "owner@example.com",
+          "display_name": "Owner Sample",
+          "grants": [
+            {
+              "relation": "owner"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

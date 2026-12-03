@@ -1,0 +1,140 @@
+{
+  "schema_version": "2.0",
+  "workspaces": [
+    {
+      "name": "Bookable cases",
+      "identities": [
+        {
+          "email": "owner@example.com",
+          "display_name": "Owner",
+          "grants": [
+            {
+              "relation": "owner"
+            }
+          ]
+        }
+      ],
+      "resources": [],
+      "rules": [
+        {
+          "id": "pr1",
+          "name": "Rate",
+          "type": "pricing",
+          "value": "30000",
+          "currency": "USD",
+          "frequency": "per_night"
+        },
+        {
+          "id": "cx1",
+          "name": "Cancel",
+          "type": "policy",
+          "subtype": "cancellation",
+          "description": "Refund up to 7 days"
+        }
+      ],
+      "listings": [
+        {
+          "id": "b_stay",
+          "name": "Bookable stay no price",
+          "category": "stay",
+          "description": "Villa.",
+          "is_bookable": true,
+          "rule_ids": [],
+          "composition": [],
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "Beach road",
+              "latitude": 14.1,
+              "longitude": -60.9
+            }
+          ]
+        },
+        {
+          "id": "nb_dine",
+          "name": "Not bookable restaurant",
+          "category": "dining",
+          "description": "Lunch.",
+          "is_bookable": false,
+          "rule_ids": [],
+          "composition": [],
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "Beach road",
+              "latitude": 14.1,
+              "longitude": -60.9
+            }
+          ]
+        },
+        {
+          "id": "nb_price",
+          "name": "Not bookable with price",
+          "category": "activity",
+          "description": "Tour.",
+          "is_bookable": false,
+          "rule_ids": [
+            "pr1"
+          ],
+          "composition": [],
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "Beach road",
+              "latitude": 14.1,
+              "longitude": -60.9
+            }
+          ]
+        },
+        {
+          "id": "g_stay",
+          "name": "Guessed stay",
+          "category": "stay",
+          "description": "Cabin.",
+          "rule_ids": [],
+          "composition": [],
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "Beach road",
+              "latitude": 14.1,
+              "longitude": -60.9
+            }
+          ]
+        },
+        {
+          "id": "g_dine",
+          "name": "Guessed restaurant",
+          "category": "dining",
+          "description": "Bar snacks.",
+          "rule_ids": [],
+          "composition": [],
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "Beach road",
+              "latitude": 14.1,
+              "longitude": -60.9
+            }
+          ]
+        },
+        {
+          "id": "g_event",
+          "name": "Guessed event",
+          "category": "event",
+          "description": "Party.",
+          "rule_ids": [],
+          "composition": [],
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "Beach road",
+              "latitude": 14.1,
+              "longitude": -60.9
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

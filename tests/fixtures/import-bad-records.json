@@ -1,0 +1,1510 @@
+{
+  "schema_version": "2.0",
+  "workspaces": [
+    {
+      "name": "Belle Vue Villa",
+      "location": {
+        "address": "Bay Walk Mall, Office 12",
+        "city": "Rodney Bay",
+        "country_code": "LC",
+        "latitude": 14.0755,
+        "longitude": -60.9525
+      },
+      "identities": [
+        {
+          "email": "owner@bellevuevilla.example",
+          "display_name": "Belle Vue Villa",
+          "grants": [
+            {
+              "relation": "owner"
+            }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "id": "res_house",
+          "name": "Belle Vue Villa",
+          "type": "property",
+          "kind": "building",
+          "subkind": "villa",
+          "description": "Three-bedroom villa above Cap Estate.",
+          "capacity": 6,
+          "spaces": [
+            {
+              "id": "res_bed1",
+              "name": "Bedroom 1 (primary)",
+              "type": "room",
+              "kind": "space",
+              "subkind": "bedroom",
+              "parent_id": "res_house",
+              "capacity": 2,
+              "amenities": [
+                {
+                  "key": "air_conditioning",
+                  "quantity": 1,
+                  "details": {
+                    "type": "split",
+                    "remote": true
+                  }
+                },
+                {
+                  "key": "ceiling_fan",
+                  "quantity": 1
+                },
+                {
+                  "key": "king_bed",
+                  "quantity": 1,
+                  "details": {
+                    "size": "king"
+                  }
+                },
+                {
+                  "key": "wardrobe",
+                  "quantity": 1
+                }
+              ]
+            },
+            {
+              "id": "res_bath1",
+              "name": "Bedroom 1 en-suite",
+              "type": "room",
+              "kind": "space",
+              "subkind": "bathroom",
+              "parent_id": "res_bed1",
+              "amenities": [
+                {
+                  "key": "hot_water",
+                  "details": {
+                    "source": "solar"
+                  }
+                },
+                {
+                  "key": "rain_shower",
+                  "quantity": 1,
+                  "details": {
+                    "style": "rain"
+                  }
+                },
+                {
+                  "key": "toiletries",
+                  "details": {
+                    "items": [
+                      "shampoo",
+                      "soap",
+                      "lotion"
+                    ]
+                  }
+                },
+                {
+                  "key": "towels"
+                }
+              ]
+            },
+            {
+              "id": "res_bed2",
+              "name": "Bedroom 2",
+              "type": "room",
+              "kind": "space",
+              "subkind": "bedroom",
+              "parent_id": "res_house",
+              "capacity": 2,
+              "amenities": [
+                {
+                  "key": "air_conditioning",
+                  "quantity": 1,
+                  "details": {
+                    "type": "split"
+                  }
+                },
+                {
+                  "key": "twin_beds",
+                  "quantity": 2,
+                  "details": {
+                    "size": "twin"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "res_bed3",
+              "name": "Bedroom 3",
+              "type": "room",
+              "kind": "space",
+              "subkind": "bedroom",
+              "parent_id": "res_house",
+              "capacity": 2,
+              "amenities": [
+                {
+                  "key": "ceiling_fan",
+                  "quantity": 1
+                },
+                {
+                  "key": "queen_bed",
+                  "quantity": 1,
+                  "details": {
+                    "size": "queen"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "res_bath2",
+              "name": "Shared bathroom",
+              "type": "room",
+              "kind": "space",
+              "subkind": "bathroom",
+              "parent_id": "res_house",
+              "amenities": [
+                {
+                  "key": "hot_water",
+                  "details": {
+                    "source": "solar"
+                  }
+                },
+                {
+                  "key": "shower",
+                  "quantity": 1,
+                  "details": {
+                    "style": "walk_in"
+                  }
+                },
+                {
+                  "key": "towels"
+                }
+              ]
+            },
+            {
+              "id": "res_kitchen",
+              "name": "Kitchen",
+              "type": "room",
+              "kind": "space",
+              "subkind": "kitchen",
+              "parent_id": "res_house",
+              "amenities": [
+                {
+                  "key": "stove",
+                  "quantity": 1,
+                  "details": {
+                    "fuel": "gas",
+                    "burners": 6,
+                    "grade": "industrial"
+                  }
+                },
+                {
+                  "key": "microwave",
+                  "quantity": 1
+                },
+                {
+                  "key": "toaster_oven",
+                  "quantity": 1
+                },
+                {
+                  "key": "coffee_maker",
+                  "quantity": 1,
+                  "details": {
+                    "type": "espresso"
+                  }
+                },
+                {
+                  "key": "refrigerator",
+                  "quantity": 1,
+                  "details": {
+                    "size": "full"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "res_living",
+              "name": "Living room",
+              "type": "room",
+              "kind": "space",
+              "subkind": "room",
+              "parent_id": "res_house",
+              "amenities": [
+                {
+                  "key": "sofa",
+                  "quantity": 1,
+                  "details": {
+                    "seats": 4
+                  }
+                },
+                {
+                  "key": "tv",
+                  "quantity": 1,
+                  "details": {
+                    "size_in": 65,
+                    "smart": true
+                  }
+                },
+                {
+                  "key": "ceiling_fan",
+                  "quantity": 2
+                }
+              ]
+            },
+            {
+              "id": "res_pool",
+              "name": "Infinity pool",
+              "type": "facility",
+              "kind": "space",
+              "subkind": "pool",
+              "parent_id": "res_house",
+              "attributes": {
+                "length_ft": 30
+              },
+              "amenities": [
+                {
+                  "key": "loungers",
+                  "quantity": 4
+                },
+                {
+                  "key": "heated_pool",
+                  "details": {
+                    "availability": "on_request"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": {
+            "bedrooms": 3,
+            "bathrooms": 2,
+            "size_sqft": 2400
+          },
+          "amenities": [
+            {
+              "key": "wi_fi",
+              "details": {
+                "speed_mbps": 100,
+                "coverage": "whole_property"
+              }
+            },
+            {
+              "key": "electricity",
+              "details": {
+                "voltage": [
+                  "110",
+                  "220"
+                ],
+                "plug_types": [
+                  "A",
+                  "G"
+                ]
+              }
+            },
+            {
+              "key": "backup_generator",
+              "quantity": 1,
+              "details": {
+                "covers": "whole_house"
+              }
+            },
+            {
+              "key": "water",
+              "details": {
+                "drinkable": true,
+                "treatment": "filtered"
+              }
+            },
+            {
+              "key": "kitchen"
+            },
+            {
+              "key": "parking",
+              "quantity": 2,
+              "details": {
+                "type": "private",
+                "free": true
+              }
+            }
+          ],
+          "location": {
+            "address": "Cap Estate",
+            "city": "Gros Islet",
+            "country_code": "LC",
+            "latitude": 14.1003,
+            "longitude": -60.9381
+          }
+        }
+      ],
+      "rules": [
+        {
+          "id": "rul_rate_low",
+          "name": "Low season rate",
+          "type": "pricing",
+          "description": "$400 per night, 16 Apr to 14 Dec, minimum 3 nights",
+          "value": "40000",
+          "currency": "USD",
+          "frequency": "per_night",
+          "season": "low",
+          "season_start": "2026-04-16",
+          "season_end": "2026-12-14",
+          "min_days": 3
+        },
+        {
+          "id": "rul_rate_high",
+          "name": "High season rate",
+          "type": "pricing",
+          "description": "$550 per night, 15 Dec to 15 Apr, minimum 5 nights",
+          "value": "55000",
+          "currency": "USD",
+          "frequency": "per_night",
+          "season": "high",
+          "season_start": "2026-12-15",
+          "season_end": "2027-04-15",
+          "min_days": 5
+        },
+        {
+          "id": "rul_rate_peak",
+          "name": "Christmas and New Year rate",
+          "type": "pricing",
+          "description": "$750 per night, 20 Dec to 5 Jan, minimum 7 nights",
+          "value": "75000",
+          "currency": "USD",
+          "frequency": "per_night",
+          "season": "peak",
+          "season_start": "2026-12-20",
+          "season_end": "2027-01-05",
+          "min_days": 7
+        },
+        {
+          "id": "rul_weekend",
+          "name": "Weekend rate (low season)",
+          "type": "pricing",
+          "description": "$450 per night on Friday and Saturday in low season",
+          "value": "45000",
+          "currency": "USD",
+          "frequency": "per_night",
+          "season": "low",
+          "season_start": "2026-04-16",
+          "season_end": "2026-12-14",
+          "applicable_week_days": "friday,saturday"
+        },
+        {
+          "id": "rul_checkin",
+          "name": "Check-in and check-out",
+          "type": "availability",
+          "description": "Check-in from 3 PM, check-out by 11 AM",
+          "value": "checkin_checkout",
+          "check_in_time": "15:00",
+          "check_out_time": "11:00"
+        },
+        {
+          "id": "rul_closed",
+          "name": "Closed for maintenance",
+          "type": "availability",
+          "description": "Not bookable 1 Sep to 15 Oct (hurricane season maintenance)",
+          "value": "blocked",
+          "blocked_start": "2026-09-01",
+          "blocked_end": "2026-10-15"
+        },
+        {
+          "id": "rul_poolheat",
+          "name": "Pool heating fee",
+          "type": "pricing",
+          "value": "5000",
+          "currency": "USD",
+          "frequency": "per_day"
+        },
+        {
+          "id": "rul_cancel",
+          "name": "Cancellation",
+          "type": "policy",
+          "subtype": "cancellation",
+          "description": "Free cancellation up to 14 days before arrival",
+          "value": "moderate"
+        },
+        {
+          "name": "Public listing",
+          "type": "policy",
+          "subtype": "access",
+          "description": "Anyone can view and request to book",
+          "value": "public",
+          "id": "rul_public"
+        },
+        {
+          "id": "rul_nokids",
+          "name": "No children under 12",
+          "type": "policy",
+          "description": "Guests must be 12 or older",
+          "value": "min_age_12"
+        }
+      ],
+      "files": [
+        {
+          "id": "fil_villa_1",
+          "name": "villa-front.jpg",
+          "url": "https://example.com/villa/villa-front.jpg"
+        },
+        {
+          "id": "fil_villa_2",
+          "name": "villa-aerial.jpg",
+          "url": "https://example.com/villa/villa-aerial.jpg"
+        },
+        {
+          "id": "fil_villa_3",
+          "name": "bedroom-1.jpg",
+          "url": "https://example.com/villa/bedroom-1.jpg"
+        },
+        {
+          "id": "fil_villa_4",
+          "name": "bedroom-1-ensuite.jpg",
+          "url": "https://example.com/villa/bedroom-1-ensuite.jpg"
+        },
+        {
+          "id": "fil_villa_5",
+          "name": "bedroom-2.jpg",
+          "url": "https://example.com/villa/bedroom-2.jpg"
+        },
+        {
+          "id": "fil_villa_6",
+          "name": "bedroom-3.jpg",
+          "url": "https://example.com/villa/bedroom-3.jpg"
+        },
+        {
+          "id": "fil_villa_7",
+          "name": "shared-bathroom.jpg",
+          "url": "https://example.com/villa/shared-bathroom.jpg"
+        },
+        {
+          "id": "fil_villa_8",
+          "name": "kitchen.jpg",
+          "url": "https://example.com/villa/kitchen.jpg"
+        },
+        {
+          "id": "fil_villa_9",
+          "name": "living-room.jpg",
+          "url": "https://example.com/villa/living-room.jpg"
+        },
+        {
+          "id": "fil_villa_10",
+          "name": "infinity-pool.jpg",
+          "url": "https://example.com/villa/infinity-pool.jpg"
+        },
+        {
+          "id": "fil_villa_11",
+          "name": "pool-sunset.jpg",
+          "url": "https://example.com/villa/pool-sunset.jpg"
+        }
+      ],
+      "listings": [
+        {
+          "id": "lst_villa",
+          "name": "Belle Vue Villa Stay",
+          "category": "stay",
+          "primary_category": "stays",
+          "description": "Three-bedroom villa with an infinity pool and views to Martinique.",
+          "booking_mode": "request_only",
+          "is_bookable": true,
+          "lifecycle_state": "active",
+          "locations": [
+            {
+              "address": "Cap Estate",
+              "city": "Gros Islet",
+              "country_code": "LC",
+              "latitude": 14.1003,
+              "longitude": -60.9381,
+              "role": "meeting_point"
+            }
+          ],
+          "composition": [
+            {
+              "slot": "house",
+              "resource_kind": "building",
+              "resource_ids": [
+                "res_house"
+              ],
+              "quantity": [
+                1,
+                1
+              ]
+            }
+          ],
+          "rule_ids": [
+            "rul_rate_low",
+            "rul_rate_high",
+            "rul_rate_peak",
+            "rul_weekend",
+            "rul_checkin",
+            "rul_closed",
+            "rul_cancel",
+            "rul_public",
+            "rul_nokids"
+          ]
+        }
+      ],
+      "relationships": [
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_rate_low",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_rate_high",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_rate_peak",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_weekend",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_checkin",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_closed",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_cancel",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_public",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_nokids",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "res_house",
+          "target_type": "resource",
+          "role": "house"
+        },
+        {
+          "source_id": "fil_villa_1",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_1",
+          "source_type": "file",
+          "target_id": "res_house",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_2",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_2",
+          "source_type": "file",
+          "target_id": "res_house",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_3",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_3",
+          "source_type": "file",
+          "target_id": "res_bed1",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_4",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_4",
+          "source_type": "file",
+          "target_id": "res_bath1",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_5",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_5",
+          "source_type": "file",
+          "target_id": "res_bed2",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_6",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_6",
+          "source_type": "file",
+          "target_id": "res_bed3",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_7",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_7",
+          "source_type": "file",
+          "target_id": "res_bath2",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_8",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_8",
+          "source_type": "file",
+          "target_id": "res_kitchen",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_9",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_9",
+          "source_type": "file",
+          "target_id": "res_living",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_10",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_10",
+          "source_type": "file",
+          "target_id": "res_pool",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_11",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_11",
+          "source_type": "file",
+          "target_id": "res_pool",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "rul_poolheat",
+          "source_type": "rule",
+          "target_id": "res_pool",
+          "target_type": "resource"
+        }
+      ]
+    },
+    {
+      "resources": [],
+      "rules": []
+    },
+    {
+      "name": "Bad records villa",
+      "location": {
+        "address": "Bay Walk Mall, Office 12",
+        "city": "Rodney Bay",
+        "country_code": "LC",
+        "latitude": 14.0755,
+        "longitude": -60.9525
+      },
+      "identities": [
+        {
+          "email": "owner@bellevuevilla.example",
+          "display_name": "Belle Vue Villa",
+          "grants": [
+            {
+              "relation": "owner"
+            }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "id": "res_house",
+          "name": "Belle Vue Villa",
+          "type": "property",
+          "kind": "building",
+          "subkind": "villa",
+          "description": "Three-bedroom villa above Cap Estate.",
+          "capacity": 6,
+          "spaces": [
+            {
+              "id": "res_bed1",
+              "name": "Bedroom 1 (primary)",
+              "type": "room",
+              "kind": "space",
+              "subkind": "bedroom",
+              "parent_id": "res_house",
+              "capacity": 2,
+              "amenities": [
+                {
+                  "key": "air_conditioning",
+                  "quantity": 1,
+                  "details": {
+                    "type": "split",
+                    "remote": true
+                  }
+                },
+                {
+                  "key": "ceiling_fan",
+                  "quantity": 1
+                },
+                {
+                  "key": "king_bed",
+                  "quantity": 1,
+                  "details": {
+                    "size": "king"
+                  }
+                },
+                {
+                  "key": "wardrobe",
+                  "quantity": 1
+                }
+              ]
+            },
+            {
+              "id": "res_bath1",
+              "name": "Bedroom 1 en-suite",
+              "type": "room",
+              "kind": "space",
+              "subkind": "bathroom",
+              "parent_id": "res_bed1",
+              "amenities": [
+                {
+                  "key": "hot_water",
+                  "details": {
+                    "source": "solar"
+                  }
+                },
+                {
+                  "key": "rain_shower",
+                  "quantity": 1,
+                  "details": {
+                    "style": "rain"
+                  }
+                },
+                {
+                  "key": "toiletries",
+                  "details": {
+                    "items": [
+                      "shampoo",
+                      "soap",
+                      "lotion"
+                    ]
+                  }
+                },
+                {
+                  "key": "towels"
+                }
+              ]
+            },
+            {
+              "id": "res_bed2",
+              "name": "Bedroom 2",
+              "type": "room",
+              "kind": "space",
+              "subkind": "bedroom",
+              "parent_id": "res_house",
+              "capacity": 2,
+              "amenities": [
+                {
+                  "key": "air_conditioning",
+                  "quantity": 1,
+                  "details": {
+                    "type": "split"
+                  }
+                },
+                {
+                  "key": "twin_beds",
+                  "quantity": 2,
+                  "details": {
+                    "size": "twin"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "res_bed3",
+              "name": "Bedroom 3",
+              "type": "room",
+              "kind": "space",
+              "subkind": "bedroom",
+              "parent_id": "res_house",
+              "capacity": 2,
+              "amenities": [
+                {
+                  "key": "ceiling_fan",
+                  "quantity": 1
+                },
+                {
+                  "key": "queen_bed",
+                  "quantity": 1,
+                  "details": {
+                    "size": "queen"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "res_bath2",
+              "name": "Shared bathroom",
+              "type": "room",
+              "kind": "space",
+              "subkind": "bathroom",
+              "parent_id": "res_house",
+              "amenities": [
+                {
+                  "key": "hot_water",
+                  "details": {
+                    "source": "solar"
+                  }
+                },
+                {
+                  "key": "shower",
+                  "quantity": 1,
+                  "details": {
+                    "style": "walk_in"
+                  }
+                },
+                {
+                  "key": "towels"
+                }
+              ]
+            },
+            {
+              "id": "res_kitchen",
+              "name": "Kitchen",
+              "type": "room",
+              "kind": "space",
+              "subkind": "kitchen",
+              "parent_id": "res_house",
+              "amenities": [
+                {
+                  "key": "stove",
+                  "quantity": 1,
+                  "details": {
+                    "fuel": "gas",
+                    "burners": 6,
+                    "grade": "industrial"
+                  }
+                },
+                {
+                  "key": "microwave",
+                  "quantity": 1
+                },
+                {
+                  "key": "toaster_oven",
+                  "quantity": 1
+                },
+                {
+                  "key": "coffee_maker",
+                  "quantity": 1,
+                  "details": {
+                    "type": "espresso"
+                  }
+                },
+                {
+                  "key": "refrigerator",
+                  "quantity": 1,
+                  "details": {
+                    "size": "full"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "res_living",
+              "name": "Living room",
+              "type": "room",
+              "kind": "space",
+              "subkind": "room",
+              "parent_id": "res_house",
+              "amenities": [
+                {
+                  "key": "sofa",
+                  "quantity": 1,
+                  "details": {
+                    "seats": 4
+                  }
+                },
+                {
+                  "key": "tv",
+                  "quantity": 1,
+                  "details": {
+                    "size_in": 65,
+                    "smart": true
+                  }
+                },
+                {
+                  "key": "ceiling_fan",
+                  "quantity": 2
+                }
+              ]
+            },
+            {
+              "id": "res_pool",
+              "name": "Infinity pool",
+              "type": "facility",
+              "kind": "space",
+              "subkind": "pool",
+              "parent_id": "res_house",
+              "attributes": {
+                "length_ft": 30
+              },
+              "amenities": [
+                {
+                  "key": "loungers",
+                  "quantity": 4
+                },
+                {
+                  "key": "heated_pool",
+                  "details": {
+                    "availability": "on_request"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": {
+            "bedrooms": 3,
+            "bathrooms": 2,
+            "size_sqft": 2400
+          },
+          "amenities": [
+            {
+              "key": "wi_fi",
+              "details": {
+                "speed_mbps": 100,
+                "coverage": "whole_property"
+              }
+            },
+            {
+              "key": "electricity",
+              "details": {
+                "voltage": [
+                  "110",
+                  "220"
+                ],
+                "plug_types": [
+                  "A",
+                  "G"
+                ]
+              }
+            },
+            {
+              "key": "backup_generator",
+              "quantity": 1,
+              "details": {
+                "covers": "whole_house"
+              }
+            },
+            {
+              "key": "water",
+              "details": {
+                "drinkable": true,
+                "treatment": "filtered"
+              }
+            },
+            {
+              "key": "kitchen"
+            },
+            {
+              "key": "parking",
+              "quantity": 2,
+              "details": {
+                "type": "private",
+                "free": true
+              }
+            },
+            {
+              "quantity": 2
+            }
+          ],
+          "location": {
+            "address": "Cap Estate",
+            "city": "Gros Islet",
+            "country_code": "LC",
+            "latitude": 14.1003,
+            "longitude": -60.9381
+          }
+        },
+        {
+          "id": "res_noname",
+          "kind": "space",
+          "subkind": "room"
+        },
+        {
+          "id": "res_lonely_room",
+          "name": "Lonely room",
+          "type": "room",
+          "kind": "space",
+          "subkind": "room"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rul_rate_low",
+          "name": "Low season rate",
+          "type": "pricing",
+          "description": "$400 per night, 16 Apr to 14 Dec, minimum 3 nights",
+          "value": "40000",
+          "currency": "USD",
+          "frequency": "per_night",
+          "season": "low",
+          "season_start": "2026-04-16",
+          "season_end": "2026-12-14",
+          "min_days": 3
+        },
+        {
+          "id": "rul_rate_high",
+          "name": "High season rate",
+          "type": "pricing",
+          "description": "$550 per night, 15 Dec to 15 Apr, minimum 5 nights",
+          "value": "55000",
+          "currency": "USD",
+          "frequency": "per_night",
+          "season": "high",
+          "season_start": "2026-12-15",
+          "season_end": "2027-04-15",
+          "min_days": 5
+        },
+        {
+          "id": "rul_rate_peak",
+          "name": "Christmas and New Year rate",
+          "type": "pricing",
+          "description": "$750 per night, 20 Dec to 5 Jan, minimum 7 nights",
+          "value": "75000",
+          "currency": "USD",
+          "frequency": "per_night",
+          "season": "peak",
+          "season_start": "2026-12-20",
+          "season_end": "2027-01-05",
+          "min_days": 7
+        },
+        {
+          "id": "rul_weekend",
+          "name": "Weekend rate (low season)",
+          "type": "pricing",
+          "description": "$450 per night on Friday and Saturday in low season",
+          "value": "45000",
+          "currency": "USD",
+          "frequency": "per_night",
+          "season": "low",
+          "season_start": "2026-04-16",
+          "season_end": "2026-12-14",
+          "applicable_week_days": "friday,saturday"
+        },
+        {
+          "id": "rul_checkin",
+          "name": "Check-in and check-out",
+          "type": "availability",
+          "description": "Check-in from 3 PM, check-out by 11 AM",
+          "value": "checkin_checkout",
+          "check_in_time": "15:00",
+          "check_out_time": "11:00"
+        },
+        {
+          "id": "rul_closed",
+          "name": "Closed for maintenance",
+          "type": "availability",
+          "description": "Not bookable 1 Sep to 15 Oct (hurricane season maintenance)",
+          "value": "blocked",
+          "blocked_start": "2026-09-01",
+          "blocked_end": "2026-10-15"
+        },
+        {
+          "id": "rul_poolheat",
+          "name": "Pool heating fee",
+          "type": "pricing",
+          "value": "5000",
+          "currency": "USD",
+          "frequency": "per_day"
+        },
+        {
+          "id": "rul_cancel",
+          "name": "Cancellation",
+          "type": "policy",
+          "subtype": "cancellation",
+          "description": "Free cancellation up to 14 days before arrival",
+          "value": "moderate"
+        },
+        {
+          "name": "Public listing",
+          "type": "policy",
+          "subtype": "access",
+          "description": "Anyone can view and request to book",
+          "value": "public",
+          "id": "rul_public"
+        },
+        {
+          "id": "rul_nokids",
+          "name": "No children under 12",
+          "type": "policy",
+          "description": "Guests must be 12 or older",
+          "value": "min_age_12"
+        },
+        {
+          "id": "rul_noname",
+          "type": "pricing",
+          "value": "100",
+          "currency": "USD",
+          "frequency": "per_night"
+        }
+      ],
+      "files": [
+        {
+          "id": "fil_villa_1",
+          "name": "villa-front.jpg",
+          "url": "https://example.com/villa/villa-front.jpg"
+        },
+        {
+          "id": "fil_villa_2",
+          "name": "villa-aerial.jpg",
+          "url": "https://example.com/villa/villa-aerial.jpg"
+        },
+        {
+          "id": "fil_villa_3",
+          "name": "bedroom-1.jpg",
+          "url": "https://example.com/villa/bedroom-1.jpg"
+        },
+        {
+          "id": "fil_villa_4",
+          "name": "bedroom-1-ensuite.jpg",
+          "url": "https://example.com/villa/bedroom-1-ensuite.jpg"
+        },
+        {
+          "id": "fil_villa_5",
+          "name": "bedroom-2.jpg",
+          "url": "https://example.com/villa/bedroom-2.jpg"
+        },
+        {
+          "id": "fil_villa_6",
+          "name": "bedroom-3.jpg",
+          "url": "https://example.com/villa/bedroom-3.jpg"
+        },
+        {
+          "id": "fil_villa_7",
+          "name": "shared-bathroom.jpg",
+          "url": "https://example.com/villa/shared-bathroom.jpg"
+        },
+        {
+          "id": "fil_villa_8",
+          "name": "kitchen.jpg",
+          "url": "https://example.com/villa/kitchen.jpg"
+        },
+        {
+          "id": "fil_villa_9",
+          "name": "living-room.jpg",
+          "url": "https://example.com/villa/living-room.jpg"
+        },
+        {
+          "id": "fil_villa_10",
+          "name": "infinity-pool.jpg",
+          "url": "https://example.com/villa/infinity-pool.jpg"
+        },
+        {
+          "id": "fil_villa_11",
+          "name": "pool-sunset.jpg",
+          "url": "https://example.com/villa/pool-sunset.jpg"
+        }
+      ],
+      "listings": [
+        {
+          "id": "lst_villa",
+          "name": "Belle Vue Villa Stay",
+          "category": "stay",
+          "primary_category": "stays",
+          "description": "Three-bedroom villa with an infinity pool and views to Martinique.",
+          "booking_mode": "request_only",
+          "is_bookable": "yes",
+          "lifecycle_state": "active",
+          "locations": [
+            {
+              "address": "Cap Estate",
+              "city": "Gros Islet",
+              "country_code": "LC",
+              "latitude": 14.1003,
+              "longitude": -60.9381,
+              "role": "meeting_point"
+            }
+          ],
+          "composition": [
+            {
+              "slot": "house",
+              "resource_kind": "building",
+              "resource_ids": [
+                "res_house"
+              ],
+              "quantity": [
+                1,
+                1
+              ]
+            }
+          ],
+          "rule_ids": [
+            "rul_rate_low",
+            "rul_rate_high",
+            "rul_rate_peak",
+            "rul_weekend",
+            "rul_checkin",
+            "rul_closed",
+            "rul_cancel",
+            "rul_public",
+            "rul_nokids"
+          ]
+        }
+      ],
+      "relationships": [
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_rate_low",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_rate_high",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_rate_peak",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_weekend",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_checkin",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_closed",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_cancel",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_public",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "rul_nokids",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "lst_villa",
+          "source_type": "listing",
+          "target_id": "res_house",
+          "target_type": "resource",
+          "role": "house"
+        },
+        {
+          "source_id": "fil_villa_1",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_1",
+          "source_type": "file",
+          "target_id": "res_house",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_2",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_2",
+          "source_type": "file",
+          "target_id": "res_house",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_3",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_3",
+          "source_type": "file",
+          "target_id": "res_bed1",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_4",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_4",
+          "source_type": "file",
+          "target_id": "res_bath1",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_5",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_5",
+          "source_type": "file",
+          "target_id": "res_bed2",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_6",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_6",
+          "source_type": "file",
+          "target_id": "res_bed3",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_7",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_7",
+          "source_type": "file",
+          "target_id": "res_bath2",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_8",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_8",
+          "source_type": "file",
+          "target_id": "res_kitchen",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_9",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_9",
+          "source_type": "file",
+          "target_id": "res_living",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_10",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_10",
+          "source_type": "file",
+          "target_id": "res_pool",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "fil_villa_11",
+          "source_type": "file",
+          "target_id": "lst_villa",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_villa_11",
+          "source_type": "file",
+          "target_id": "res_pool",
+          "target_type": "resource"
+        },
+        {
+          "source_id": "rul_poolheat",
+          "source_type": "rule",
+          "target_id": "res_pool",
+          "target_type": "resource"
+        }
+      ],
+      "amenities": [
+        {
+          "id": "amn_orphan",
+          "name": "Orphan pool",
+          "category": "Pool"
+        }
+      ]
+    }
+  ]
+}

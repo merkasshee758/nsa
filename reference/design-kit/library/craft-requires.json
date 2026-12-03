@@ -1,0 +1,129 @@
+{
+  "$comment": "Extra craft docs per skill or design-template id, added after its own od.craft.requires when content loads, so upstream SKILL.md files stay unedited (openspec add-states-and-microcopy-craft). The content check fails on an unknown skill or craft id. Keys starting with $ are comments.",
+  "web-prototype": [
+    "state-coverage",
+    "ux-writing",
+    "action-states"
+  ],
+  "web-prototype-taste-brutalist": [
+    "state-coverage",
+    "ux-writing",
+    "action-states"
+  ],
+  "web-prototype-taste-editorial": [
+    "state-coverage",
+    "ux-writing",
+    "action-states"
+  ],
+  "web-prototype-taste-soft": [
+    "state-coverage",
+    "ux-writing",
+    "action-states"
+  ],
+  "saas-landing": [
+    "state-coverage",
+    "ux-writing",
+    "action-states"
+  ],
+  "pricing-page": [
+    "state-coverage",
+    "ux-writing",
+    "action-states"
+  ],
+  "waitlist-page": [
+    "state-coverage",
+    "ux-writing",
+    "action-states"
+  ],
+  "dashboard": [
+    "state-coverage",
+    "ux-writing",
+    "action-states",
+    "product-ui",
+    "dashboard-layout"
+  ],
+  "mobile-app": [
+    "state-coverage",
+    "ux-writing",
+    "action-states"
+  ],
+  "mobile-onboarding": [
+    "state-coverage",
+    "ux-writing",
+    "action-states"
+  ],
+  "gamified-app": [
+    "state-coverage",
+    "ux-writing",
+    "action-states"
+  ],
+  "kanban-board": [
+    "product-ui",
+    "state-coverage",
+    "ux-writing",
+    "action-states"
+  ],
+  "login-flow": [
+    "product-ui",
+    "state-coverage",
+    "ux-writing",
+    "action-states"
+  ],
+  "video-hyperframes": [
+    "motion-film"
+  ],
+  "hyperframes": [
+    "motion-film"
+  ],
+  "remotion": [
+    "motion-film"
+  ],
+  "frame-data-chart-nyt": [
+    "motion-film"
+  ],
+  "frame-flowchart-sticky": [
+    "motion-film"
+  ],
+  "frame-glitch-title": [
+    "motion-film"
+  ],
+  "frame-light-leak-cinema": [
+    "motion-film"
+  ],
+  "frame-liquid-bg-hero": [
+    "motion-film"
+  ],
+  "frame-logo-outro": [
+    "motion-film"
+  ],
+  "frame-macos-notification": [
+    "motion-film"
+  ],
+  "vfx-text-cursor": [
+    "motion-film"
+  ],
+  "motion-frames": [
+    "motion-film"
+  ],
+  "video-shortform": [
+    "motion-film"
+  ],
+  "chat-motion-overlay": [
+    "motion-film"
+  ],
+  "8-bit-orbit-video-template": [
+    "motion-film"
+  ],
+  "swiss-user-research-video-template": [
+    "motion-film"
+  ],
+  "weread-year-in-review-video-template": [
+    "motion-film"
+  ],
+  "data-report": [
+    "dashboard-layout"
+  ],
+  "finance-report": [
+    "dashboard-layout"
+  ]
+}

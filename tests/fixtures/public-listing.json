@@ -1,0 +1,160 @@
+{
+  "schema_version": "2.0",
+  "workspaces": [
+    {
+      "name": "Has public listing",
+      "identities": [
+        {
+          "email": "owner@example.com",
+          "display_name": "Owner",
+          "grants": [
+            {
+              "relation": "owner"
+            }
+          ]
+        }
+      ],
+      "resources": [],
+      "rules": [
+        {
+          "id": "pl",
+          "name": "Public listing",
+          "type": "policy",
+          "subtype": "house_rules",
+          "value": "public",
+          "description": "Anyone can view"
+        },
+        {
+          "id": "pr",
+          "name": "Rate",
+          "type": "pricing",
+          "value": "30000",
+          "currency": "USD",
+          "frequency": "per_night"
+        }
+      ],
+      "listings": [
+        {
+          "id": "villa",
+          "name": "Villa",
+          "category": "stay",
+          "primary_category": "stays",
+          "lifecycle_state": "active",
+          "is_bookable": false,
+          "rule_ids": [
+            "pl"
+          ],
+          "composition": [],
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "Beach road",
+              "latitude": 14.1,
+              "longitude": -60.9
+            }
+          ]
+        },
+        {
+          "id": "second",
+          "name": "Second",
+          "category": "stay",
+          "primary_category": "stays",
+          "lifecycle_state": "active",
+          "is_bookable": false,
+          "rule_ids": [],
+          "composition": [],
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "Beach road",
+              "latitude": 14.1,
+              "longitude": -60.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "No public listing",
+      "identities": [
+        {
+          "email": "owner@example.com",
+          "display_name": "Owner",
+          "grants": [
+            {
+              "relation": "owner"
+            }
+          ]
+        }
+      ],
+      "resources": [],
+      "rules": [],
+      "listings": [
+        {
+          "id": "lone",
+          "name": "Lone",
+          "category": "stay",
+          "primary_category": "stays",
+          "lifecycle_state": "active",
+          "is_bookable": false,
+          "rule_ids": [],
+          "composition": [],
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "Beach road",
+              "latitude": 14.1,
+              "longitude": -60.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Public listing without a value",
+      "identities": [
+        {
+          "email": "owner@example.com",
+          "display_name": "Owner",
+          "grants": [
+            {
+              "relation": "owner"
+            }
+          ]
+        }
+      ],
+      "resources": [],
+      "rules": [
+        {
+          "id": "pl3",
+          "name": "Public listing",
+          "type": "policy",
+          "subtype": "house_rules",
+          "description": "Public listing"
+        }
+      ],
+      "listings": [
+        {
+          "id": "third",
+          "name": "Third",
+          "category": "stay",
+          "primary_category": "stays",
+          "lifecycle_state": "active",
+          "is_bookable": false,
+          "rule_ids": [
+            "pl3"
+          ],
+          "composition": [],
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "Beach road",
+              "latitude": 14.1,
+              "longitude": -60.9
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

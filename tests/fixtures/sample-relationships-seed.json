@@ -1,0 +1,409 @@
+{
+  "schema_version": "0.20261122.00000000",
+  "workspaces": [
+    {
+      "name": "Cerulean Villa",
+      "location": {
+        "address": "Anguilla, Anguilla",
+        "city": "Anguilla",
+        "country": "Anguilla"
+      },
+      "identities": [
+        {
+          "email": "info@lacure.com",
+          "display_name": "Cerulean Villa",
+          "grants": [
+            {
+              "relation": "owner"
+            }
+          ]
+        }
+      ],
+      "resources": [],
+      "rules": [
+        {
+          "id": "rul_1",
+          "name": "Cerulean Villa price",
+          "type": "pricing",
+          "value": "1975000",
+          "currency": "USD",
+          "frequency": "per_night"
+        }
+      ],
+      "files": [
+        {
+          "id": "fil_1",
+          "name": "The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-view-from-pooside.jpg",
+          "url": "https://thevillacollection.com/uploads/2016/07/The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-view-from-pooside.jpg"
+        },
+        {
+          "id": "fil_2",
+          "name": "The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-al-fresco-dining.jpg",
+          "url": "https://thevillacollection.com/uploads/2016/07/The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-al-fresco-dining.jpg"
+        },
+        {
+          "id": "fil_3",
+          "name": "The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-view-from-first-floor.jpg",
+          "url": "https://thevillacollection.com/uploads/2016/07/The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-view-from-first-floor.jpg"
+        },
+        {
+          "id": "fil_4",
+          "name": "The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-sunset.jpg",
+          "url": "https://thevillacollection.com/uploads/2016/07/The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-sunset.jpg"
+        },
+        {
+          "id": "fil_5",
+          "name": "The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-pool-and-sun-loungers.jpg",
+          "url": "https://thevillacollection.com/uploads/2016/07/The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-pool-and-sun-loungers.jpg"
+        },
+        {
+          "id": "fil_6",
+          "name": "The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-at-night.jpg",
+          "url": "https://thevillacollection.com/uploads/2016/07/The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-at-night.jpg"
+        },
+        {
+          "id": "fil_7",
+          "name": "The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-terrace-seating.jpg",
+          "url": "https://thevillacollection.com/uploads/2016/07/The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-terrace-seating.jpg"
+        },
+        {
+          "id": "fil_8",
+          "name": "The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-view-from-beach.jpg",
+          "url": "https://thevillacollection.com/uploads/2016/07/The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-view-from-beach.jpg"
+        },
+        {
+          "id": "fil_9",
+          "name": "The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-watersports.jpg",
+          "url": "https://thevillacollection.com/uploads/2016/07/The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-watersports.jpg"
+        },
+        {
+          "id": "fil_10",
+          "name": "The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-swimming-pool.jpg",
+          "url": "https://thevillacollection.com/uploads/2016/07/The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-swimming-pool.jpg"
+        },
+        {
+          "id": "fil_11",
+          "name": "The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-spa-treatment.jpg",
+          "url": "https://thevillacollection.com/uploads/2016/07/The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-spa-treatment.jpg"
+        },
+        {
+          "id": "fil_12",
+          "name": "The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-gym.jpg",
+          "url": "https://thevillacollection.com/uploads/2016/07/The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-gym.jpg"
+        },
+        {
+          "id": "fil_13",
+          "name": "The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-nanny-bedroom.jpg",
+          "url": "https://thevillacollection.com/uploads/2016/07/The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-nanny-bedroom.jpg"
+        },
+        {
+          "id": "fil_14",
+          "name": "The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-shower.jpg",
+          "url": "https://thevillacollection.com/uploads/2016/07/The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-shower.jpg"
+        },
+        {
+          "id": "fil_15",
+          "name": "The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-blue-bathroom.jpg",
+          "url": "https://thevillacollection.com/uploads/2016/07/The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-blue-bathroom.jpg"
+        },
+        {
+          "id": "fil_16",
+          "name": "The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-living-room.jpg",
+          "url": "https://thevillacollection.com/uploads/2016/07/The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-living-room.jpg"
+        },
+        {
+          "id": "fil_17",
+          "name": "The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-bedroom.jpg",
+          "url": "https://thevillacollection.com/uploads/2016/07/The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-bedroom.jpg"
+        },
+        {
+          "id": "fil_18",
+          "name": "The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-bed.jpg",
+          "url": "https://thevillacollection.com/uploads/2016/07/The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-bed.jpg"
+        },
+        {
+          "id": "fil_19",
+          "name": "The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-luxury-bathroom.jpg",
+          "url": "https://thevillacollection.com/uploads/2016/07/The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-luxury-bathroom.jpg"
+        },
+        {
+          "id": "fil_20",
+          "name": "The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-pink-bedroom.jpg",
+          "url": "https://thevillacollection.com/uploads/2016/07/The-Villa-Collection-Cerulean-Villa-and-Private-Spa-Anguilla-pink-bedroom.jpg"
+        }
+      ],
+      "listings": [
+        {
+          "id": "lst_1",
+          "name": "Cerulean Villa",
+          "category": "stay",
+          "description": "Cerulean Villa Anguilla is considered to be one of the most luxurious and exclusive beachfront villas in the Caribbean, and it is not difficult to see why. Cerulean Villa and Private Spa boasts a superb location on a secluded stretch of beach and is set amidst tranquil tropical gardens, the perfect holiday villa for those seeking luxury and absolute privacy. Cerulean Villa has been decorated by the renowned New York interior designer Scott Salvator and boasts an impressive nine bedrooms. Four bedrooms are located on the ground floor and a further five bedrooms are located on the upper level. Two of the bedrooms on the first floor feature king-beds and en-suite bathrooms. The third bedroom has a king bed and the fourth has twin beds, and these two bedrooms share a bathroom. Upstairs, all five bedrooms have king beds and en-suite bathrooms. Three of these bedrooms open to private balconies, one opens to both a terrace and an al-fresco shower and one opens to a terrace. The villa not only boasts amenities you would expect from a luxury villa such as expansive living areas, private swimming pool, fully-equipped kitchen but other amenities range from chauffeur and cook service to water sports equipment and a putting green. The rental rates include almost all meals, as well as staff including a housekeeper, butler, chauffeur, security and even laundry service. Guests can therefore relax and enjoy swimming in the pool or the ocean, participating in water sports such as paddle boarding, kayaking or sailing on the Hobie Cat, or enjoying the tennis court or putting green. Evenings can be spent on the terrace enjoying the sunset and a refreshing cocktail or watching a movie in the media room. Also included in the rate is up to 30 hours of professional spa treatments. A complete spa menu will allow guests to choose and take treatments at their convenience in the Cerulean Private Spa facility or their preferred location on the property. With five types of massage; Carita..."
+        }
+      ],
+      "relationships": [
+        {
+          "source_id": "lst_1",
+          "source_type": "listing",
+          "target_id": "rul_1",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "fil_1",
+          "source_type": "file",
+          "target_id": "lst_1",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_2",
+          "source_type": "file",
+          "target_id": "lst_1",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_3",
+          "source_type": "file",
+          "target_id": "lst_1",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_4",
+          "source_type": "file",
+          "target_id": "lst_1",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_5",
+          "source_type": "file",
+          "target_id": "lst_1",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_6",
+          "source_type": "file",
+          "target_id": "lst_1",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_7",
+          "source_type": "file",
+          "target_id": "lst_1",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_8",
+          "source_type": "file",
+          "target_id": "lst_1",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_9",
+          "source_type": "file",
+          "target_id": "lst_1",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_10",
+          "source_type": "file",
+          "target_id": "lst_1",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_11",
+          "source_type": "file",
+          "target_id": "lst_1",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_12",
+          "source_type": "file",
+          "target_id": "lst_1",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_13",
+          "source_type": "file",
+          "target_id": "lst_1",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_14",
+          "source_type": "file",
+          "target_id": "lst_1",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_15",
+          "source_type": "file",
+          "target_id": "lst_1",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_16",
+          "source_type": "file",
+          "target_id": "lst_1",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_17",
+          "source_type": "file",
+          "target_id": "lst_1",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_18",
+          "source_type": "file",
+          "target_id": "lst_1",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_19",
+          "source_type": "file",
+          "target_id": "lst_1",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_20",
+          "source_type": "file",
+          "target_id": "lst_1",
+          "target_type": "listing"
+        }
+      ]
+    },
+    {
+      "name": "Kidz Kare Anguilla",
+      "location": {
+        "address": "Anguilla, Anguilla",
+        "city": "Anguilla",
+        "country": "Anguilla"
+      },
+      "identities": [
+        {
+          "email": "kidzkareanguilla@gmail.com",
+          "display_name": "Kidz Kare Anguilla",
+          "grants": [
+            {
+              "relation": "owner"
+            }
+          ]
+        }
+      ],
+      "resources": [],
+      "rules": [],
+      "files": [],
+      "listings": [
+        {
+          "id": "lst_2",
+          "name": "Kidz Kare Anguilla",
+          "category": "activity",
+          "description": "DESCRIPTION Kidz Kare Anguilla - \"Making your family vacation A Breeze!\" This 2008 licensed Childcare and Baby Gear Rental Company in Anguilla offers CPR/First Aid/Pool Safety Certified Babysitters and Nannies, baby gear like: cribs, car seats, high chairs, rollaway beds, and toy rentals. Complimentary delivery and setup of all items. We also provide family shopping services and arrange family fun events/activities. Our sister company: Anguilla Travellers Solutions; offers beach chairs, beach umbrellas and picnic coolers for rent. Let us help you make your family vacation A Breeze!"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "name": "Antigua Charter Yacht Meeting",
+      "location": {
+        "address": "Nelson's Dockyard, Antigua Yacht Club and Falmouth Harbour marinas, Antigua and Barbuda",
+        "city": "Antigua & Barbuda",
+        "country": "Antigua and Barbuda",
+        "latitude": 17.1274,
+        "longitude": -61.8468
+      },
+      "identities": [
+        {
+          "email": "acym@antiguayachtshow.com",
+          "display_name": "Antigua Charter Yacht Meeting",
+          "grants": [
+            {
+              "relation": "owner"
+            }
+          ]
+        }
+      ],
+      "resources": [],
+      "rules": [
+        {
+          "id": "rul_2",
+          "name": "Antigua Charter Yacht Show price",
+          "type": "pricing",
+          "value": "100",
+          "currency": "XCD",
+          "frequency": "per_person"
+        }
+      ],
+      "files": [
+        {
+          "id": "fil_21",
+          "name": "acym-signpost-1000x625_0005_AdobeStock_260258868.jpg",
+          "url": "https://www.antiguayachtshow.com/uploads/assets/Photo%20library/Signpost/acym-signpost-1000x625_0005_AdobeStock_260258868.jpg"
+        },
+        {
+          "id": "fil_22",
+          "name": "Harbour-Entrance.jpg",
+          "url": "https://www.antiguayachtshow.com/uploads/assets/Photo%20library/Signpost/Harbour-Entrance.jpg"
+        },
+        {
+          "id": "fil_23",
+          "name": "walkway.jpg",
+          "url": "https://www.antiguayachtshow.com/uploads/assets/Photo%20library/Signpost/walkway.jpg"
+        },
+        {
+          "id": "fil_24",
+          "name": "Harbour-view.jpg",
+          "url": "https://www.antiguayachtshow.com/uploads/assets/Photo%20library/Signpost/Harbour-view.jpg"
+        },
+        {
+          "id": "fil_25",
+          "name": "Serving-Fine-Food.jpg",
+          "url": "https://www.antiguayachtshow.com/uploads/assets/Photo%20library/Signpost/Serving-Fine-Food.jpg"
+        }
+      ],
+      "listings": [
+        {
+          "id": "lst_3",
+          "name": "Antigua Charter Yacht Show",
+          "category": "event",
+          "description": "Yachting trade in Antigua & Barbuda. December 4\u20139, 2026"
+        }
+      ],
+      "relationships": [
+        {
+          "source_id": "lst_3",
+          "source_type": "listing",
+          "target_id": "rul_2",
+          "target_type": "rule"
+        },
+        {
+          "source_id": "fil_21",
+          "source_type": "file",
+          "target_id": "lst_3",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_22",
+          "source_type": "file",
+          "target_id": "lst_3",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_23",
+          "source_type": "file",
+          "target_id": "lst_3",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_24",
+          "source_type": "file",
+          "target_id": "lst_3",
+          "target_type": "listing"
+        },
+        {
+          "source_id": "fil_25",
+          "source_type": "file",
+          "target_id": "lst_3",
+          "target_type": "listing"
+        }
+      ]
+    }
+  ]
+}

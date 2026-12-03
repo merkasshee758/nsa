@@ -1,0 +1,161 @@
+{
+  "schema_version": "2.0",
+  "workspaces": [
+    {
+      "name": "Price check sample",
+      "identities": [],
+      "resources": [],
+      "rules": [
+        {
+          "id": "pr_week_unit",
+          "name": "Villa Pine weekly rate",
+          "type": "pricing",
+          "value": "300000",
+          "currency": "USD",
+          "frequency": "per_night"
+        },
+        {
+          "id": "pr_named",
+          "name": "Villa Pine – High season weekly rate",
+          "type": "pricing",
+          "value": "400000",
+          "currency": "USD",
+          "frequency": "flat"
+        },
+        {
+          "id": "pr_copy",
+          "name": "High season weekly price",
+          "type": "pricing",
+          "value": "400000",
+          "currency": "USD",
+          "frequency": "flat"
+        },
+        {
+          "id": "pr_pine_sunset",
+          "name": "Villa Pine sunset price",
+          "type": "pricing",
+          "value": "40000",
+          "currency": "USD",
+          "frequency": "flat"
+        },
+        {
+          "id": "pr_fee_a",
+          "name": "Lost keys",
+          "type": "pricing",
+          "value": "5000",
+          "currency": "USD",
+          "frequency": "flat"
+        },
+        {
+          "id": "pr_fee_b",
+          "name": "Late arrival fee",
+          "type": "pricing",
+          "value": "5000",
+          "currency": "USD",
+          "frequency": "flat"
+        },
+        {
+          "id": "pr_ash",
+          "name": "Cottage Ash rate",
+          "type": "pricing",
+          "value": "250000",
+          "currency": "USD",
+          "frequency": "flat"
+        },
+        {
+          "id": "pr_ash_high",
+          "name": "Cottage Ash high season rate",
+          "type": "pricing",
+          "value": "250000",
+          "currency": "USD",
+          "frequency": "flat"
+        },
+        {
+          "id": "pr_ash_low",
+          "name": "Cottage Ash low season rate",
+          "type": "pricing",
+          "value": "250000",
+          "currency": "USD",
+          "frequency": "flat"
+        },
+        {
+          "id": "pr_ash_week",
+          "name": "Cottage Ash weekly rate",
+          "type": "pricing",
+          "value": "250000",
+          "currency": "USD",
+          "frequency": "flat"
+        }
+      ],
+      "listings": [
+        {
+          "id": "l_pine",
+          "name": "Villa Pine",
+          "category": "stay",
+          "primary_category": "stays",
+          "lifecycle_state": "active",
+          "is_bookable": true,
+          "rule_ids": [
+            "pr_week_unit",
+            "pr_named",
+            "pr_copy"
+          ],
+          "composition": [],
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "Beach road",
+              "latitude": 18.3,
+              "longitude": -64.7
+            }
+          ]
+        },
+        {
+          "id": "l_rose",
+          "name": "Cottage Rose",
+          "category": "stay",
+          "primary_category": "stays",
+          "lifecycle_state": "active",
+          "is_bookable": true,
+          "rule_ids": [
+            "pr_pine_sunset",
+            "pr_fee_a",
+            "pr_fee_b"
+          ],
+          "composition": [],
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "Beach road",
+              "latitude": 18.3,
+              "longitude": -64.7
+            }
+          ]
+        },
+        {
+          "id": "l_ash",
+          "name": "Cottage Ash",
+          "category": "stay",
+          "primary_category": "stays",
+          "lifecycle_state": "active",
+          "is_bookable": true,
+          "rule_ids": [
+            "pr_ash",
+            "pr_ash_high",
+            "pr_ash_low",
+            "pr_ash_week"
+          ],
+          "composition": [],
+          "locations": [
+            {
+              "role": "meeting_point",
+              "address": "Beach road",
+              "latitude": 18.3,
+              "longitude": -64.7
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
