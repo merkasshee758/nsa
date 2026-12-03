@@ -42,8 +42,9 @@ def _rebuild_workspace(conn: sqlite3.Connection, ws_id: int) -> dict[str, Any]:
 
 
 def _rows(conn: sqlite3.Connection, table: str, ws_id: int) -> list[dict[str, Any]]:
+    extra = " AND drop_kind IS NULL" if table == "files" else ""
     return [dict(row) for row in conn.execute(
-        f"SELECT * FROM {table} WHERE workspace_id = ? ORDER BY id", (ws_id,))]
+        f"SELECT * FROM {table} WHERE workspace_id = ?{extra} ORDER BY id", (ws_id,))]
 
 
 def _without_empty(values: dict[str, Any]) -> dict[str, Any]:

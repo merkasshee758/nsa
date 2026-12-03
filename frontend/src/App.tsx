@@ -77,7 +77,19 @@ export function App() {
   return (
     <div className="flex h-screen overflow-hidden text-ink">
       <aside className="flex w-sidebar shrink-0 flex-col overflow-y-auto border-r border-glass-line bg-glass p-5 backdrop-blur">
-        <h1 className="mb-8 text-xl font-bold text-ink">NSA Task Force</h1>
+        <div className="mb-8 flex items-center gap-3">
+          <a href="#/" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-logo-tile">
+            <img
+              src="/brand/nsa-emblem-sidebar-1x.png"
+              srcSet="/brand/nsa-emblem-sidebar-1x.png 1x, /brand/nsa-emblem-sidebar-2x.png 2x"
+              width={40}
+              height={40}
+              alt="NSA Task Force logo"
+              className="h-10 w-10"
+            />
+          </a>
+          <h1 className="text-xl font-bold text-ink">NSA Task Force</h1>
+        </div>
         <nav className="space-y-1">
           {link("#/", "Workspaces", current === "workspaces")}
           {link("#/import", "Import", current === "import")}

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { api } from "../api";
+import { api, dropOnListing } from "../api";
 import { CheckItem, ListingDetail, Room, WorkspaceListing, WorkspaceListingsPage } from "../types";
 import { buttonClass, Card, GLASS, INPUT_CLASS, LongTextField, Modal, SaveContext, Select, SelectField, Table, Tag, Td, TextField, Th, type Track, percent, useAutosave, when } from "../ui";
 import { rememberListing } from "../memory";
@@ -57,6 +57,10 @@ export function ListingPage({ id, section }: { id: number; section?: string }) {
   const [siblings, setSiblings] = useState<WorkspaceListing[]>([]);
   // Which long list is open in a pop-up window, if any.
   const [popup, setPopup] = useState<"missing" | "history" | null>(null);
+  const [dropBusy, setDropBusy] = useState(false);
+  const [dropError, setDropError] = useState("");
+  const [dropSummary, setDropSummary] = useState<any | null>(null);
+  const [dropId, setDropId] = useState<number | null>(null);
   const bannerTimer = useRef<number | undefined>(undefined);
   const pending = useRef(new Map<string, () => void>());
 
@@ -127,6 +131,70 @@ export function ListingPage({ id, section }: { id: number; section?: string }) {
   const prices = detail.rules.filter((rule) => rule.type === "pricing");
   const catalog = detail.amenity_catalog as CatalogItem[];
   const sectionDef = section ? SECTIONS.find((s) => s.id === section) : undefined;
+
+  async function handleDrop(files: File[], text: string) {
+    if (!detailRef.current) return;
+    setDropBusy(true);
+    setDropError("");
+    try {
+      const next = await dropOnListing(detailRef.current.id, files, text);
+      setDropSummary(next.drop_summary ?? null);
+      setDropId(next.drop_id ?? null);
+      applyDetail(next);
+      setStatus({ kind: "saved", text: `Saved at ${timeNow()}` });
+    } catch (problem) {
+      setDropError(problem instanceof Error ? problem.message : "The drop could not be read.");
+    } finally {
+      setDropBusy(false);
+    }
+  }
+
+  async function undoDrop() {
+    if (!dropId || !detailRef.current) return;
+    setDropBusy(true);
+    setDropError("");
+    try {
+      const next = await api.send<ListingDetail>("POST", `/api/listings/${detailRef.current.id}/drops/${dropId}/undo`);
+      applyDetail(next);
+      setDropSummary(null);
+      setDropId(null);
+      setStatus({ kind: "saved", text: `Saved at ${timeNow()}` });
+    } catch (problem) {
+      setDropError(problem instanceof Error ? problem.message : "The drop could not be undone.");
+    } finally {
+      setDropBusy(false);
+    }
+  }
+
+  async function answerPhoto(addAsPhoto: boolean) {
+    if (!detailRef.current || !dropId) return;
+    setDropBusy(true);
+    setDropError("");
+    try {
+      const next = await api.send<any>("POST", `/api/listings/${detailRef.current.id}/drops/${dropId}/photo`, { add_as_photo: addAsPhoto });
+      applyDetail(next);
+      setDropSummary(next.drop_summary ?? null);
+    } catch (problem) {
+      setDropError(problem instanceof Error ? problem.message : "The answer could not be saved.");
+    } finally {
+      setDropBusy(false);
+    }
+  }
+
+  async function resolveChoice(choice: any, useTheirs: boolean) {
+    if (!detailRef.current) return;
+    setDropBusy(true);
+    setDropError("");
+    try {
+      const next = await api.send<any>("POST", `/api/listings/${detailRef.current.id}/drops/choices`, { choice, use_theirs: useTheirs });
+      applyDetail(next);
+      setDropSummary((prev: any) => prev ? { ...prev, choices: (prev.choices || []).filter((c: any) => c.id !== choice.id) } : prev);
+    } catch (problem) {
+      setDropError(problem instanceof Error ? problem.message : "The choice could not be saved.");
+    } finally {
+      setDropBusy(false);
+    }
+  }
 
   // One trail at the top: business › listing › section. Each part is a link except the last.
   const crumbs: { label: string; href?: string }[] = [
@@ -215,6 +283,7 @@ export function ListingPage({ id, section }: { id: number; section?: string }) {
       <SaveContext.Provider value={track}>
         {header}
         {bannerView && <div className="mb-4">{bannerView}</div>}
+        <DropBox busy={dropBusy} error={dropError} summary={dropSummary} onDrop={handleDrop} onUndo={undoDrop} onChoice={resolveChoice} onPhoto={answerPhoto} />
         {sectionDef.id === "basics" && (
           <Card title="Basics" hint="The name, the type, and whether guests can book it.">
             <div className="grid gap-4 md:grid-cols-2">
@@ -346,6 +415,7 @@ export function ListingPage({ id, section }: { id: number; section?: string }) {
   return (
     <SaveContext.Provider value={track}>
       {header}
+      <DropBox busy={dropBusy} error={dropError} summary={dropSummary} onDrop={handleDrop} onUndo={undoDrop} onChoice={resolveChoice} onPhoto={answerPhoto} />
       <ListingDashboard detail={detail} siblings={siblings} banner={bannerView} />
 
       <div className="mt-4 grid items-start gap-4 lg:grid-cols-2">
@@ -739,5 +809,151 @@ function AddAmenity(props: { base: string; send: Send; roomId: number; catalog: 
         Add amenity
       </button>
     </div>
+  );
+}
+
+
+type DropPart = "filled" | "updated" | "choices" | "not_understood";
+
+// Values from a drop are shown as people read them: prices are whole cents, shown as dollars.
+function dropValue(field: string, value: unknown): string {
+  if (field === "value_cents" && typeof value === "number") {
+    const cents = Math.round(value);
+    return `$${Math.floor(cents / 100)}.${String(cents % 100).padStart(2, "0")}`;
+  }
+  return String(value);
+}
+
+function DropBox({
+  busy, error, summary, onDrop, onUndo, onChoice, onPhoto,
+}: {
+  busy: boolean;
+  error: string;
+  summary: any | null;
+  onDrop: (files: File[], text: string) => Promise<void>;
+  onUndo: () => Promise<void>;
+  onChoice: (choice: any, useTheirs: boolean) => Promise<void>;
+  onPhoto: (addAsPhoto: boolean) => Promise<void>;
+}) {
+  const [over, setOver] = useState(false);
+  const [text, setText] = useState("");
+  const [openPart, setOpenPart] = useState<DropPart | null>(null);
+  const fileRef = useRef<HTMLInputElement | null>(null);
+
+  async function submitFiles(files: FileList | File[]) {
+    const list = Array.from(files);
+    if (list.length === 0) return;
+    await onDrop(list, "");
+  }
+
+  async function submitText() {
+    if (!text.trim()) return;
+    await onDrop([], text);
+    setText("");
+  }
+
+  return (
+    <Card title="Drop or paste anything" hint="Drop a PDF, image, or text. I’ll read it, fill what’s missing, and show you what I’m not sure about.">
+      <div
+        data-testid="drop-box"
+        className={`rounded-2xl border border-dashed p-4 ${over ? "border-accent bg-accent/5" : "border-line bg-surface/40"}`}
+        onDragOver={(e) => { e.preventDefault(); setOver(true); }}
+        onDragLeave={() => setOver(false)}
+        onDrop={(e) => { e.preventDefault(); setOver(false); void submitFiles(e.dataTransfer.files); }}
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <button type="button" className={buttonClass("secondary")} onClick={() => fileRef.current?.click()} disabled={busy}>
+            Choose file
+          </button>
+          <span className="text-sm text-muted">or drop a file here</span>
+          <input ref={fileRef} type="file" className="hidden" multiple onChange={(e) => { if (e.target.files) void submitFiles(e.target.files); e.currentTarget.value = ""; }} />
+          {busy && <span className="text-sm text-muted">Reading…</span>}
+        </div>
+        <div className="mt-3">
+          <label className="block text-sm font-medium text-ink">Paste text</label>
+          <textarea className={`${INPUT_CLASS} mt-1 min-h-24 w-full`} value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste text from a message, email, or page" />
+          <div className="mt-2">
+            <button type="button" className={buttonClass("secondary")} onClick={() => void submitText()} disabled={busy || !text.trim()}>
+              Read pasted text
+            </button>
+          </div>
+        </div>
+      </div>
+      {error && <p className="mt-3 text-sm text-danger" role="alert">{error}</p>}
+      {summary && (
+        <div className="mt-4 space-y-3" data-testid="drop-summary">
+          <div className="flex flex-wrap gap-2 text-sm">
+            {([
+              ["filled", "Filled", summary.filled?.length || 0],
+              ["updated", "Updated", summary.updated?.length || 0],
+              ["choices", "Need your choice", summary.choices?.length || 0],
+              ["not_understood", "Not understood", summary.not_understood?.length || 0],
+            ] as [DropPart, string, number][]).map(([part, label, count]) => (
+              <button
+                key={part}
+                type="button"
+                data-testid={`drop-count-${part}`}
+                aria-expanded={openPart === part}
+                className={buttonClass(openPart === part ? "primary" : "secondary")}
+                onClick={() => setOpenPart(openPart === part ? null : part)}
+              >
+                {label}: {count}
+              </button>
+            ))}
+          </div>
+          {summary.files?.length > 0 && (
+            <div className="text-sm text-muted">Files kept: {summary.files.map((f: any) => f.name).join(", ")}</div>
+          )}
+          {openPart === "filled" && (
+            <ul className="text-sm text-ink-2 list-disc pl-5" data-testid="drop-list-filled">
+              {(summary.filled || []).map((f: any, i: number) => <li key={i}>{f.label}: {dropValue(f.field, f.value)} <span className="text-muted">({f.file_name}, {f.source_kind})</span></li>)}
+            </ul>
+          )}
+          {openPart === "updated" && (
+            <ul className="text-sm text-ink-2 list-disc pl-5" data-testid="drop-list-updated">
+              {(summary.updated || []).map((f: any, i: number) => <li key={i}>{f.label}: {dropValue(f.field, f.old)} → {dropValue(f.field, f.value)} <span className="text-muted">({f.file_name}, {f.source_kind})</span></li>)}
+            </ul>
+          )}
+          {openPart === "choices" && (
+            <div className="space-y-2" data-testid="drop-list-choices">
+              {(summary.choices || []).map((c: any) => (
+                <div key={c.id} className="rounded-xl border border-line p-3 text-sm">
+                  <div className="font-medium text-ink">{c.label}</div>
+                  <div className="text-muted">{c.file_name}: “{c.line}”</div>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <button type="button" className={buttonClass("secondary")} disabled={busy} onClick={() => void onChoice(c, false)}>Keep mine ({dropValue(c.field, c.mine)})</button>
+                    <button type="button" className={buttonClass("primary")} disabled={busy} onClick={() => void onChoice(c, true)}>Use this ({dropValue(c.field, c.theirs)})</button>
+                  </div>
+                </div>
+              ))}
+              {(summary.choices || []).length === 0 && <p className="text-sm text-muted">Nothing needs your choice.</p>}
+            </div>
+          )}
+          {openPart === "not_understood" && (
+            <ul className="text-sm text-ink-2 list-disc pl-5" data-testid="drop-list-not-understood">
+              {(summary.not_understood || []).map((u: any, i: number) => <li key={i}>{u.line} <span className="text-muted">({u.file_name}{u.reason ? `: ${u.reason}` : ""})</span></li>)}
+            </ul>
+          )}
+          {summary.photo_question && (
+            <div className="rounded-xl border border-line p-3 text-sm" data-testid="drop-photo-question">
+              <div className="text-ink">{summary.photo_question.message}</div>
+              {summary.photo_question.answered ? (
+                <div className="mt-2 text-muted">
+                  {summary.photo_question.answered === "photo" ? "Added to the photos." : "Not added to the photos."}
+                </div>
+              ) : (
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <button type="button" className={buttonClass("primary")} disabled={busy} onClick={() => void onPhoto(true)}>Yes, add it to the photos</button>
+                  <button type="button" className={buttonClass("secondary")} disabled={busy} onClick={() => void onPhoto(false)}>No, not a photo</button>
+                </div>
+              )}
+            </div>
+          )}
+          <div>
+            <button type="button" className={buttonClass("secondary")} onClick={() => void onUndo()} disabled={busy}>Undo this drop</button>
+          </div>
+        </div>
+      )}
+    </Card>
   );
 }

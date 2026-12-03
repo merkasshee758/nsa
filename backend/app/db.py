@@ -20,7 +20,7 @@ from pathlib import Path
 from . import store
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_DB_PATH = PROJECT_ROOT / "nsa.sqlite"
+DEFAULT_DB_PATH = Path.home() / "Library" / "Application Support" / "NSA Task Force" / "nsa.sqlite"  # your real data, outside the project and outside Documents
 
 # ---------------------------------------------------------------- migration 1: first schema (frozen)
 
@@ -471,6 +471,27 @@ ALTER TABLE locations ADD COLUMN imported_latitude REAL;
 ALTER TABLE locations ADD COLUMN imported_longitude REAL;
 """
 
+# Files dropped onto a listing (PDFs, screenshots, pasted text). They are kept as sources, not as export photos.
+MIGRATION_16 = """
+ALTER TABLE files ADD COLUMN listing_id INTEGER REFERENCES listings(id) ON DELETE CASCADE;
+ALTER TABLE files ADD COLUMN stored_path TEXT;
+ALTER TABLE files ADD COLUMN extracted_text TEXT;
+ALTER TABLE files ADD COLUMN mime_type TEXT;
+ALTER TABLE files ADD COLUMN size_bytes INTEGER;
+ALTER TABLE files ADD COLUMN drop_kind TEXT CHECK (drop_kind IS NULL OR drop_kind IN ('pdf', 'screenshot', 'pasted_text'));
+CREATE INDEX files_listing ON files(listing_id);
+
+CREATE TABLE drops (
+    id INTEGER PRIMARY KEY,
+    listing_id INTEGER NOT NULL REFERENCES listings(id) ON DELETE CASCADE,
+    created_utc TEXT NOT NULL,
+    source_id INTEGER REFERENCES sources(id),
+    summary_json TEXT NOT NULL,
+    undone_utc TEXT
+);
+CREATE INDEX drops_listing ON drops(listing_id);
+"""
+
 MIGRATIONS: list[tuple[int, str]] = [
     (1, SCHEMA_V1),
     (2, MIGRATION_2),
@@ -487,6 +508,7 @@ MIGRATIONS: list[tuple[int, str]] = [
     (13, MIGRATION_13),
     (14, MIGRATION_14),
     (15, MIGRATION_15),
+    (16, MIGRATION_16),
 ]
 SCHEMA_VERSION = max(version for version, _ in MIGRATIONS)
 

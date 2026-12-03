@@ -21,6 +21,7 @@ TABLES = {
     "sources", "imports", "workspaces", "locations", "identities", "resources",
     "amenities", "rules", "files", "listings", "relationships", "history",
     "activity_log", "field_sources", "bulk_actions", "price_checks", "approved_photo_sources", "workspace_history",
+    "drops",
 }
 # Tables whose fields must say where they came from.
 TRACKED_TABLES = {

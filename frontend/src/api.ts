@@ -41,3 +41,16 @@ export async function uploadScrape(file: File): Promise<{ import_id: number; sta
   }
   return data as { import_id: number; state: string };
 }
+
+export async function dropOnListing(listingId: number, files: File[], text: string): Promise<any> {
+  const form = new FormData();
+  for (const f of files) form.append("files", f);
+  form.append("text", text);
+  const response = await fetch(`/api/listings/${listingId}/drop`, { method: "POST", body: form });
+  const data: unknown = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const detail = (data as { detail?: unknown }).detail;
+    throw new ApiError(typeof detail === "string" ? detail : "The drop could not be read.");
+  }
+  return data;
+}

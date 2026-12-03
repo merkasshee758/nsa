@@ -1,3 +1,4 @@
+import os
 import shutil
 import sqlite3
 import uuid
@@ -5,14 +6,16 @@ from pathlib import Path
 
 from typing import Any, Callable
 
-from fastapi import Body, FastAPI, File, HTTPException, Query, Response, UploadFile
+from fastapi import Body, FastAPI, File, Form, HTTPException, Query, Response, UploadFile
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
-from . import bulk, calendar_pricing, db, editor, exporter, geocode, importer, logbook, season_dates
+from . import bulk, calendar_pricing, db, drop_apply, editor, exporter, geocode, importer, logbook, season_dates
 from .db import PROJECT_ROOT
 
 app = FastAPI(title="NSA Task Force")
 UPLOAD_DIR = PROJECT_ROOT / "uploads"  # gitignored; temporary, removed once copied to imports/
+DROP_UPLOAD_DIR = UPLOAD_DIR / "drops"
 
 
 class ImportRequest(BaseModel):
@@ -427,6 +430,55 @@ def delete_photo(listing_id: int, file_id: int) -> dict[str, Any]:
     return _run(lambda conn: editor.remove_photo(conn, listing_id, file_id))
 
 
+def _project_path(path: Path) -> str:
+    """Shows a path relative to the project when it is inside it, and in full otherwise (tests use a temp folder)."""
+    try:
+        return str(path.relative_to(PROJECT_ROOT))
+    except ValueError:
+        return str(path)
+
+
+@app.post("/api/listings/{listing_id}/drop")
+async def post_drop(listing_id: int, files: list[UploadFile] = File(default=[]), text: str = Form(default="")) -> dict[str, Any]:
+    DROP_UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+    pieces = []
+    for f in files:
+        data = await f.read()
+        if not data:
+            continue
+        safe = Path(f.filename or "drop.bin").name
+        stored = DROP_UPLOAD_DIR / f"{uuid.uuid4().hex}-{safe}"
+        stored.write_bytes(data)
+        pieces.append({"name": safe, "mime_type": f.content_type, "data": data, "stored_path": _project_path(stored)})
+    if text and text.strip():
+        pieces.append({"name": "pasted text", "text": text.strip()})
+    if not pieces:
+        raise HTTPException(status_code=400, detail="drop a file or paste some text first")
+    return _run(lambda conn: drop_apply.apply_drop(conn, listing_id, pieces))
+
+
+@app.post("/api/listings/{listing_id}/drops/{drop_id}/undo")
+def post_undo_drop(listing_id: int, drop_id: int) -> dict[str, Any]:
+    return _run(lambda conn: drop_apply.undo_drop(conn, listing_id, drop_id))
+
+
+@app.post("/api/listings/{listing_id}/drops/{drop_id}/photo")
+def post_drop_photo(listing_id: int, drop_id: int, values: dict[str, Any] = Body(...)) -> dict[str, Any]:
+    add = values.get("add_as_photo")
+    if not isinstance(add, bool):
+        raise HTTPException(status_code=400, detail="say whether to add the picture as a photo (true or false)")
+    return _run(lambda conn: drop_apply.answer_photo_question(conn, listing_id, drop_id, add))
+
+
+@app.post("/api/listings/{listing_id}/drops/choices")
+def post_drop_choice(listing_id: int, values: dict[str, Any] = Body(...)) -> dict[str, Any]:
+    choice = values.get("choice")
+    if not isinstance(choice, dict):
+        raise HTTPException(status_code=400, detail="missing choice")
+    use_theirs = bool(values.get("use_theirs"))
+    return _run(lambda conn: drop_apply.resolve_choice(conn, listing_id, choice, use_theirs))
+
+
 @app.delete("/api/listings/{listing_id}/rule-links/{link_id}")
 def delete_rule_link(listing_id: int, link_id: int) -> dict[str, Any]:
     return _run(lambda conn: editor.unlink_rule(conn, listing_id, link_id))
@@ -493,3 +545,25 @@ def delete_amenity(listing_id: int, amenity_id: int) -> dict[str, Any]:
 def post_undo(listing_id: int) -> dict[str, Any]:
     return _run(lambda conn: editor.undo_last(conn, listing_id))
 
+
+# The built website (frontend/dist, made by `make build`). API routes are defined above, so they win.
+# Any other page path gets the site's index.html, and the app's own router takes over from there.
+def _site_dir() -> Path:
+    configured = os.environ.get("NSA_SITE_DIR")
+    return Path(configured) if configured else PROJECT_ROOT / "frontend" / "dist"
+
+
+@app.get("/", include_in_schema=False)
+@app.get("/{page_path:path}", include_in_schema=False)
+def built_site(page_path: str = "") -> Response:
+    if page_path == "api" or page_path.startswith("api/"):
+        raise HTTPException(status_code=404, detail="no such API route")
+    site = _site_dir()
+    index = site / "index.html"
+    if not index.is_file():
+        raise HTTPException(status_code=404, detail="the site is not built yet; run make build")
+    root = site.resolve()
+    target = (site / page_path).resolve() if page_path else index
+    if target.is_file() and target.is_relative_to(root):
+        return FileResponse(target)
+    return FileResponse(index)

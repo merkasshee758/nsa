@@ -17,6 +17,7 @@
   --color-page-a: #e8e5fa;
   --color-page-b: #cbcdf0;
   --color-page-c: #f6dce7;
+  --color-logo-tile: #1d2640; /* the dark tile behind the emblem in light mode; the app's dark surface colour */
   --color-glass: rgb(255 255 255 / 0.62);
   --color-glass-strong: rgb(255 255 255 / 0.82);
   --color-glass-line: rgb(255 255 255 / 0.7);
@@ -113,6 +114,7 @@
   --color-page-a: #141a2e;
   --color-page-b: #1a2340;
   --color-page-c: #2a1f36;
+  --color-logo-tile: transparent; /* in dark mode the emblem sits on the sidebar as before */
   --color-glass: rgb(26 35 60 / 0.62);
   --color-glass-strong: rgb(24 32 56 / 0.9);
   --color-glass-line: rgb(255 255 255 / 0.12);

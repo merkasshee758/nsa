@@ -438,8 +438,9 @@ def workspace_listings(conn: sqlite3.Connection, workspace_id: int, search: str 
 
 def _photo_counts(conn: sqlite3.Connection, workspace_id: int) -> dict[str, int]:
     counts = {"not_set": 0, "allowed": 0, "not_allowed": 0}
-    for row in conn.execute("SELECT permission, COUNT(*) AS n FROM files WHERE workspace_id = ? GROUP BY permission",
-                            (workspace_id,)):
+    for row in conn.execute(
+            "SELECT permission, COUNT(*) AS n FROM files WHERE workspace_id = ? AND drop_kind IS NULL GROUP BY permission",
+            (workspace_id,)):
         counts[row["permission"] or "not_set"] = row["n"]
     return counts
 

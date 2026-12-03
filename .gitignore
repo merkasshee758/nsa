@@ -15,3 +15,4 @@ test-results/
 playwright-report/
 .pytest_cache/
 frontend/tsconfig.tsbuildinfo
+build/
